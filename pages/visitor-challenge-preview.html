@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xem thử trục thời gian và làm thử thách trắc nghiệm mẫu miễn phí — SỬ VIỆT TimeLine.">
+  <title>Xem thử thách · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="visitor-challenge">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="visitor-stem-overview.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="visitor-stem-overview.html">Trang chủ</a>
+          <a href="visitor-challenge-preview.html" class="on" aria-current="page">Xem thử</a>
+          <a href="visitor-topic-feedback.html">Gửi phản hồi</a>
+        </nav>
+        <span class="bd b-warn" style="margin-left:auto">Bản xem thử · chỉ đọc</span>
+        <div class="m-ava gold" title="Khách xem thử" aria-label="Khách">K</div>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <h1 class="m-h1">Trục thời gian mẫu công khai</h1>
+        <div class="m-sub">Lọc theo thời kỳ · bấm vào mốc để xem chi tiết · làm thử thách trắc nghiệm ngay trên trang, kết quả không lưu vào tài khoản.</div>
+
+        <div class="chips vs-chips" id="vc-eras" role="group" aria-label="Lọc thử thách theo thời kỳ"></div>
+
+        <div class="mc" style="padding:8px 18px 26px">
+          <div class="vs-track-scroll" aria-label="Các mốc thử thách công khai">
+            <div class="vs-track" id="vc-track" role="group" aria-label="Chọn mốc thử thách"></div>
+          </div>
+        </div>
+
+        <div class="grid g21" style="margin-top:14px">
+          <section class="mc" id="vc-detail" aria-live="polite" aria-label="Chi tiết thử thách"></section>
+
+          <aside class="mc" style="display:flex;flex-direction:column;gap:10px">
+            <div class="mc-h">Mở khóa toàn bộ học liệu</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.65">Đăng ký tài khoản để lưu điểm, theo dõi tiến độ 23 mốc lịch sử, làm đủ 120 câu quiz và nộp bài tự luận có phản hồi từ giáo viên.</p>
+            <div class="bar-h"><i style="width:100%"></i></div>
+            <div class="hintline" id="vc-unlock-info">Bản xem thử đang mở các thử thách công khai · không lưu kết quả.</div>
+            <button type="button" class="bt bt-p" data-coming-soon>Đăng ký miễn phí</button>
+            <a class="bt bt-o" href="visitor-topic-feedback.html">Góp ý chủ đề</a>
+            <div class="box-info" style="font-size:11.5px">Bạn đang ở chế độ Khách: chỉ đọc dữ liệu công khai, không thể ghi điểm hay xem nội dung đang tạm ẩn / lưu trữ.</div>
+          </aside>
+        </div>
+
+        <p class="hintline" style="margin-top:14px">Trải nghiệm xem thử: <code>?subject=s04</code> để lọc theo thời kỳ · <code>?state=empty</code> / <code>?state=error</code> để xem trạng thái giao diện.</p>
+      </main>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang tải trục thời gian…</b>
+        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:70%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:50%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có thử thách công khai</div>
+        <div class="d">Các thử thách đang biên soạn hoặc đã lưu trữ nên chưa thể xem thử. Vui lòng quay lại sau.</div>
+        <div class="m-row" style="justify-content:center">
+          <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+          <a class="bt bt-o bt-sm" href="visitor-stem-overview.html">Về trang tổng quan</a>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b style="font-size:14px">Không thể tải thử thách</b>
+        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/visitor.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản trị tài khoản SỬ VIỆT TimeLine: tạo tài khoản, duyệt giáo viên, gán vai trò, lớp, vô hiệu hóa và lưu trữ mềm.">
+  <title>Tài khoản · Quản trị SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="admin-users">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="admin-dashboard.html"><i></i>SỬ VIỆT · ADMIN</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng quản trị">
+          <a href="admin-dashboard.html">Tổng quan</a>
+          <a href="admin-user-management.html" class="on" aria-current="page">Tài khoản</a>
+          <a href="admin-dashboard.html#feedbacks">Kiểm duyệt</a>
+          <a href="admin-program-config.html">Cấu hình</a>
+        </nav>
+        <div class="m-search" aria-hidden="true">🔎 Tìm nhanh…</div>
+        <a class="m-bell" href="admin-dashboard.html#feedbacks" aria-label="Thông báo và kiểm duyệt phản hồi">🔔<i></i></a>
+        <div class="m-ava hue" title="Quản trị viên" aria-label="Quản trị viên">QT</div>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <div class="m-row between" style="align-items:flex-start">
+          <div>
+            <h1 class="m-h1">Tạo / vô hiệu hóa tài khoản, gán vai trò, lớp</h1>
+            <div class="m-sub">GV mới: Đang chờ → duyệt (Hoạt động) hoặc Từ chối · khóa vi phạm thay vì xóa · lưu trữ mềm có thể khôi phục.</div>
+          </div>
+          <button type="button" class="bt bt-h bt-sm" id="um-new">+ Tạo tài khoản</button>
+        </div>
+
+        <div class="ad-summary" id="um-summary" aria-label="Thống kê tài khoản"></div>
+        <div class="box-warn" id="um-pending-banner" role="status" style="margin-bottom:12px" hidden></div>
+
+        <div class="ad-toolbar" role="search" aria-label="Lọc tài khoản">
+          <div class="fld ad-search-field">
+            <label for="um-search" class="sr-only">Tìm tài khoản</label>
+            <input class="inp" id="um-search" type="search" placeholder="Tìm tên / email / lớp…" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label for="um-role" class="sr-only">Lọc theo vai trò</label>
+            <select class="inp" id="um-role">
+              <option value="">Mọi vai trò</option>
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="um-status" class="sr-only">Lọc theo trạng thái</label>
+            <select class="inp" id="um-status">
+              <option value="">Mọi trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="pending">Đang chờ</option>
+              <option value="rejected">Bị từ chối</option>
+              <option value="disabled">Vô hiệu hóa</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="mc ad-table-card" aria-labelledby="um-list-title">
+          <h2 id="um-list-title" class="sr-only">Danh sách tài khoản</h2>
+          <div class="table-wrap">
+            <table class="mt mt-cards">
+              <thead>
+                <tr>
+                  <th scope="col">Người dùng</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Vai trò</th>
+                  <th scope="col">Lớp</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="um-list" aria-live="polite"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <form class="mc" id="um-form" style="margin-top:14px" novalidate>
+          <div class="mc-h"><span>Tạo tài khoản mới</span><span class="hint">Tài khoản do Admin tạo được Hoạt động ngay</span></div>
+          <div class="box-error" id="um-error" role="alert" hidden style="margin-bottom:10px"></div>
+          <div class="grid g4">
+            <div class="fld" id="um-name-f">
+              <label for="um-name">Họ tên <em>*</em></label>
+              <input class="inp" id="um-name" type="text" placeholder="Trần Thị Hoa" autocomplete="off" aria-describedby="um-name-err">
+              <span class="err" id="um-name-err">Họ tên không được để trống.</span>
+            </div>
+            <div class="fld" id="um-email-f">
+              <label for="um-email">Email <em>*</em></label>
+              <input class="inp" id="um-email" type="email" placeholder="gv.hoa@sviet.vn" autocomplete="off" aria-describedby="um-email-err">
+              <span class="err" id="um-email-err">Email không hợp lệ hoặc đã tồn tại.</span>
+            </div>
+            <div class="fld">
+              <label for="um-role-new">Vai trò</label>
+              <select class="inp" id="um-role-new">
+                <option value="student">Học sinh</option>
+                <option value="teacher">Giáo viên</option>
+                <option value="admin">Quản trị</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="um-cls-new">Lớp</label>
+              <select class="inp" id="um-cls-new">
+                <option value="10A1">10A1</option>
+                <option value="10A2">10A2</option>
+                <option value="11A1">11A1</option>
+                <option value="—">—</option>
+              </select>
+            </div>
+          </div>
+          <div class="m-row" style="margin-top:12px">
+            <button type="submit" class="bt bt-h bt-sm" id="um-create">Tạo tài khoản</button>
+            <span class="hintline">GV tạo bởi Admin được Hoạt động ngay; GV tự đăng ký phải qua hàng đợi duyệt. Khóa mềm giữ nguyên dữ liệu bài nộp.</span>
+          </div>
+        </form>
+
+        <p class="hintline" style="margin-top:14px">Mẹo demo trạng thái: <code>?state=error</code> hiển thị lỗi tải · <code>?state=empty</code> hiển thị trạng thái rỗng · xóa bộ lọc để xem toàn bộ 10 tài khoản mẫu.</p>
+      </main>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang tải danh sách tài khoản…</b>
+        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:70%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:50%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có tài khoản nào</div>
+        <div class="d">Cơ sở dữ liệu chưa có người dùng. Hãy thử lại hoặc đặt lại dữ liệu mẫu để bắt đầu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b style="font-size:14px">Không thể tải danh sách tài khoản</b>
+        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-users.js" defer></script>
+</body>
+</html>

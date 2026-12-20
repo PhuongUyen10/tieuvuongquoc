@@ -193,5 +193,5 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 
 - Lưu trữ cục bộ trong `localStorage` (`sviet_sv2_teacher_v1`) qua `js/modules/teacher-store.js`, đồng bộ `subjects`, `users`, `scores` và `auditLog` với `js/api.js`.
 - Đầy đủ 9 trạng thái: `Đang tải` / `Rỗng` (`?state=empty`) / `Lỗi` (`?state=error`) / `Thành công` / `Vô hiệu hóa` / `Đang chờ` / `Bị từ chối` / `Hoàn thành` / `Đã lưu trữ`.
-- Liên kết Figma tham chiếu lưu tại `design/figma-link.txt`.
+- Liên kết Figma tham chiếu lưu tại `design/figma-link.txt`, ảnh mockup xuất PNG tại `design/mockups/sv2/` (đủ 8 màn hình SV2).
 

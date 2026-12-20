@@ -1,0 +1,17 @@
+/* ============================================================
+   [SV2-01] css/sv2/teacher-dashboard.css
+   Riêng cho trang pages/teacher-dashboard.html
+   ============================================================ */
+.tc-kpi-card{position:relative;overflow:hidden}
+.tc-kpi-card::after{
+  content:"";position:absolute;right:-16px;top:-16px;width:62px;height:62px;
+  border-radius:50%;background:radial-gradient(circle,rgba(200,150,62,.16),transparent 70%);
+}
+.tc-progress-cell{display:flex;align-items:center;gap:10px;min-width:150px}
+.tc-progress-cell .bar-h{flex:1;min-width:86px}
+.tc-progress-cell span{font:700 12px var(--font-mono);color:var(--text);min-width:34px;text-align:right}
+
+/* Biểu đồ phổ điểm quiz tuần */
+.tc-chart-wrap{width:100%;overflow-x:auto}
+.tc-bar-svg{width:100%;height:auto;display:block;max-height:220px}
+.tc-bar-svg text{font-family:var(--font-sans)}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giao bài tập tự luận, đặt hạn nộp, chấm điểm và gửi phản hồi cho học sinh — SỬ VIỆT GV.">
+  <title>Giao &amp; chấm bài · SỬ VIỆT · GV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/teacher-assignment.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="teacher-assignment">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT · GV</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng giáo viên">
+          <a href="teacher-dashboard.html">Tổng quan</a>
+          <a href="admin-program-config.html">Giai đoạn</a>
+          <a href="teacher-event-manage.html">Sự kiện</a>
+          <a href="teacher-timeline-build.html">Dựng trục</a>
+          <a href="teacher-causality-build.html">Nhân quả</a>
+          <a href="teacher-assignment.html" class="on" aria-current="page">Giao &amp; chấm</a>
+        </nav>
+        <a class="m-bell" href="notifications.html" aria-label="Thông báo" style="margin-left:auto">🔔<i></i></a>
+        <a class="m-ava jade" href="profile.html" title="GV Hoàng Thị Hoa">HT</a>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu giảng dạy">
+          <div class="cap">GIẢNG DẠY</div>
+          <a class="m-menu" href="teacher-dashboard.html">🏠 Tổng quan lớp</a>
+          <a class="m-menu" href="admin-program-config.html">🗂 Giai đoạn</a>
+          <a class="m-menu" href="teacher-event-manage.html">📜 Sự kiện</a>
+          <a class="m-menu" href="teacher-timeline-build.html">🕰 Dựng trục</a>
+          <a class="m-menu" href="teacher-causality-build.html">🔗 Dựng nhân quả</a>
+          <a class="m-menu on" href="teacher-assignment.html" aria-current="page">📤 Giao &amp; chấm</a>
+          <div class="side-card">
+            <b style="color:var(--text)">Hàng đợi chấm</b><br>
+            <span id="as-side-stats">Đang tải…</span>
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <h1 class="m-h1">Giao bài, hạn nộp, chấm &amp; phản hồi</h1>
+          <div class="m-sub">“Đạt” → bài HS Hoàn thành · “Yêu cầu làm lại” → Bị từ chối · đóng bài cũ → Đã lưu trữ</div>
+
+          <div class="tc-assign-top">
+            <!-- Danh sách bài tập đã giao -->
+            <section class="mc" aria-labelledby="as-list-title">
+              <div class="mc-h">
+                <span id="as-list-title">Bài tập đã giao</span>
+                <span class="hint" id="as-count-hint"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="mt mt-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Bài tập</th>
+                      <th scope="col">Lớp</th>
+                      <th scope="col">Hạn nộp</th>
+                      <th scope="col">Nộp</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="as-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Giao bài mới -->
+            <section class="mc" aria-labelledby="as-new-title">
+              <div class="mc-h">
+                <span id="as-new-title">Giao bài mới</span>
+                <span class="bd b-info">Tự luận</span>
+              </div>
+              <form id="as-new-form" novalidate style="display:flex;flex-direction:column;gap:10px">
+                <div class="fld" id="as-f-title">
+                  <label for="as-title">Tiêu đề <em>*</em></label>
+                  <input class="inp" id="as-title" type="text" placeholder="VD: Tự luận – Ý nghĩa Đổi Mới 1986" required>
+                  <span class="err">Vui lòng nhập tiêu đề bài tập (≥ 5 ký tự).</span>
+                </div>
+                <div class="fld" id="as-f-due">
+                  <label for="as-due">Hạn nộp <em>*</em></label>
+                  <input class="inp" id="as-due" type="datetime-local" value="2026-12-20T23:59" required>
+                  <span class="err">Vui lòng chọn hạn nộp hợp lệ.</span>
+                </div>
+                <div class="fld">
+                  <label for="as-class">Lớp</label>
+                  <select class="inp" id="as-class">
+                    <option value="10A1">10A1</option>
+                    <option value="10A2">10A2</option>
+                    <option value="11A1">11A1</option>
+                  </select>
+                </div>
+                <button type="submit" class="bt bt-p">Giao bài</button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Khu vực chấm bài -->
+          <section class="mc" id="as-grading-section" aria-labelledby="as-grade-heading">
+            <div class="mc-h">
+              <span id="as-grade-heading">Chấm bài: <b id="as-active-title" style="color:var(--primary-d)">—</b></span>
+              <span class="hint" id="as-sub-count"></span>
+            </div>
+
+            <div class="tc-grade-grid">
+              <div>
+                <div class="tc-sub-list" id="as-sub-list"></div>
+              </div>
+
+              <div id="as-grade-panel">
+                <div class="tc-sub-body" id="as-sub-content">Chọn một bài nộp bên trái để xem nội dung và chấm điểm.</div>
+                <form id="as-grade-form" novalidate style="display:flex;flex-direction:column;gap:10px">
+                  <div class="fld" id="as-f-score">
+                    <label for="as-score">Điểm (0–10) <em>*</em></label>
+                    <input class="inp mono" id="as-score" type="number" min="0" max="10" step="0.5" placeholder="8.5" required>
+                    <span class="err">Điểm phải nằm trong khoảng từ 0 đến 10.</span>
+                  </div>
+                  <div class="fld" id="as-f-fb">
+                    <label for="as-fb">Phản hồi / lý do trả bài <em>*</em></label>
+                    <textarea class="inp" id="as-fb" rows="3" placeholder="Nhận xét cụ thể để học sinh sửa…"></textarea>
+                    <span class="err">Vui lòng nhập phản hồi (tối thiểu 10 ký tự).</span>
+                  </div>
+                  <div class="m-row">
+                    <button type="button" class="bt bt-j" id="as-pass-btn">Đạt</button>
+                    <button type="button" class="bt bt-o" id="as-reject-btn" style="color:var(--err-d);border-color:#FECACA">Yêu cầu làm lại</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có bài tập nào được giao</div>
+        <div class="d">Bấm thử lại để nạp dữ liệu mẫu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>ERR_ASSIGN_502 — không tải được hàng đợi chấm</b>
+        <div data-state-detail>Không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-assignment.js" defer></script>
+</body>
+</html>

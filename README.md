@@ -170,4 +170,28 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 - Mockup tham chiếu: `design/mockups/sv3/` (SV3-01, SV3-02, SV3-04, CH-03, CH-04, SV1-01, SV1-02).
 - Bảng màu & font lấy theo thiết kế Figma: `Be Vietnam Pro`, `Playfair Display`, tông giấy sử liệu `#F7F3EA` / đỏ son `#7E1B2C` / vàng đồng `#C8963E`.
 - Không lưu token hay thông tin đăng nhập trong kho mã; dữ liệu chỉ tồn tại trong `localStorage` của trình duyệt khi chạy demo.
-- Sản phẩm có sử dụng công cụ AI để hỗ trợ soạn mã nguồn và kiểm thử; nhóm đã rà soát, chạy thử và chịu trách nhiệm về nội dung.
+- Sản phẩm có sử dụng công cụ AI để hỗ trợ soạn mã nguồn và kiểm thử; nhóm đã rà soát, chạy thử và chịu trách nhiệm về nội dung. Xem chi tiết khai báo tại `docs/ai-usage-report.md`.
+
+---
+
+## 9. Phần của SV2 — Đỗ Phạm Phương Uyên (Giáo viên + Dùng chung)
+
+### Danh sách 8 màn hình phụ trách
+
+- **Giáo viên (5 màn hình — đối chiếu Figma `Uyên_Giáo Viên (SV2)`)**:
+  - `pages/teacher-dashboard.html` (`css/sv2/teacher-dashboard.css`, `js/modules/teacher-dashboard.js`): Tổng quan lớp 10A1/10A2/11A1, 4 thẻ KPI, bảng tiến độ mốc, biểu đồ SVG phổ điểm quiz tuần, bảng hoạt động gần đây có tìm kiếm nhanh.
+  - `pages/teacher-event-manage.html` (`css/sv2/teacher-event-manage.css`, `js/modules/teacher-events.js`): Kho 23 sự kiện lịch sử + bản nháp AI (`ai1`) + bản lưu trữ (`10b`), CRUD đầy đủ, lọc theo thời kỳ, sắp xếp, lưu trữ hàng loạt / khôi phục, validation năm và gợi ý sự kiện AI mô phỏng.
+  - `pages/teacher-timeline-build.html` (`css/sv2/teacher-timeline-build.css`, `js/modules/teacher-timeline.js`): Bố cục 3 cột (Kho sự kiện → Trục đang dựng kéo thả Drag & Drop → Thuộc tính mốc), tự sắp xếp theo năm, cảnh báo sai niên đại, modal xem trước phía Học sinh và công khai trục.
+  - `pages/teacher-causality-build.html` (`css/sv2/teacher-causality-build.css`, `js/modules/teacher-causality.js`): Sơ đồ SVG nhân – quả tương tác (bấm 2 nút để nối Nguyên nhân → Kết quả, bấm mũi tên xem giải thích), kiểm tra trùng & giải thích ≥ 20 ký tự, lưu trữ / khôi phục liên kết.
+  - `pages/teacher-assignment.html` (`css/sv2/teacher-assignment.css`, `js/modules/teacher-assignment.js`): Giao bài mới, đóng/mở lại bài cũ, chấm bài **Đạt** (tự đồng bộ điểm sang `scores` & `auditLog` của `js/api.js`) hoặc **Yêu cầu làm lại** (`Bị từ chối` kèm lý do).
+- **Dùng chung (3 màn hình)**:
+  - `pages/register.html` (`css/sv2/auth.css`, `js/modules/register-forgot.js`): Đăng ký tài khoản Học sinh (vào học ngay) hoặc Giáo viên (`Đang chờ` Admin duyệt, ghi trực tiếp vào `users` của `js/api.js`).
+  - `pages/forgot-password.html` (`css/sv2/auth.css`, `js/modules/register-forgot.js`): Luồng khôi phục mật khẩu 3 bước `Email → Mã OTP (6 số demo) → Mật khẩu mới`.
+  - `pages/notifications.html` (`css/sv2/notifications.css`, `js/modules/notifications.js`): Trung tâm thông báo, lọc theo 5 danh mục, bấm đánh dấu đã đọc / đánh dấu tất cả đã đọc.
+
+### Dữ liệu & Trạng thái SV2
+
+- Lưu trữ cục bộ trong `localStorage` (`sviet_sv2_teacher_v1`) qua `js/modules/teacher-store.js`, đồng bộ `subjects`, `users`, `scores` và `auditLog` với `js/api.js`.
+- Đầy đủ 9 trạng thái: `Đang tải` / `Rỗng` (`?state=empty`) / `Lỗi` (`?state=error`) / `Thành công` / `Vô hiệu hóa` / `Đang chờ` / `Bị từ chối` / `Hoàn thành` / `Đã lưu trữ`.
+- Liên kết Figma tham chiếu lưu tại `design/figma-link.txt`.
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xây dựng trục thời gian tương tác gắn các sự kiện lịch sử (kéo thả, tự sắp xếp theo năm, xem thử phía HS).">
+  <title>Dựng trục thời gian · SỬ VIỆT · GV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/teacher-timeline-build.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="teacher-timeline-build">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT · GV</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng giáo viên">
+          <a href="teacher-dashboard.html">Tổng quan</a>
+          <a href="admin-program-config.html">Giai đoạn</a>
+          <a href="teacher-event-manage.html">Sự kiện</a>
+          <a href="teacher-timeline-build.html" class="on" aria-current="page">Dựng trục</a>
+          <a href="teacher-causality-build.html">Nhân quả</a>
+          <a href="teacher-assignment.html">Giao &amp; chấm</a>
+        </nav>
+        <a class="m-bell" href="notifications.html" aria-label="Thông báo" style="margin-left:auto">🔔<i></i></a>
+        <a class="m-ava jade" href="profile.html" title="GV Hoàng Thị Hoa">HT</a>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu giảng dạy">
+          <div class="cap">GIẢNG DẠY</div>
+          <a class="m-menu" href="teacher-dashboard.html">🏠 Tổng quan lớp</a>
+          <a class="m-menu" href="admin-program-config.html">🗂 Giai đoạn</a>
+          <a class="m-menu" href="teacher-event-manage.html">📜 Sự kiện</a>
+          <a class="m-menu on" href="teacher-timeline-build.html" aria-current="page">🕰 Dựng trục</a>
+          <a class="m-menu" href="teacher-causality-build.html">🔗 Dựng nhân quả</a>
+          <a class="m-menu" href="teacher-assignment.html">📤 Giao &amp; chấm</a>
+          <div class="side-card">
+            <b style="color:var(--text)">Trạng thái trục</b><br>
+            <span id="tl-side-status">Bản nháp · 4 mốc</span>
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <div class="tc-head-row">
+            <div>
+              <h1 class="m-h1">Xây dựng trục thời gian gắn các sự kiện</h1>
+              <p class="m-sub">Bấm sự kiện bên trái để thêm mốc · kéo thả mốc để đổi thứ tự · chọn mốc để sửa thuộc tính</p>
+            </div>
+            <div class="tc-actions">
+              <button type="button" class="bt bt-o bt-sm" id="tl-sort-btn">⇅ Tự sắp xếp theo năm</button>
+              <button type="button" class="bt bt-o bt-sm" id="tl-preview-btn">Xem thử phía HS</button>
+              <button type="button" class="bt bt-p bt-sm" id="tl-publish-btn">Công khai trục</button>
+            </div>
+          </div>
+
+          <div id="tl-order-warn" class="box-warn" hidden style="margin-bottom:12px"></div>
+
+          <div class="tc-tl-grid">
+            <!-- Kho sự kiện -->
+            <section class="mc" aria-labelledby="tl-pool-title">
+              <div class="mc-h">
+                <span id="tl-pool-title">Kho sự kiện</span>
+                <span class="hint" id="tl-pool-count"></span>
+              </div>
+              <input class="inp" id="tl-pool-search" type="search" placeholder="Lọc nhanh sự kiện…" style="margin-bottom:10px" aria-label="Lọc kho sự kiện">
+              <div class="tc-pool-list" id="tl-pool"></div>
+            </section>
+
+            <!-- Trục đang dựng -->
+            <section class="mc" aria-labelledby="tl-build-title">
+              <div class="mc-h">
+                <span id="tl-build-title">Trục đang dựng</span>
+                <span class="bd b-info" id="tl-count-badge">0 mốc</span>
+              </div>
+              <div class="tc-tl-list" id="tl-list" aria-label="Danh sách mốc trên trục"></div>
+              <p class="hintline" style="margin-top:10px">Kéo thả để đổi thứ tự hiển thị; thứ tự sai niên đại sẽ được cảnh báo khi công khai.</p>
+            </section>
+
+            <!-- Thuộc tính mốc -->
+            <section class="mc tc-form-sticky" aria-labelledby="tl-prop-title">
+              <div class="mc-h">
+                <span id="tl-prop-title">Thuộc tính mốc</span>
+                <span class="hint" id="tl-prop-hint">Chọn 1 mốc</span>
+              </div>
+              <form id="tl-prop-form" novalidate style="display:flex;flex-direction:column;gap:11px">
+                <div class="fld" id="tl-f-label">
+                  <label for="tl-label">Nhãn hiển thị <em>*</em></label>
+                  <input class="inp" id="tl-label" type="text" placeholder="Tên mốc trên trục">
+                  <span class="err">Nhãn hiển thị không được để trống.</span>
+                </div>
+                <div class="fld">
+                  <label for="tl-note">Ghi chú giảng dạy</label>
+                  <textarea class="inp" id="tl-note" rows="3" placeholder="Gợi ý câu hỏi cho học sinh…"></textarea>
+                </div>
+                <div class="fld" id="tl-f-year">
+                  <label for="tl-year">Năm mốc <em>*</em></label>
+                  <input class="inp mono" id="tl-year" type="number" placeholder="905">
+                  <span class="err">Vui lòng nhập năm hợp lệ.</span>
+                </div>
+                <button type="submit" class="bt bt-p" id="tl-apply-btn">Áp dụng</button>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có trục thời gian nào</div>
+        <div class="d">Bấm thử lại để nạp dữ liệu trục mẫu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>ERR_TL_500 — không tải được trục đang dựng</b>
+        <div data-state-detail>Không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xem thử phía HS -->
+  <dialog class="ad-modal" id="tl-preview-modal" style="max-width:820px">
+    <div class="ad-modal-head">
+      <h2>Xem trước trục thời gian (phía Học sinh)</h2>
+      <button type="button" class="ad-modal-close" id="tl-preview-close" aria-label="Đóng">✕</button>
+    </div>
+    <div class="ad-modal-body">
+      <div class="tc-preview-track" id="tl-preview-track"></div>
+    </div>
+    <div class="ad-modal-foot">
+      <button type="button" class="bt bt-p bt-sm" id="tl-preview-ok">Đóng xem trước</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-timeline.js" defer></script>
+</body>
+</html>

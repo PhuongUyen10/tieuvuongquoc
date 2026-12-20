@@ -1,0 +1,40 @@
+/* ============================================================
+   [SV2-05] css/sv2/teacher-causality-build.css
+   Riêng cho trang pages/teacher-causality-build.html
+   ============================================================ */
+.tc-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tc-head-row .m-sub{margin-bottom:0}
+.tc-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tc-check{width:15px;height:15px;accent-color:var(--primary);cursor:pointer}
+.tc-check-row{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text);cursor:pointer}
+.tc-era-dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+.tc-causality-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;align-items:start}
+.tc-graph-box{
+  position:relative;border:1px solid var(--border);border-radius:var(--r-lg);
+  background:radial-gradient(circle at 20% 20%,rgba(200,150,62,.07),transparent 60%),var(--paper);
+  overflow:auto;min-height:470px;
+}
+.tc-graph-svg{display:block;width:100%;min-width:640px;height:470px;user-select:none}
+.tc-graph-node{cursor:pointer;transition:opacity .15s}
+.tc-graph-node circle{transition:stroke-width .15s,filter .15s}
+.tc-graph-node:hover circle{filter:brightness(1.08)}
+.tc-graph-node.is-cause circle{stroke:var(--gold);stroke-width:4}
+.tc-graph-node.is-effect circle{stroke:var(--jade);stroke-width:4}
+.tc-graph-edge{cursor:pointer;transition:stroke-width .15s,opacity .15s}
+.tc-graph-edge:hover{stroke-width:3.2!important}
+
+.tc-link-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto;padding-right:3px}
+.tc-link-row{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;
+  background:var(--paper);border:1px solid var(--border);font-size:12px;
+}
+.tc-link-row.arch{opacity:.68;background:var(--arch-bg)}
+.tc-link-code{font:700 11px var(--font-mono);color:var(--primary-d);background:rgba(126,27,44,.1);padding:2px 7px;border-radius:6px;flex:none}
+.tc-link-desc{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tc-graph-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.tc-graph-legend span{display:inline-flex;align-items:center;gap:5px}
+
+@media (max-width:1100px){
+  .tc-causality-grid{grid-template-columns:1fr}
+}

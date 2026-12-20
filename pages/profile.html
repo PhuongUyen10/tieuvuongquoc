@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hồ sơ học sinh SỬ VIỆT TimeLine: thống kê tiến độ học tập và cập nhật thông tin cá nhân.">
+  <title>Hồ sơ cá nhân · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="visitor-stem-overview.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng tài khoản">
+          <a href="visitor-stem-overview.html">← Tổng quan</a>
+          <a href="profile.html" class="on" aria-current="page">Hồ sơ</a>
+          <a href="settings.html">Cài đặt</a>
+        </nav>
+        <div class="m-ava" style="margin-left:auto" title="Học sinh" aria-label="Học sinh">MA</div>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <h1 class="m-h1">Hồ sơ học sinh</h1>
+        <div class="m-sub">Xem thống kê học tập và cập nhật thông tin cá nhân · lưu vào bảng <code>users</code> (db.json ↔ LocalStorage).</div>
+
+        <div class="vs-profile-grid">
+          <aside class="mc" style="text-align:center" aria-label="Tóm tắt hồ sơ">
+            <div class="m-ava vs-big-avatar" id="pf-avatar">MA</div>
+            <div style="font-weight:800;font-size:16px" id="pf-display-name">Đang tải…</div>
+            <div class="hintline" id="pf-role-line"></div>
+            <div class="m-row" style="justify-content:center;margin:10px 0" id="pf-badges"></div>
+            <div class="grid g3" style="gap:8px;margin-top:8px">
+              <div class="vs-hl"><div class="l">Mốc đã học</div><div class="v" id="pf-stat-learned">—</div></div>
+              <div class="vs-hl"><div class="l">Điểm TB</div><div class="v" id="pf-stat-avg">—</div></div>
+              <div class="vs-hl"><div class="l">Chuỗi ngày</div><div class="v" id="pf-stat-streak">—</div></div>
+            </div>
+            <p class="hintline" style="margin-top:12px" id="pf-joined"></p>
+          </aside>
+
+          <section class="mc" aria-labelledby="pf-form-title">
+            <div class="mc-h">
+              <span id="pf-form-title">Thông tin hồ sơ</span>
+              <button type="button" class="bt bt-o bt-sm" id="pf-edit">Chỉnh sửa</button>
+            </div>
+            <form id="pf-form" novalidate>
+              <div class="grid g2" style="gap:12px">
+                <div class="fld">
+                  <label for="pf-name">Họ và tên <em>*</em></label>
+                  <input class="inp" id="pf-name" type="text" autocomplete="name" disabled aria-describedby="pf-name-err">
+                  <span class="err" id="pf-name-err">Họ tên từ 2–60 ký tự.</span>
+                </div>
+                <div class="fld">
+                  <label for="pf-email">Email <em>*</em></label>
+                  <input class="inp" id="pf-email" type="email" autocomplete="email" disabled aria-describedby="pf-email-err">
+                  <span class="err" id="pf-email-err">Email không hợp lệ.</span>
+                </div>
+                <div class="fld">
+                  <label for="pf-cls">Lớp</label>
+                  <select class="inp" id="pf-cls" disabled>
+                    <option value="10A1">10A1</option>
+                    <option value="10A2">10A2</option>
+                    <option value="11A1">11A1</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="pf-fav">Mốc yêu thích</label>
+                  <input class="inp" id="pf-fav" type="text" disabled aria-describedby="pf-fav-err">
+                  <span class="err" id="pf-fav-err">Tối đa 80 ký tự.</span>
+                </div>
+                <div class="fld" style="grid-column:1/-1">
+                  <label for="pf-bio">Giới thiệu bản thân</label>
+                  <textarea class="inp" id="pf-bio" rows="3" disabled aria-describedby="pf-bio-err"></textarea>
+                  <span class="err" id="pf-bio-err">Tối đa 300 ký tự.</span>
+                </div>
+              </div>
+
+              <div class="box-error" id="pf-error" role="alert" hidden style="margin-top:12px"></div>
+
+              <div class="m-row" style="margin-top:12px">
+                <button type="submit" class="bt bt-d" id="pf-save" disabled>Lưu thay đổi</button>
+                <button type="button" class="bt bt-o" id="pf-cancel" hidden disabled>Hủy thay đổi</button>
+                <span class="hintline" id="pf-hint">Nút Lưu chỉ mở khi có trường được sửa.</span>
+              </div>
+            </form>
+
+            <div class="box-info" style="margin-top:12px;font-size:11.5px">
+              Quy trình: bấm <b>Chỉnh sửa</b> để mở khóa các trường → sửa nội dung → nút <b>Lưu thay đổi</b> chỉ bật khi dữ liệu hợp lệ và thực sự thay đổi → lưu vào <code>users</code> và ghi nhật ký kiểm toán.
+            </div>
+          </section>
+        </div>
+
+        <p class="hintline" style="margin-top:14px">Xem hồ sơ người dùng khác (demo phân quyền hiển thị): thêm <code>?user=u02</code> hoặc <code>?user=u10</code> vào URL · Trạng thái demo: <code>?state=error</code> / <code>?state=empty</code>.</p>
+      </main>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang tải hồ sơ…</b>
+        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:70%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:50%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có dữ liệu hồ sơ</div>
+        <div class="d">Người dùng này chưa có thông tin học tập để hiển thị. Bạn có thể thử lại.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b style="font-size:14px">Không thể tải hồ sơ</b>
+        <div data-state-detail>Không tìm thấy hồ sơ người dùng hoặc không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/profile-settings.js" defer></script>
+</body>
+</html>

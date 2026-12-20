@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tổng quan hệ thống quản trị SỬ VIỆT TimeLine: người dùng, thời kỳ, thử thách, biểu đồ hoạt động và kiểm duyệt phản hồi.">
+  <title>Tổng quan quản trị · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="admin-dashboard">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="admin-dashboard.html"><i></i>SỬ VIỆT · ADMIN</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng quản trị">
+          <a href="admin-dashboard.html" class="on" aria-current="page">Tổng quan</a>
+          <a href="admin-user-management.html">Tài khoản</a>
+          <a href="#feedbacks">Kiểm duyệt</a>
+          <a href="admin-program-config.html">Cấu hình</a>
+        </nav>
+        <div class="m-search" aria-hidden="true">🔎 Tìm nhanh…</div>
+        <a class="m-bell" href="#feedbacks" aria-label="Thông báo và kiểm duyệt phản hồi">🔔<i></i></a>
+        <div class="m-ava hue" title="Quản trị viên" aria-label="Quản trị viên">QT</div>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu quản trị">
+          <div class="cap">Hệ thống</div>
+          <a class="m-menu on" href="admin-dashboard.html" aria-current="page">📊 Tổng quan</a>
+          <a class="m-menu" href="admin-user-management.html">👥 Tài khoản</a>
+          <a class="m-menu" href="#feedbacks">💬 Kiểm duyệt phản hồi</a>
+          <a class="m-menu" href="admin-program-config.html">🎛 Cấu hình</a>
+          <div class="side-card">
+            <b style="color:var(--jade)">Hệ thống ổn định</b><br>
+            <span id="ad-db-source">Mock API 200 OK · độ trễ ~240 ms.</span><br>
+            <button type="button" class="bt bt-o bt-xs" id="ad-reset" style="margin-top:8px">↺ Đặt lại dữ liệu mẫu</button>
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <h1 class="m-h1">Tổng quan hệ thống</h1>
+          <div class="m-sub" id="ad-updated">7 ngày gần nhất · đang cập nhật…</div>
+
+          <div class="box-warn" id="ad-pending-banner" style="margin-bottom:14px" role="status" hidden></div>
+
+          <div class="grid g4" id="ad-kpis" style="margin-bottom:14px" aria-label="Chỉ số chính"></div>
+
+          <div class="grid g21">
+            <section class="mc" aria-labelledby="ad-line-title">
+              <div class="mc-h"><span id="ad-line-title">Hoạt động 7 ngày</span><span class="hint">2 chuỗi: bài nộp &amp; lượt học</span></div>
+              <div id="ad-line"></div>
+            </section>
+            <section class="mc" aria-labelledby="ad-donut-title">
+              <div class="mc-h"><span id="ad-donut-title">Cơ cấu vai trò</span></div>
+              <div id="ad-donut" style="display:flex;flex-direction:column;align-items:center;gap:4px"></div>
+            </section>
+          </div>
+
+          <section class="mc" id="feedbacks" style="margin-top:14px" aria-labelledby="ad-fb-title">
+            <div class="mc-h"><span id="ad-fb-title">Kiểm duyệt phản hồi chủ đề</span><span id="ad-fb-count"></span></div>
+            <div id="ad-feedbacks"></div>
+          </section>
+
+          <section class="mc" style="margin-top:14px" aria-labelledby="ad-audit-title">
+            <div class="mc-h"><span id="ad-audit-title">Nhật ký kiểm toán gần đây</span><span class="hint">Ghi nhận thao tác quản trị &amp; hệ thống</span></div>
+            <div class="table-wrap">
+              <table class="mt mt-cards">
+                <thead>
+                  <tr><th scope="col">Thời gian</th><th scope="col">Tác nhân</th><th scope="col">Hành động</th><th scope="col">Đối tượng</th></tr>
+                </thead>
+                <tbody id="ad-audit"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="hintline" style="text-align:center;margin-top:18px">Dữ liệu được đồng bộ db.json ↔ LocalStorage qua <code>js/api.js</code> · Trạng thái demo: <code>?state=empty</code> / <code>?state=error</code>.</p>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang tải bảng điều khiển…</b>
+        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:70%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:50%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có dữ liệu tổng quan</div>
+        <div class="d">Hệ thống chưa có dữ liệu để tổng hợp. Bạn có thể thử lại hoặc đặt lại dữ liệu mẫu từ trang Cấu hình.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b style="font-size:14px">Không thể tải tổng quan hệ thống</b>
+        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-dashboard.js" defer></script>
+</body>
+</html>

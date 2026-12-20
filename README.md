@@ -2,7 +2,9 @@
 
 Website học Lịch sử Việt Nam bằng **trục thời gian tương tác**, **thử thách trắc nghiệm** và **quản trị nội dung**. Kho bài tập lớn môn CSE122, nhóm thực hiện trên nền web tĩnh (HTML + CSS + JavaScript thuần, không cần build).
 
-Phần trong nhánh này là **phần của SV3 — Mai Thị Quyên** (Quản trị viên + Khách + dùng chung + core API), được dựng theo đúng phân vai và cấu trúc thư mục nhóm.
+Nhánh `dev` hiện tích hợp đầy đủ phần của **2 thành viên**:
+- **SV2 — Đỗ Phạm Phương Uyên**: Giáo viên (5 màn hình) + Dùng chung (3 màn hình: đăng ký, quên mật khẩu, thông báo).
+- **SV3 — Mai Thị Quyên**: Quản trị viên (3 màn hình) + Khách (3 màn hình) + Dùng chung (2 màn hình: hồ sơ, cài đặt) + Core API (`js/api.js`, `db.json`, `css/style.css`).
 
 ---
 
@@ -20,6 +22,17 @@ npx serve .
 
 Sau đó mở:
 
+### Phần của SV2 — Giáo viên & Dùng chung (8 trang)
+- Giáo viên — Tổng quan lớp: <http://localhost:8000/pages/teacher-dashboard.html>
+- Giáo viên — Quản lý sự kiện: <http://localhost:8000/pages/teacher-event-manage.html>
+- Giáo viên — Dựng trục thời gian: <http://localhost:8000/pages/teacher-timeline-build.html>
+- Giáo viên — Dựng sơ đồ nhân – quả: <http://localhost:8000/pages/teacher-causality-build.html>
+- Giáo viên — Giao & chấm bài: <http://localhost:8000/pages/teacher-assignment.html>
+- Dùng chung — Đăng ký tài khoản: <http://localhost:8000/pages/register.html>
+- Dùng chung — Quên mật khẩu: <http://localhost:8000/pages/forgot-password.html>
+- Dùng chung — Thông báo: <http://localhost:8000/pages/notifications.html>
+
+### Phần của SV3 — Khách, Hồ sơ & Quản trị (8 trang)
 - Khách — Tổng quan: <http://localhost:8000/pages/visitor-stem-overview.html>
 - Khách — Xem thử thử thách: <http://localhost:8000/pages/visitor-challenge-preview.html>
 - Khách — Gửi phản hồi: <http://localhost:8000/pages/visitor-topic-feedback.html>
@@ -40,34 +53,63 @@ Sau đó mở:
 ├── db.json                  # Dữ liệu mẫu dùng chung (users, subjects, projects, tasks, challenges,
 │                            #   submissions, scores, feedbacks, config, meta.activity7d, meta.auditLog)
 ├── css/
-│   ├── style.css            # Design tokens, layout, component dùng chung + vùng .ad-* (Admin) & .vs-* (Visitor/Học sinh)
-│   └── responsive.css       # Breakpoints 1100 / 900 / 720 / 520px
+│   ├── style.css            # Design tokens, layout, component dùng chung + vùng .ad-* & .vs-* (SV3)
+│   ├── responsive.css       # Breakpoints 1100 / 900 / 720 / 520px dùng chung
+│   └── sv2/                 # CSS tách riêng theo từng trang của SV2 (kèm responsive riêng)
+│       ├── teacher-dashboard.css
+│       ├── teacher-event-manage.css
+│       ├── teacher-timeline-build.css
+│       ├── teacher-causality-build.css
+│       ├── teacher-assignment.css
+│       ├── auth.css
+│       └── notifications.css
 ├── js/
 │   ├── api.js               # Core mock API dùng chung: db.json ↔ LocalStorage, CRUD, config, audit, stats, UI helper
 │   └── modules/
-│       ├── visitor.js       # 3 trang Khách (tổng quan, xem thử + quiz, gửi phản hồi)
-│       ├── profile-settings.js # Hồ sơ học sinh + Cài đặt trải nghiệm
-│       ├── admin-dashboard.js  # Tổng quan quản trị (KPI, biểu đồ, kiểm duyệt phản hồi, nhật ký)
-│       ├── admin-users.js      # Quản lý tài khoản (duyệt/từ chối/khóa mềm/lưu trữ/vai trò)
-│       └── admin-config.js     # Cấu hình giai đoạn lịch sử, chủ đề hiển thị, ngưỡng huy hiệu
+│       ├── teacher-store.js       # [SV2] Kho dữ liệu LocalStorage cho Giáo viên & Thông báo
+│       ├── teacher-dashboard.js   # [SV2] Tổng quan lớp học + biểu đồ SVG phổ điểm
+│       ├── teacher-events.js      # [SV2] CRUD sự kiện lịch sử, lọc/sắp xếp, lưu trữ, gợi ý AI
+│       ├── teacher-timeline.js    # [SV2] Dựng trục thời gian kéo thả Drag & Drop + xem trước HS
+│       ├── teacher-causality.js   # [SV2] Sơ đồ SVG nhân – quả tương tác + lưu trữ liên kết
+│       ├── teacher-assignment.js  # [SV2] Giao bài, chấm Đạt / Yêu cầu làm lại (đồng bộ scores)
+│       ├── register-forgot.js     # [SV2] Đăng ký tài khoản + Quên mật khẩu 3 bước OTP
+│       ├── notifications.js       # [SV2] Trung tâm thông báo + lọc danh mục + đánh dấu đã đọc
+│       ├── visitor.js             # [SV3] 3 trang Khách (tổng quan, xem thử + quiz, gửi phản hồi)
+│       ├── profile-settings.js    # [SV3] Hồ sơ học sinh + Cài đặt trải nghiệm
+│       ├── admin-dashboard.js     # [SV3] Tổng quan quản trị (KPI, biểu đồ, kiểm duyệt phản hồi, nhật ký)
+│       ├── admin-users.js         # [SV3] Quản lý tài khoản (duyệt/từ chối/khóa mềm/lưu trữ/vai trò)
+│       └── admin-config.js        # [SV3] Cấu hình giai đoạn lịch sử, chủ đề hiển thị, ngưỡng huy hiệu
 ├── pages/
-│   ├── visitor-stem-overview.html
-│   ├── visitor-challenge-preview.html
-│   ├── visitor-topic-feedback.html
-│   ├── profile.html
-│   ├── settings.html
-│   ├── admin-dashboard.html
-│   ├── admin-user-management.html
-│   └── admin-program-config.html
-└── design/
-    └── mockups/sv3/         # Ảnh mockup tham chiếu (Figma → PNG) cho các màn SV3 phụ trách
+│   ├── teacher-dashboard.html        # [SV2]
+│   ├── teacher-event-manage.html     # [SV2]
+│   ├── teacher-timeline-build.html   # [SV2]
+│   ├── teacher-causality-build.html  # [SV2]
+│   ├── teacher-assignment.html       # [SV2]
+│   ├── register.html                 # [SV2]
+│   ├── forgot-password.html          # [SV2]
+│   ├── notifications.html            # [SV2]
+│   ├── visitor-stem-overview.html    # [SV3]
+│   ├── visitor-challenge-preview.html# [SV3]
+│   ├── visitor-topic-feedback.html   # [SV3]
+│   ├── profile.html                  # [SV3]
+│   ├── settings.html                 # [SV3]
+│   ├── admin-dashboard.html          # [SV3]
+│   ├── admin-user-management.html    # [SV3]
+│   └── admin-program-config.html     # [SV3]
+├── design/
+│   ├── figma-link.txt       # Liên kết Figma BTL-09 của SV2
+│   └── mockups/
+│       ├── sv2/             # 8 ảnh mockup PNG xuất từ Figma cho các màn SV2 phụ trách
+│       └── sv3/             # 7 ảnh mockup PNG tham chiếu cho các màn SV3 phụ trách
+└── docs/
+    └── ai-usage-report.md   # Khai báo sử dụng công cụ AI (AI Usage Disclosure)
 ```
 
-Các vùng giao diện dành cho thành viên khác đã được chừa sẵn trong `css/style.css`:
+Phân vùng CSS để tránh xung đột khi làm việc nhóm:
 
-- `.st-*`, `.auth-*` — vùng của **SV1** (học sinh, xác thực).
-- `.tc-*`, `.lb-*` — vùng của **SV2** (trắc nghiệm, bảng xếp hạng).
-- `.ad-*`, `.vs-*` — vùng của **SV3** (quản trị, khách, hồ sơ, cài đặt).
+- `.st-*`, `.auth-*` — vùng dành cho **SV1** (học sinh, xác thực) trong `css/style.css`.
+- `.tc-*` — CSS tách riêng theo từng trang của **SV2** trong `css/sv2/*.css`.
+- `.ad-*`, `.vs-*` — vùng của **SV3** (quản trị, khách, hồ sơ, cài đặt) trong `css/style.css`.
 - Các biến màu/typography dùng chung nằm trong `:root` của `css/style.css`.
 
 ---

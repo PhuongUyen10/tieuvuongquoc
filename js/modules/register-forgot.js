@@ -121,14 +121,14 @@
             '<span class="bd b-warn" style="margin-bottom:6px">Đang chờ duyệt</span><br>' +
             '<b>Tài khoản Giáo viên đã gửi tới Admin!</b><br>' +
             'Hồ sơ <b>' + SV.ui.escapeHtml(created.name) + '</b> (' + SV.ui.escapeHtml(created.email) + ') đang chờ Quản trị viên kiểm duyệt. ' +
-            '<a href="admin-user-management.html">Xem trong Quản lý tài khoản →</a>';
+            '<a href="notifications.html">Xem trong Quản lý tài khoản →</a>';
           SV.ui.toast('Đã gửi yêu cầu tạo tài khoản Giáo viên (Đang chờ duyệt).', 'warn');
         } else {
           statusBox.className = 'box-success';
           statusBox.innerHTML =
             '<span class="bd b-ok" style="margin-bottom:6px">Thành công</span><br>' +
             '<b>Chào mừng ' + SV.ui.escapeHtml(created.name) + '!</b> Tài khoản Học sinh lớp ' + SV.ui.escapeHtml(created.className) + ' đã sẵn sàng. ' +
-            '<a href="profile.html">Đi tới Hồ sơ cá nhân →</a>';
+            '<a href="teacher-dashboard.html">Đi tới Hồ sơ cá nhân →</a>';
           SV.ui.toast('Đăng ký tài khoản Học sinh thành công!', 'ok');
         }
         statusBox.hidden = false;

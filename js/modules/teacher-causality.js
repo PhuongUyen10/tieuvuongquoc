@@ -264,6 +264,13 @@
       isEmpty: function (rows) { return !rows; },
       render: function () {
         populateSelects();
+        var fromParam = new URLSearchParams(location.search).get('from');
+        if (fromParam && eventById(fromParam)) {
+          document.getElementById('cs-from').value = fromParam;
+          pickStep = 'to';
+          document.getElementById('cs-pick-hint').textContent = 'Đã chọn sẵn Nguyên nhân · bấm 1 nút trên sơ đồ để chọn Kết quả';
+          setTimeout(function () { SV.ui.toast('Đã chọn sẵn Nguyên nhân từ màn hình trước.', 'ok'); }, 220);
+        }
         renderGraph();
         renderList();
       },

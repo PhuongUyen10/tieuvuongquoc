@@ -219,7 +219,15 @@
     SV.ui.runView(app, function () {
       return SV2.wait(180).then(function () {
         store = SV2.load();
-        if (store.assignments.length) activeAssignId = store.assignments[0].id;
+        var params = new URLSearchParams(location.search);
+        var qAssign = params.get('assign');
+        var qSub = params.get('sub');
+        if (qAssign && store.assignments.some(function (a) { return a.id === qAssign; })) {
+          activeAssignId = qAssign;
+        } else if (store.assignments.length) {
+          activeAssignId = store.assignments[0].id;
+        }
+        if (qSub) activeSubId = qSub;
         return store.assignments;
       });
     }, {
@@ -227,6 +235,10 @@
       render: function () {
         renderAssignments();
         renderGrading();
+        if (new URLSearchParams(location.search).get('sub')) {
+          var sec = document.getElementById('as-grading-section');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       },
       errorDetail: 'ERR_ASSIGN_502 — không tải được hàng đợi chấm.'
     });

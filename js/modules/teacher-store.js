@@ -159,6 +159,22 @@
     return new Promise(function (resolve) { setTimeout(resolve, ms || 180); });
   }
 
+  function eventThumb(ev, color) {
+    if (ev && ev.imageUrl && /^https?:\/\//i.test(ev.imageUrl.trim())) {
+      return ev.imageUrl.trim();
+    }
+    var bg = (color || '#7E1B2C').replace('#', '%23');
+    var yr = encodeURIComponent(formatYearRange(ev && ev.startYear, ev && ev.endYear));
+    var code = encodeURIComponent('#' + (ev && ev.code ? ev.code : '01'));
+    return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 140'%3E" +
+      "%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='" + bg + "'/%3E%3Cstop offset='1' stop-color='%235A1120'/%3E%3C/linearGradient%3E%3C/defs%3E" +
+      "%3Crect width='320' height='140' rx='10' fill='url(%23g)'/%3E" +
+      "%3Ccircle cx='286' cy='24' r='44' fill='%23C8963E' opacity='.22'/%3E" +
+      "%3Ctext x='18' y='34' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FDE68A'%3E" + code + "%3C/text%3E" +
+      "%3Ctext x='18' y='92' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFFDF8'%3E" + yr + "%3C/text%3E" +
+      "%3Ctext x='18' y='118' font-family='sans-serif' font-size='11' fill='%23FFF6E8' opacity='.85'%3ET%C6%B0%20li%E1%BB%87u%20minh%20h%E1%BB%8Da%20S%E1%BB%AC%20VI%E1%BB%86T%3C/text%3E%3C/svg%3E";
+  }
+
   window.SV2 = {
     load: load,
     save: save,
@@ -166,6 +182,7 @@
     formatYear: formatYear,
     formatYearRange: formatYearRange,
     formatDue: formatDue,
-    wait: wait
+    wait: wait,
+    eventThumb: eventThumb
   };
 })();

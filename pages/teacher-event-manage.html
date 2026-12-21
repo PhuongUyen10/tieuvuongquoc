@@ -54,9 +54,10 @@
           <div class="tc-head-row">
             <div>
               <h1 class="m-h1">Kho sự kiện lịch sử</h1>
-              <p class="m-sub">Nhập thời kỳ, sự kiện, mốc thời gian · sự kiện sai dùng Lưu trữ thay xóa vĩnh viễn</p>
+              <p class="m-sub">Nhập thời kỳ, sự kiện, mốc thời gian &amp; hình minh họa · sự kiện sai dùng Lưu trữ thay xóa vĩnh viễn</p>
             </div>
             <div class="tc-actions">
+              <button type="button" class="bt bt-o bt-sm" id="ev-view-toggle" aria-pressed="false">🖼 Gallery minh họa</button>
               <button type="button" class="bt bt-h bt-sm" id="ev-ai-btn">✨ AI gợi ý sự kiện</button>
               <button type="button" class="bt bt-p bt-sm" id="ev-new-btn">+ Tạo sự kiện</button>
             </div>
@@ -85,7 +86,7 @@
                 </div>
               </div>
 
-              <div class="table-wrap">
+              <div class="table-wrap" id="ev-table-wrap">
                 <table class="mt mt-cards">
                   <thead>
                     <tr>
@@ -101,6 +102,8 @@
                   <tbody id="ev-tbody"></tbody>
                 </table>
               </div>
+
+              <div class="tc-gallery-grid" id="ev-gallery" hidden aria-label="Gallery ảnh minh họa sự kiện"></div>
             </section>
 
             <section class="mc tc-form-sticky" aria-labelledby="ev-form-title">
@@ -134,6 +137,13 @@
                     <input class="inp mono" id="ev-end" type="number" placeholder="938" required>
                     <span class="err">Năm kết thúc phải ≥ năm bắt đầu.</span>
                   </div>
+                </div>
+
+                <div class="fld" id="ev-f-image">
+                  <label for="ev-image">Hình minh họa (URL ảnh, tùy chọn)</label>
+                  <input class="inp" id="ev-image" type="url" placeholder="https://… (để trống sẽ tự sinh thẻ tư liệu)">
+                  <span class="err">Đường dẫn ảnh phải bắt đầu bằng http:// hoặc https://</span>
+                  <div class="tc-img-preview" id="ev-img-preview"></div>
                 </div>
 
                 <div class="fld" id="ev-f-desc">

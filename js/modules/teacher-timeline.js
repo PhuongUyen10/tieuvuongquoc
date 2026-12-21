@@ -244,6 +244,21 @@
     SV.ui.runView(app, function () {
       return SV2.wait(180).then(function () {
         store = SV2.load();
+        var addId = new URLSearchParams(location.search).get('addEvent');
+        if (addId) {
+          var existingIdx = store.timeline.milestones.findIndex(function (m) { return m.eventId === addId; });
+          if (existingIdx !== -1) {
+            selectedIdx = existingIdx;
+          } else {
+            var evObj = store.events.find(function (e) { return e.id === addId; });
+            if (evObj) {
+              store.timeline.milestones.push({ eventId: evObj.id, label: evObj.name, year: evObj.startYear, note: evObj.description || '' });
+              selectedIdx = store.timeline.milestones.length - 1;
+              SV2.save(store);
+              setTimeout(function () { SV.ui.toast('Đã chuyển tiếp & gắn mốc “' + evObj.name + '” lên trục.', 'ok'); }, 220);
+            }
+          }
+        }
         return store.timeline;
       });
     }, {

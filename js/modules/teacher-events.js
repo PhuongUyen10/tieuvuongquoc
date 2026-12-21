@@ -126,6 +126,8 @@
           '<td data-label="Trạng thái">' + statusBadge(e.status) + '</td>' +
           '<td data-label="Thao tác"><div class="tc-row-actions">' +
             '<button type="button" class="bt bt-o bt-xs" data-act="edit" data-id="' + e.id + '">Sửa</button>' +
+            (isArch ? '' : '<a class="bt bt-o bt-xs" href="teacher-timeline-build.html?addEvent=' + encodeURIComponent(e.id) + '" title="Đưa sự kiện lên Trục thời gian">🕰</a>') +
+            (isArch ? '' : '<a class="bt bt-o bt-xs" href="teacher-causality-build.html?from=' + encodeURIComponent(e.id) + '" title="Nối quan hệ Nhân – quả từ sự kiện này">🔗</a>') +
             archBtn +
             '<button type="button" class="bt bt-o bt-xs" data-act="delete" data-id="' + e.id + '">Xóa</button>' +
           '</div></td>' +

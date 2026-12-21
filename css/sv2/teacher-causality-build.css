@@ -10,10 +10,12 @@
 .tc-era-dot{width:8px;height:8px;border-radius:50%;flex:none}
 
 .tc-causality-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;align-items:start}
+.tc-causality-grid>*{min-width:0}
+.tc-causality-grid select.inp{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .tc-graph-box{
   position:relative;border:1px solid var(--border);border-radius:var(--r-lg);
   background:radial-gradient(circle at 20% 20%,rgba(200,150,62,.07),transparent 60%),var(--paper);
-  overflow:auto;min-height:470px;
+  overflow:auto;min-height:470px;max-width:100%;
 }
 .tc-graph-svg{display:block;width:100%;min-width:640px;height:470px;user-select:none}
 .tc-graph-node{cursor:pointer;transition:opacity .15s}
@@ -27,7 +29,7 @@
 .tc-link-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto;padding-right:3px}
 .tc-link-row{
   display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;
-  background:var(--paper);border:1px solid var(--border);font-size:12px;
+  background:var(--paper);border:1px solid var(--border);font-size:12px;min-width:0;
 }
 .tc-link-row.arch{opacity:.68;background:var(--arch-bg)}
 .tc-link-code{font:700 11px var(--font-mono);color:var(--primary-d);background:rgba(126,27,44,.1);padding:2px 7px;border-radius:6px;flex:none}
@@ -36,5 +38,5 @@
 .tc-graph-legend span{display:inline-flex;align-items:center;gap:5px}
 
 @media (max-width:1100px){
-  .tc-causality-grid{grid-template-columns:1fr}
+  .tc-causality-grid{grid-template-columns:minmax(0,1fr)}
 }

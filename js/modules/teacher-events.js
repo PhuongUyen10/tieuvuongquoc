@@ -28,11 +28,29 @@
     if (inp) inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
   }
 
+  var viewMode = 'table';
+
+  function updateImgPreview() {
+    var box = document.getElementById('ev-img-preview');
+    if (!box) return;
+    var url = document.getElementById('ev-image').value.trim();
+    var p = periodById(document.getElementById('ev-period').value);
+    var fakeEv = {
+      code: document.getElementById('ev-id').value ? '#' : 'Mới',
+      startYear: document.getElementById('ev-start').value || 938,
+      endYear: document.getElementById('ev-end').value || 938,
+      imageUrl: url
+    };
+    var src = SV2.eventThumb(fakeEv, p.color);
+    box.innerHTML = '<img src="' + SV.ui.escapeHtml(src) + '" alt="Xem trước hình minh họa sự kiện">';
+  }
+
   function validateForm() {
     var name = document.getElementById('ev-name').value.trim();
     var period = document.getElementById('ev-period').value;
     var startRaw = document.getElementById('ev-start').value.trim();
     var endRaw = document.getElementById('ev-end').value.trim();
+    var imgRaw = document.getElementById('ev-image').value.trim();
     var start = Number(startRaw);
     var end = Number(endRaw);
 
@@ -40,13 +58,15 @@
     var okPeriod = !!period;
     var okStart = startRaw !== '' && !isNaN(start);
     var okEnd = endRaw !== '' && !isNaN(end) && (!okStart || end >= start);
+    var okImg = imgRaw === '' || /^https?:\/\/.+/i.test(imgRaw);
 
     setBad('ev-f-name', !okName);
     setBad('ev-f-period', !okPeriod);
     setBad('ev-f-start', !okStart);
     setBad('ev-f-end', !okEnd);
+    setBad('ev-f-image', !okImg);
 
-    return okName && okPeriod && okStart && okEnd;
+    return okName && okPeriod && okStart && okEnd && okImg;
   }
 
   function resetForm() {
@@ -55,7 +75,8 @@
     document.getElementById('ev-form-title').textContent = 'Tạo sự kiện mới';
     document.getElementById('ev-mode-badge').textContent = 'Tạo mới';
     document.getElementById('ev-mode-badge').className = 'bd b-info';
-    ['ev-f-name', 'ev-f-period', 'ev-f-start', 'ev-f-end'].forEach(function (id) { setBad(id, false); });
+    ['ev-f-name', 'ev-f-period', 'ev-f-start', 'ev-f-end', 'ev-f-image'].forEach(function (id) { setBad(id, false); });
+    updateImgPreview();
   }
 
   function fillForm(ev) {
@@ -64,11 +85,13 @@
     document.getElementById('ev-period').value = ev.periodId;
     document.getElementById('ev-start').value = ev.startYear;
     document.getElementById('ev-end').value = ev.endYear;
+    document.getElementById('ev-image').value = ev.imageUrl || '';
     document.getElementById('ev-desc').value = ev.description || '';
     document.getElementById('ev-form-title').textContent = 'Chỉnh sửa sự kiện #' + ev.code;
     document.getElementById('ev-mode-badge').textContent = 'Đang sửa';
     document.getElementById('ev-mode-badge').className = 'bd b-warn';
-    ['ev-f-name', 'ev-f-period', 'ev-f-start', 'ev-f-end'].forEach(function (id) { setBad(id, false); });
+    ['ev-f-name', 'ev-f-period', 'ev-f-start', 'ev-f-end', 'ev-f-image'].forEach(function (id) { setBad(id, false); });
+    updateImgPreview();
     document.getElementById('ev-name').focus();
   }
 
@@ -134,6 +157,35 @@
         '</tr>'
       );
     }).join('');
+
+    var tableWrap = document.getElementById('ev-table-wrap');
+    var galEl = document.getElementById('ev-gallery');
+    if (tableWrap && galEl) {
+      tableWrap.hidden = viewMode !== 'table';
+      galEl.hidden = viewMode !== 'gallery';
+      if (viewMode === 'gallery') {
+        galEl.innerHTML = rows.map(function (e) {
+          var p = periodById(e.periodId);
+          var isArch = e.status === 'archived';
+          var thumb = SV2.eventThumb(e, p.color);
+          return (
+            '<article class="tc-gal-card' + (isArch ? ' arch' : '') + '">' +
+              '<img src="' + SV.ui.escapeHtml(thumb) + '" alt="' + SV.ui.escapeHtml(e.name) + '" loading="lazy">' +
+              '<div class="tc-gal-body">' +
+                '<div class="m-row between"><span class="tc-era-tag"><i class="tc-era-dot" style="background:' + SV.ui.escapeHtml(p.color) + '"></i>' + SV.ui.escapeHtml(p.name) + '</span>' + statusBadge(e.status) + '</div>' +
+                '<h3>' + SV.ui.escapeHtml(e.code + ' · ' + e.name) + '</h3>' +
+                '<p>' + SV.ui.escapeHtml(e.description || 'Chưa có mô tả chi tiết.') + '</p>' +
+                '<div class="tc-row-actions">' +
+                  '<button type="button" class="bt bt-o bt-xs" data-gal-edit="' + e.id + '">Sửa</button>' +
+                  (isArch ? '' : '<a class="bt bt-o bt-xs" href="teacher-timeline-build.html?addEvent=' + encodeURIComponent(e.id) + '">🕰 Trục</a>') +
+                  (isArch ? '' : '<a class="bt bt-o bt-xs" href="teacher-causality-build.html?from=' + encodeURIComponent(e.id) + '">🔗 Nhân quả</a>') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+    }
     updateBulkBtn();
   }
 
@@ -265,6 +317,7 @@
         periodId: document.getElementById('ev-period').value,
         startYear: Number(document.getElementById('ev-start').value),
         endYear: Number(document.getElementById('ev-end').value),
+        imageUrl: document.getElementById('ev-image').value.trim(),
         description: document.getElementById('ev-desc').value.trim()
       };
 
@@ -289,6 +342,30 @@
       }
     });
 
+    var viewBtn = document.getElementById('ev-view-toggle');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', function () {
+        viewMode = viewMode === 'table' ? 'gallery' : 'table';
+        viewBtn.setAttribute('aria-pressed', String(viewMode === 'gallery'));
+        viewBtn.textContent = viewMode === 'gallery' ? '📋 Dạng bảng' : '🖼 Gallery minh họa';
+        render();
+      });
+    }
+    var galEl = document.getElementById('ev-gallery');
+    if (galEl) {
+      galEl.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-gal-edit]');
+        if (!btn) return;
+        var item = store.events.find(function (e) { return e.id === btn.dataset.galEdit; });
+        if (item) fillForm(item);
+      });
+    }
+    ['ev-image', 'ev-period', 'ev-start', 'ev-end'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateImgPreview);
+      if (el) el.addEventListener('change', updateImgPreview);
+    });
+
     SV.ui.runView(app, function () {
       return Promise.all([SV.api.get('subjects'), SV2.wait(180)]).then(function (res) {
         periods = res[0] || [];
@@ -299,6 +376,7 @@
       isEmpty: function (rows) { return !rows || rows.length === 0; },
       render: function () {
         populatePeriods();
+        updateImgPreview();
         render();
       },
       errorDetail: 'ERR_EVENT_504 — không tải được kho sự kiện.'

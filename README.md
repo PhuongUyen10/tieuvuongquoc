@@ -23,8 +23,8 @@ Sau đó mở:
 - Khách — Tổng quan: <http://localhost:8000/pages/visitor-stem-overview.html>
 - Khách — Xem thử thử thách: <http://localhost:8000/pages/visitor-challenge-preview.html>
 - Khách — Gửi phản hồi: <http://localhost:8000/pages/visitor-topic-feedback.html>
-- Học sinh — Hồ sơ: <http://localhost:8000/pages/profile.html>
-- Học sinh — Cài đặt: <http://localhost:8000/pages/settings.html>
+- Dùng chung — Hồ sơ (mọi vai trò): <http://localhost:8000/pages/profile.html>
+- Dùng chung — Cài đặt (mọi vai trò): <http://localhost:8000/pages/settings.html>
 - Quản trị — Tổng quan: <http://localhost:8000/pages/admin-dashboard.html>
 - Quản trị — Tài khoản: <http://localhost:8000/pages/admin-user-management.html>
 - Quản trị — Cấu hình: <http://localhost:8000/pages/admin-program-config.html>
@@ -46,9 +46,9 @@ Sau đó mở:
 │   ├── api.js               # Core mock API dùng chung: db.json ↔ LocalStorage, CRUD, config, audit, stats, UI helper
 │   └── modules/
 │       ├── visitor.js       # 3 trang Khách (tổng quan, xem thử + quiz, gửi phản hồi)
-│       ├── profile-settings.js # Hồ sơ học sinh + Cài đặt trải nghiệm
+│       ├── profile-settings.js # Hồ sơ cá nhân + Cài đặt trải nghiệm + Đổi mật khẩu
 │       ├── admin-dashboard.js  # Tổng quan quản trị (KPI, biểu đồ, kiểm duyệt phản hồi, nhật ký)
-│       ├── admin-users.js      # Quản lý tài khoản (duyệt/từ chối/khóa mềm/lưu trữ/vai trò)
+│       ├── admin-users.js      # Quản lý tài khoản (sửa thông tin, gán lớp/khối, duyệt/từ chối/khóa mềm/lưu trữ/vai trò)
 │       └── admin-config.js     # Cấu hình giai đoạn lịch sử, chủ đề hiển thị, ngưỡng huy hiệu
 ├── pages/
 │   ├── visitor-stem-overview.html
@@ -133,17 +133,17 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 ## 5. Chức năng theo trang (phần SV3)
 
 ### Khách
-- **Tổng quan** (`visitor-stem-overview.html`): hero giới thiệu, thống kê từ dữ liệu thật (mốc, giai đoạn đang hiển thị, thử thách công khai, câu hỏi mẫu), thẻ giai đoạn lọc theo trạng thái, liên kết xem thử/gửi phản hồi; nút đăng ký hiển thị thông báo “thuộc phần SV1”.
+- **Tổng quan** (`visitor-stem-overview.html`): hero giới thiệu, thống kê từ dữ liệu thật (mốc, giai đoạn đang hiển thị, thử thách công khai, câu hỏi mẫu), thẻ giai đoạn lọc theo trạng thái, liên kết xem thử/gửi phản hồi; nút đăng ký hiển thị thông báo “thuộc phần SV2”.
 - **Xem thử thử thách** (`visitor-challenge-preview.html`): trục thời gian các mốc công khai, lọc theo thời kỳ, xem chi tiết (độ khó, thời gian gợi ý, số câu), làm quiz thử ngay trên trang (chọn đáp án → kiểm tra → giải thích → kết quả, không lưu điểm); chế độ Khách chỉ đọc.
 - **Gửi phản hồi** (`visitor-topic-feedback.html`): form có kiểm tra họ tên/email/tiêu đề/nội dung, đếm ký tự, gửi vào bảng `feedbacks` với trạng thái `new`, cập nhật danh sách “Phản hồi gần đây”, ghi audit log; danh sách công khai không lộ email.
 
-### Học sinh
-- **Hồ sơ** (`profile.html`): thẻ tổng quan (mốc đã học, điểm TB, chuỗi ngày, lớp, ngày tham gia), chế độ xem → **Chỉnh sửa** mở khóa form, validate, nút **Lưu thay đổi** chỉ bật khi dữ liệu hợp lệ và thực sự thay đổi, **Hủy** khôi phục dữ liệu gốc.
-- **Cài đặt** (`settings.html`): đổi chủ đề, cỡ chữ, mật độ, bật/tắt thông báo và hiệu ứng; khung xem trước cập nhật trực tiếp; nút **Mặc định** khôi phục thiết lập ban đầu.
+### Dùng chung (mọi vai trò)
+- **Hồ sơ** (`profile.html`): thẻ tổng quan (học sinh: mốc đã học, điểm TB, chuỗi ngày, lớp; giáo viên/quản trị: ẩn thống kê học tập và ô lớp), chế độ xem → **Chỉnh sửa** mở khóa form, validate (kể cả chặn **trùng email** với tài khoản khác), nút **Lưu thay đổi** chỉ bật khi dữ liệu hợp lệ và thực sự thay đổi, **Hủy** khôi phục dữ liệu gốc; xem người dùng khác bằng `?user=u02|u05|u10`.
+- **Cài đặt** (`settings.html`): đổi chủ đề, cỡ chữ, mật độ, bật/tắt thông báo và hiệu ứng; khung xem trước cập nhật trực tiếp; nút **Mặc định** khôi phục thiết lập ban đầu; **Đổi mật khẩu** (mật khẩu hiện tại/mới/xác nhận, kiểm tra mật khẩu hiện tại đúng, mới 8–64 ký tự gồm chữ và số, khác mật khẩu cũ, xác nhận khớp; lưu vào `users` + audit log; hỗ trợ `?user=`). Mật khẩu mẫu ban đầu của mọi tài khoản: `Sviet@123`.
 
 ### Quản trị
 - **Tổng quan** (`admin-dashboard.html`): KPI, biểu đồ đường 7 ngày (bài nộp & lượt học), biểu đồ vành khuyên cơ cấu vai trò, banner chờ duyệt, kiểm duyệt phản hồi (`Mới ↔ Đã xem`), nhật ký kiểm toán, nút đặt lại dữ liệu mẫu.
-- **Quản lý tài khoản** (`admin-user-management.html`): tìm kiếm/lọc theo vai trò & trạng thái, tạo tài khoản (validate họ tên, email, trùng email), đổi vai trò, duyệt/từ chối giáo viên mới, **vô hiệu hóa kèm lý do** (khoá mềm, mở khóa lại được), lưu trữ mềm/khôi phục; chặn thao tác hạ quyền/khoá/lưu trữ **quản trị viên đang hoạt động cuối cùng**.
+- **Quản lý tài khoản** (`admin-user-management.html`): tìm kiếm/lọc theo vai trò & trạng thái, tạo tài khoản (validate họ tên, email, trùng email), **Sửa thông tin** (họ tên, email, vai trò, lớp; chặn trùng email), **gán lớp/khối trực tiếp** cho học sinh ngay trong bảng, đổi vai trò, duyệt/từ chối giáo viên mới, **vô hiệu hóa kèm lý do** (khoá mềm, mở khóa lại được), lưu trữ mềm/khôi phục; chặn thao tác hạ quyền/khoá/lưu trữ **quản trị viên đang hoạt động cuối cùng**.
 - **Cấu hình chương trình** (`admin-program-config.html`): bảng giai đoạn lịch sử (màu, mã, khoảng năm), thêm/sửa giai đoạn với kiểm tra số nguyên & **chồng lấn khoảng năm**, tạm ẩn/bật lại/lưu trữ/khôi phục; bật/tắt chủ đề hiển thị (`config.toggles`); cấu hình ngưỡng huy hiệu Đồng/Bạc/Vàng (`config.badgeThresholds`) kèm xem trước; mọi thay đổi ghi audit log.
 
 ---
@@ -153,8 +153,8 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 - 10 người dùng: 5 học sinh (u01–u04, u09 lưu trữ), 4 giáo viên (u05–u07 chờ duyệt, u08 bị từ chối), 1 quản trị (u10).
 - 14 giai đoạn lịch sử: 12 đang hoạt động, 1 tạm ẩn (`s13`), 1 lưu trữ (`s14`).
 - 7 thử thách: 6 công khai (c01–c06), 1 lưu trữ (`c07`).
-- 6 phản hồi mẫu, 5 bài nộp, điểm và huy hiệu, nhật ký kiểm toán `au01–au05`.
-- Tài khoản demo chính: `minhanh@sviet.vn` (học sinh 10A1), `admin@sviet.vn` (quản trị).
+- 5 phản hồi mẫu, 8 bài nộp, điểm và huy hiệu, nhật ký kiểm toán `au01–au05`.
+- Tài khoản demo chính: `minhanh@sviet.vn` (học sinh 10A1), `admin@sviet.vn` (quản trị). Mật khẩu mẫu ban đầu của mọi tài khoản: `Sviet@123` (chỉ phục vụ demo mock API; đổi được ở trang Cài đặt).
 
 ---
 
@@ -169,5 +169,5 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 
 - Mockup tham chiếu: `design/mockups/sv3/` (SV3-01, SV3-02, SV3-04, CH-03, CH-04, SV1-01, SV1-02).
 - Bảng màu & font lấy theo thiết kế Figma: `Be Vietnam Pro`, `Playfair Display`, tông giấy sử liệu `#F7F3EA` / đỏ son `#7E1B2C` / vàng đồng `#C8963E`.
-- Không lưu token hay thông tin đăng nhập trong kho mã; dữ liệu chỉ tồn tại trong `localStorage` của trình duyệt khi chạy demo.
+- Không lưu token hay thông tin đăng nhập thật trong kho mã; dữ liệu demo (kể cả mật khẩu mock khi đổi ở trang Cài đặt) chỉ tồn tại trong `localStorage` của trình duyệt.
 - Sản phẩm có sử dụng công cụ AI để hỗ trợ soạn mã nguồn và kiểm thử; nhóm đã rà soát, chạy thử và chịu trách nhiệm về nội dung.

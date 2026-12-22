@@ -18,7 +18,7 @@
   }
   function yearText(y) { return String(y === null || y === undefined ? '—' : y); }
   function showAuthNotice() {
-    ui.toast('Đăng ký / Đăng nhập thuộc phần SV1 — chưa nối trong bản SV3.', 'warn', 3200);
+    ui.toast('Đăng ký (phần SV2) / Đăng nhập (phần SV1) chưa nối trong bản SV3.', 'warn', 3200);
   }
   function bindAuthNotices(root) {
     $$('[data-coming-soon]', root || document).forEach(function (btn) {

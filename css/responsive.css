@@ -100,8 +100,8 @@
   .ad-modal-body{padding:14px}
   .ad-modal-foot{padding:11px 14px}
 
-  .layer{padding:48px 16px}
-  .app-view>.layer{padding:48px 16px}
+  .layer{padding:20px 16px}
+  .app-view>.layer,.app-view>.layer-biz{padding:20px 16px}
 
   /* Form trong card: 1 cột rõ ràng */
   .fld{gap:4px}

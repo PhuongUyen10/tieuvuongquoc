@@ -21,7 +21,7 @@
     });
   }
   var viewOpts = {
-    errorDetail: 'Không tải được dữ liệu tổng quan. Vui lòng thử lại.',
+    errorDetail: 'ERR_ADMIN_503 — không tải được số liệu tổng quan hệ thống.',
     render: function (data) {
       state.stats = data.stats;
       state.feedbacks = data.feedbacks.slice().sort(function (a, b) {

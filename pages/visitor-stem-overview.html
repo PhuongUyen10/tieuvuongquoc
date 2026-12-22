@@ -72,32 +72,49 @@
       </main>
     </div>
 
-    <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải dữ liệu…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ (ẩn):</b> Trang chủ chỉ hiển thị các trục thời gian công khai ở trạng thái hoạt động; nội dung đã lưu trữ của giáo viên bị tự động ẩn khỏi Khách.</div>
+        <div class="mc" style="opacity:.55;border-style:dashed">
+          <div class="mc-h">Trục “Nhà Hồ – cải cách Hồ Quý Ly” <span class="bd b-arch">Đã lưu trữ · ẩn khỏi Khách</span></div>
+          <p style="font-size:12px;color:var(--muted)">Bản dựng cũ của GV đã lưu trữ — Khách không nhìn thấy thẻ này ở chế độ mặc định. Gỡ lưu trữ từ màn Quản lý giai đoạn / Kiểm duyệt học liệu để công khai lại.</p>
         </div>
+        <div class="m-row">
+          <a class="bt bt-o bt-sm" href="admin-dashboard.html#feedbacks">Tới màn kiểm duyệt học liệu</a>
+          <a class="bt bt-o bt-sm" href="admin-program-config.html">Tới quản lý giai đoạn</a>
+        </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có dữ liệu để hiển thị</div>
-        <div class="d">Dữ liệu mẫu hiện đang trống hoặc chưa có giai đoạn nào được xuất bản. Bạn có thể thử lại hoặc liên hệ quản trị viên.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có giai đoạn nổi bật nào được công khai — nội dung sẽ xuất hiện khi giáo viên gửi duyệt.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải nội dung</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_MOCK_TIMEOUT_504 — không tải được danh sách thời kỳ công khai. Thử tải lại hoặc xem bản lưu cục bộ.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Thao tác đã được ghi nhận vào hệ thống.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Thao tác tạm vô hiệu hóa khi chưa đủ điều kiện.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

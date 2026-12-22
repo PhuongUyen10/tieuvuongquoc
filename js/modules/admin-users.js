@@ -39,7 +39,7 @@
   ui.runView(root, function () {
     return api.get('users');
   }, {
-    errorDetail: 'Không tải được danh sách tài khoản. Vui lòng thử lại.',
+    errorDetail: 'ERR_USER_500 — không tải được danh sách tài khoản.',
     isEmpty: function (users) { return !users.length; },
     render: function (users) {
       state.users = users.slice();

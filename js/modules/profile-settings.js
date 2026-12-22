@@ -61,7 +61,7 @@
           return { user: res[0], submissions: res[1], scores: res[2], users: res[3] };
         });
     }, {
-      errorDetail: 'Không tải được hồ sơ người dùng. Vui lòng thử lại.',
+      errorDetail: 'ERR_ME_500 — không tải được hồ sơ.',
       render: function (data) {
         currentUser = data.user;
         lastSubs = data.submissions || [];
@@ -355,7 +355,7 @@
         return { config: res[0], user: res[1] };
       });
     }, {
-      errorDetail: 'Không tải được cài đặt. Vui lòng thử lại.',
+      errorDetail: 'ERR_SET_500 — không đồng bộ được cài đặt.',
       render: function (data) {
         currentUser = data.user;
         var toggles = (data.config && data.config.toggles) || {};

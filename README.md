@@ -107,19 +107,25 @@ Các vùng giao diện dành cho thành viên khác đã được chừa sẵn t
 
 ## 4. Trạng thái giao diện & cách demo
 
-Mỗi trang dùng state machine `#app.app-view[data-state="loading|ready|empty|error"]`, có đủ các trạng thái:
+Mỗi trang dùng state machine `#app.app-view[data-state="loading|ready|empty|error|success|disabled|biz"]`; các layer trạng thái được dựng **theo đúng frame Figma** (`D:\code\web\btl\mockups\states\`): banner full-width sát trên, padding `30px 36px`, skeleton 5 dòng + hint `Đang đồng bộ dữ liệu từ mock API…`, `.box-empty` nét đứt, `.box-error` kèm mã lỗi + 2 nút **Thử tải lại** / **Xem bản lưu cục bộ**, `.box-success`, `.box-warn`, `.box-arch`.
 
-- **Đang tải**: skeleton + spinner trong lúc chờ mock API.
-- **Rỗng**: thêm `?state=empty` vào URL (hoặc `localStorage.sviet_force_state = 'empty'`).
-- **Lỗi + thử lại**: thêm `?state=error`; bấm **Thử lại** sẽ xoá tham số và tải lại.
-- **Vô hiệu hóa / Lưu trữ / Đang chờ / Bị từ chối / Hoàn thành / Thành công**: badge màu, hành động tương ứng ở bảng tài khoản, phản hồi, hồ sơ.
+- **Đang tải**: skeleton hiển thị khi chờ mock API (~240ms); thêm `?state=loading` để giữ skeleton cố định khi quay demo.
+- **Rỗng**: thêm `?state=empty` → `.box-empty` "Chưa có dữ liệu" (không nút, giống Figma).
+- **Lỗi + thử lại**: thêm `?state=error` → `.box-error` kèm mã lỗi (vd `ERR_SET_500`) + nút **Thử tải lại** (xoá tham số và tải lại) / **Xem bản lưu cục bộ** (mở dữ liệu LocalStorage, hiện toast như Figma).
+- **Thành công / Vô hiệu hóa**: `?state=success`, `?state=disabled` hiển thị layer `.box-success` / khối nút khóa demo.
+- **Nghiệp vụ** (`data-state="biz"` + `data-biz`): `?state=pending|rejected|completed|archived` tại các trang có frame tương ứng:
+  - `admin-user-management.html`: cả 4 trạng thái `pending`, `rejected`, `completed`, `archived`.
+  - `admin-dashboard.html`: `pending`.
+  - `admin-program-config.html`: `archived`.
+  - `visitor-stem-overview.html`, `visitor-challenge-preview.html`: `archived`.
+- Ngoài ra các trạng thái nghiệp vụ vẫn hiển thị động trong trang bình thường (badge màu, hành động ở bảng tài khoản, phản hồi, hồ sơ).
 
 Tham số demo hữu ích:
 
 - `profile.html?user=u02` hoặc `?user=u10` — xem hồ sơ người dùng khác (phân quyền hiển thị).
 - `visitor-challenge-preview.html?subject=s04` — lọc thử thách theo thời kỳ; `?challenge=c01` — chọn sẵn một thử thách.
 - `visitor-topic-feedback.html?subject=s06` — chọn sẵn giai đoạn trong form phản hồi.
-- Mọi trang SV3: `?state=empty`, `?state=error`.
+- Mọi trang SV3: `?state=loading`, `?state=empty`, `?state=error`, `?state=success`, `?state=disabled` (và các state nghiệp vụ nêu trên).
 
 Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (`sviet_prefs_v1`), áp dụng cho **tất cả** các trang SV3 và tự khôi phục khi tải lại:
 

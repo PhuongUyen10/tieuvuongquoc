@@ -316,7 +316,7 @@
   function forcedState() {
     var fromUrl = null;
     try { fromUrl = new URLSearchParams(location.search).get('state'); } catch (e) { /* ignore */ }
-    if (fromUrl) return fromUrl;
+    if (fromUrl) return String(fromUrl).trim().toLowerCase();
     try { return localStorage.getItem('sviet_force_state') || null; } catch (e) { return null; }
   }
 
@@ -430,6 +430,7 @@
   function setViewState(root, state, detail) {
     if (!root) return;
     root.dataset.state = state;
+    if (state !== 'biz') root.removeAttribute('data-biz');
     root.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
     if (detail) {
       var el = root.querySelector('[data-state-detail]');
@@ -437,12 +438,21 @@
     }
   }
 
+  var BIZ_STATES = ['pending', 'rejected', 'completed', 'archived'];
+
   function runView(root, loader, opts) {
     opts = opts || {};
     if (!root) return Promise.resolve();
     setViewState(root, 'loading');
     root.querySelectorAll('[data-retry]').forEach(function (btn) {
       btn.onclick = function (ev) { ev.preventDefault(); retry(); };
+    });
+    root.querySelectorAll('[data-local-backup]').forEach(function (btn) {
+      btn.onclick = function (ev) {
+        ev.preventDefault();
+        toast('Đã mở bản lưu cục bộ (mock).', '', 2200);
+        retry();
+      };
     });
     function retry() {
       try { localStorage.removeItem('sviet_force_state'); } catch (e) { /* ignore */ }
@@ -455,13 +465,24 @@
       } catch (e) { /* ignore */ }
       runView(root, loader, opts);
     }
+    if (forcedState() === 'loading') return Promise.resolve();
     return new Promise(function (resolve) { requestAnimationFrame(function () { setTimeout(resolve, 30); }); })
       .then(function () {
         var forced = forcedState();
+        if (forced === 'loading') return null;
         if (forced === 'error') {
           throw new ApiError(opts.errorDetail || 'Không thể tải dữ liệu. Vui lòng kiểm tra kết nối và thử lại.');
         }
         return loader().then(function (data) {
+          if (forced === 'success' || forced === 'disabled') {
+            setViewState(root, forced);
+            return data;
+          }
+          if (BIZ_STATES.indexOf(forced) !== -1 && root.querySelector('.layer-biz [data-biz="' + forced + '"]')) {
+            root.dataset.biz = forced;
+            setViewState(root, 'biz');
+            return data;
+          }
           if (forced === 'empty' || (typeof opts.isEmpty === 'function' && opts.isEmpty(data))) {
             setViewState(root, 'empty');
             if (typeof opts.onEmpty === 'function') opts.onEmpty(data);
@@ -523,6 +544,12 @@
       });
     });
     document.addEventListener('click', function (ev) {
+      var toastEl = ev.target.closest('[data-toast]');
+      if (toastEl) {
+        ev.preventDefault();
+        toast(toastEl.getAttribute('data-toast'), '', 2200);
+        return;
+      }
       if (!nav || !nav.classList.contains('open')) return;
       if (nav.contains(ev.target) || ev.target.closest('[data-shell-toggle]')) return;
       closeNav();

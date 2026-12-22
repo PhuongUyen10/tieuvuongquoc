@@ -50,7 +50,7 @@
   ui.runView(root, function () {
     return Promise.all([api.get('subjects'), api.get('config')]);
   }, {
-    errorDetail: 'Không tải được cấu hình giai đoạn. Vui lòng thử lại.',
+    errorDetail: 'ERR_CFG_500 — không tải được cấu hình hệ thống.',
     render: function (res) {
       state.subjects = sortSubjects(res[0]);
       state.config = res[1] || state.config;

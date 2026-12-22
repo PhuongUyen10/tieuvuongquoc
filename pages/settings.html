@@ -104,35 +104,76 @@
             <p class="hintline" style="margin-top:10px">Mẹo demo trạng thái: thêm <code>?state=empty</code> hoặc <code>?state=error</code> vào URL của bất kỳ trang SV3 nào.</p>
           </section>
         </div>
+
+        <section class="mc vs-settings-card" id="pw-card" style="margin-top:14px" aria-labelledby="pw-title">
+          <div class="mc-h">
+            <span id="pw-title">Đổi mật khẩu</span>
+            <span class="hint" id="pw-account">Đang tải tài khoản…</span>
+          </div>
+          <form id="pw-form" novalidate>
+            <div class="grid g3" style="gap:12px">
+              <div class="fld" id="pw-current-f">
+                <label for="pw-current">Mật khẩu hiện tại <em>*</em></label>
+                <input class="inp" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-err">
+                <span class="err" id="pw-current-err">Mật khẩu hiện tại không đúng.</span>
+              </div>
+              <div class="fld" id="pw-new-f">
+                <label for="pw-new">Mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-err">
+                <span class="err" id="pw-new-err">Mật khẩu mới từ 8–64 ký tự, gồm chữ và số.</span>
+              </div>
+              <div class="fld" id="pw-confirm-f">
+                <label for="pw-confirm">Xác nhận mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-err">
+                <span class="err" id="pw-confirm-err">Xác nhận mật khẩu chưa khớp.</span>
+              </div>
+            </div>
+
+            <div class="box-success" id="pw-success" role="status" hidden style="margin-top:12px"></div>
+            <div class="box-error" id="pw-error" role="alert" hidden style="margin-top:12px"></div>
+
+            <div class="m-row between" style="margin-top:12px">
+              <div class="m-row">
+                <button type="submit" class="bt bt-p" id="pw-submit">Đổi mật khẩu</button>
+                <button type="button" class="bt bt-o" id="pw-reset">Nhập lại</button>
+              </div>
+              <span class="hintline">Mật khẩu mẫu ban đầu: <code>Sviet@123</code> · lưu vào bảng <code>users</code> (mock API).</span>
+            </div>
+          </form>
+        </section>
       </main>
     </div>
 
     <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải cài đặt…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
-        </div>
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có dữ liệu cài đặt</div>
-        <div class="d">Không có cấu hình hệ thống để đồng bộ. Bạn có thể thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải cài đặt</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_SET_500 — không đồng bộ được cài đặt.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Cài đặt đã áp dụng ngay.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Một số tùy chọn khóa theo vai trò (HS không đổi cấu hình hệ).</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

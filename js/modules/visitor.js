@@ -18,7 +18,7 @@
   }
   function yearText(y) { return String(y === null || y === undefined ? '—' : y); }
   function showAuthNotice() {
-    ui.toast('Đăng ký / Đăng nhập thuộc phần SV1 — chưa nối trong bản SV3.', 'warn', 3200);
+    ui.toast('Đăng ký (phần SV2) / Đăng nhập (phần SV1) chưa nối trong bản SV3.', 'warn', 3200);
   }
   function bindAuthNotices(root) {
     $$('[data-coming-soon]', root || document).forEach(function (btn) {
@@ -51,7 +51,7 @@
         return { subjects: subjects, challenges: challenges, stats: res[2] };
       });
     }, {
-      errorDetail: 'Không tải được dữ liệu giới thiệu. Vui lòng thử lại.',
+      errorDetail: 'ERR_MOCK_TIMEOUT_504 — không tải được danh sách thời kỳ công khai. Thử tải lại hoặc xem bản lưu cục bộ.',
       isEmpty: function (d) { return !d.subjects.length; },
       render: renderOverview
     });
@@ -148,7 +148,7 @@
         return { subjects: activeSubjects, challenges: challenges };
       });
     }, {
-      errorDetail: 'Không tải được danh sách thử thách. Vui lòng thử lại.',
+      errorDetail: 'ERR_PREVIEW_403 — nguồn mẫu công khai tạm gián đoạn.',
       isEmpty: function (d) { return !d.challenges.length; },
       render: function (data) {
         state.subjects = data.subjects;
@@ -466,7 +466,7 @@
         return { subjects: activeSubjects, feedbacks: feedbacks };
       });
     }, {
-      errorDetail: 'Không tải được biểu mẫu phản hồi. Vui lòng thử lại.',
+      errorDetail: 'ERR_FB_500 — không tải được dữ liệu phản hồi.',
       render: function (data) {
         subjects = data.subjects;
         renderSubjectOptions();

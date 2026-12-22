@@ -60,35 +60,55 @@
       </main>
     </div>
 
-    <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải trục thời gian…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã hủy / Lưu trữ:</b> Thời kỳ đã lưu trữ bị ẩn khỏi bản xem thử công khai; chỉ hiển thị thời kỳ đang hoạt động.</div>
+        <div class="mc">
+          <div class="mc-h">Nội dung lưu trữ bị ẩn khỏi bản xem thử<span class="bd b-arch">Đã hủy / Lưu trữ</span></div>
+          <div class="table-wrap">
+            <table class="mt"><tbody>
+              <tr><td style="width:230px;font-weight:700">Trục công khai đang hoạt động</td><td>3 giai đoạn · 6 mốc mở đầu</td></tr>
+              <tr><td style="width:230px;font-weight:700">Nội dung đã lưu trữ</td><td>Trục “Nhà Hồ – cải cách Hồ Quý Ly” (bản dựng cũ của GV)</td></tr>
+              <tr><td style="width:230px;font-weight:700">Ai có thể khôi phục</td><td>Giáo viên hoặc Quản trị viên tại màn quản lý nội dung</td></tr>
+            </tbody></table>
+          </div>
         </div>
+        <div class="m-row">
+          <button type="button" class="bt bt-p bt-sm" data-coming-soon>Đăng ký xem đầy đủ</button>
+          <a class="bt bt-o bt-sm" href="visitor-stem-overview.html">Về trang chủ</a>
+        </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có thử thách công khai</div>
-        <div class="d">Các thử thách đang biên soạn hoặc đã lưu trữ nên chưa thể xem thử. Vui lòng quay lại sau.</div>
-        <div class="m-row" style="justify-content:center">
-          <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
-          <a class="bt bt-o bt-sm" href="visitor-stem-overview.html">Về trang tổng quan</a>
-        </div>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Thời kỳ này chưa có mốc mở trong bản xem thử. Chọn thời kỳ khác hoặc đăng ký để mở đủ 23 mốc.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải thử thách</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_PREVIEW_403 — nguồn mẫu công khai tạm gián đoạn.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Thao tác đã được ghi nhận vào hệ thống.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Mốc 7–23 bị khóa trong bản xem thử: nút chi tiết mờ kèm lời mời đăng ký.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

@@ -87,32 +87,53 @@
       </div>
     </div>
 
-    <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải bảng điều khiển…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ:</b> số tài khoản giáo viên mới đăng ký đang ở trạng thái chờ phê duyệt — 3 hồ sơ.</div>
+        <div class="mc">
+          <div class="table-wrap">
+            <table class="mt">
+              <thead><tr><th>Email</th><th>Đăng ký</th><th>Trạng thái</th></tr></thead>
+              <tbody>
+                <tr><td>gv.hoa@sviet.vn</td><td>14/12 08:12</td><td><span class="bd b-warn">Đang chờ</span></td></tr>
+                <tr><td>gv.nam@sviet.vn</td><td>14/12 10:40</td><td><span class="bd b-warn">Đang chờ</span></td></tr>
+                <tr><td>gv.lan@sviet.vn</td><td>14/12 15:03</td><td><span class="bd b-warn">Đang chờ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có dữ liệu tổng quan</div>
-        <div class="d">Hệ thống chưa có dữ liệu để tổng hợp. Bạn có thể thử lại hoặc đặt lại dữ liệu mẫu từ trang Cấu hình.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Hệ thống chưa ghi nhận hoạt động nào trong 24 giờ qua — biểu đồ và nhật ký trống.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải tổng quan hệ thống</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_ADMIN_503 — không tải được số liệu tổng quan hệ thống.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Thao tác đã được ghi nhận vào hệ thống.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Thao tác tạm vô hiệu hóa khi chưa đủ điều kiện.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

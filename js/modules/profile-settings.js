@@ -33,6 +33,7 @@
     var currentUser = null;
     var lastSubs = [];
     var lastScores = [];
+    var allUsers = [];
 
     var els = {
       edit: $('#pf-edit'),
@@ -40,26 +41,32 @@
       cancel: $('#pf-cancel'),
       name: $('#pf-name'),
       email: $('#pf-email'),
+      emailErr: $('#pf-email-err'),
       cls: $('#pf-cls'),
+      clsF: $('#pf-cls-f'),
       fav: $('#pf-fav'),
       bio: $('#pf-bio'),
       hint: $('#pf-hint'),
       error: $('#pf-error'),
-      form: $('#pf-form')
+      form: $('#pf-form'),
+      stats: $('#pf-stats'),
+      statsNote: $('#pf-stats-note'),
+      topAva: $('#pf-top-ava')
     };
 
     ui.runView(root, function () {
-      return Promise.all([api.getById('users', userId), api.get('submissions'), api.get('scores')])
+      return Promise.all([api.getById('users', userId), api.get('submissions'), api.get('scores'), api.get('users')])
         .then(function (res) {
           if (!res[0]) throw new SV.ApiError('Không tìm thấy hồ sơ người dùng “' + userId + '”.', 'NOT_FOUND');
-          return { user: res[0], submissions: res[1], scores: res[2] };
+          return { user: res[0], submissions: res[1], scores: res[2], users: res[3] };
         });
     }, {
-      errorDetail: 'Không tải được hồ sơ người dùng. Vui lòng thử lại.',
+      errorDetail: 'ERR_ME_500 — không tải được hồ sơ.',
       render: function (data) {
         currentUser = data.user;
         lastSubs = data.submissions || [];
         lastScores = data.scores || [];
+        allUsers = data.users || [];
         renderProfileView(data.user, lastSubs, lastScores);
         fillForm(data.user);
         original = readForm();
@@ -75,6 +82,7 @@
     }
 
     function renderProfileView(user, submissions, scores) {
+      var isStudent = user.role === 'student';
       var mineSubs = submissions.filter(function (s) { return s.studentId === user.id; });
       var completed = mineSubs.filter(function (s) { return s.status === 'completed'; }).length;
       var pending = mineSubs.filter(function (s) { return s.status === 'pending'; }).length;
@@ -83,19 +91,33 @@
 
       var ava = $('#pf-avatar');
       if (ava) ava.textContent = ui.initials(user.name);
+      if (els.topAva) {
+        els.topAva.textContent = ui.initials(user.name);
+        els.topAva.title = ui.roleLabel(user.role);
+        els.topAva.setAttribute('aria-label', ui.roleLabel(user.role));
+      }
       var dn = $('#pf-display-name');
       if (dn) dn.textContent = user.name;
       var roleLine = $('#pf-role-line');
       if (roleLine) {
-        roleLine.textContent = ui.roleLabel(user.role) + (user.className ? ' · Lớp ' + user.className : '');
+        roleLine.textContent = ui.roleLabel(user.role) + (isStudent && user.className && user.className !== '—' ? ' · Lớp ' + user.className : '');
       }
+      if (els.stats) els.stats.hidden = !isStudent;
+      if (els.statsNote) els.statsNote.hidden = isStudent;
+      if (els.clsF) els.clsF.hidden = !isStudent;
+
       var badges = $('#pf-badges');
       if (badges) {
         var html = '';
         if (user.status && user.status !== 'active') html += ui.statusBadge(user.status);
-        html += '<span class="bd b-ok">Hoàn thành ' + completed + ' bài</span>';
-        html += '<span class="bd ' + (pending ? 'b-warn' : 'b-mut') + '">' + pending + ' chờ chấm</span>';
-        if (rejected) html += '<span class="bd b-err">' + rejected + ' bị từ chối</span>';
+        if (isStudent) {
+          html += '<span class="bd b-ok">Hoàn thành ' + completed + ' bài</span>';
+          html += '<span class="bd ' + (pending ? 'b-warn' : 'b-mut') + '">' + pending + ' chờ chấm</span>';
+          if (rejected) html += '<span class="bd b-err">' + rejected + ' bị từ chối</span>';
+        } else {
+          html += '<span class="bd b-info">' + ui.escapeHtml(ui.roleLabel(user.role)) + '</span>';
+          if (user.status === 'active') html += '<span class="bd b-ok">Đang hoạt động</span>';
+        }
         badges.innerHTML = html;
       }
       var learned = $('#pf-stat-learned');
@@ -118,29 +140,34 @@
       if (els.fav) els.fav.value = user.favoriteMilestone || '';
       if (els.bio) els.bio.value = user.bio || '';
       if (els.cls) {
-        var cls = user.className || '';
-        var exists = $$('option', els.cls).some(function (o) { return o.value === cls; });
-        if (cls && !exists) {
-          var opt = document.createElement('option');
-          opt.value = cls;
-          opt.textContent = cls;
-          els.cls.appendChild(opt);
+        if (user.role !== 'student') {
+          els.cls.value = '';
+        } else {
+          var cls = user.className || '';
+          var exists = $$('option', els.cls).some(function (o) { return o.value === cls; });
+          if (cls && !exists) {
+            var opt = document.createElement('option');
+            opt.value = cls;
+            opt.textContent = cls;
+            els.cls.appendChild(opt);
+          }
+          if (!cls) {
+            var optNone = document.createElement('option');
+            optNone.value = '';
+            optNone.textContent = '—';
+            els.cls.appendChild(optNone);
+          }
+          els.cls.value = cls;
         }
-        if (!cls) {
-          var optNone = document.createElement('option');
-          optNone.value = '';
-          optNone.textContent = '—';
-          els.cls.appendChild(optNone);
-        }
-        els.cls.value = cls;
       }
     }
 
     function readForm() {
+      var isStudent = !!(currentUser && currentUser.role === 'student');
       return {
         name: els.name ? els.name.value.trim() : '',
         email: els.email ? els.email.value.trim() : '',
-        className: els.cls ? els.cls.value : '',
+        className: isStudent ? (els.cls ? els.cls.value : '') : (currentUser ? (currentUser.className || '—') : '—'),
         favoriteMilestone: els.fav ? els.fav.value.trim() : '',
         bio: els.bio ? els.bio.value.trim() : ''
       };
@@ -159,7 +186,12 @@
       setFieldBad(els.name, nameBad);
       if (nameBad && !bad) bad = els.name;
 
-      var emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email);
+      var emailFormatBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email);
+      var emailDup = !emailFormatBad && allUsers.some(function (u) {
+        return u.id !== (currentUser && currentUser.id) && String(u.email || '').toLowerCase() === values.email.toLowerCase();
+      });
+      var emailBad = emailFormatBad || emailDup;
+      if (els.emailErr) els.emailErr.textContent = emailDup ? 'Email đã được dùng bởi tài khoản khác.' : 'Email không hợp lệ.';
       setFieldBad(els.email, emailBad);
       if (emailBad && !bad) bad = els.email;
 
@@ -281,6 +313,7 @@
 
       api.patch('users', currentUser.id, values).then(function (updated) {
         currentUser = updated;
+        allUsers = allUsers.map(function (u) { return u.id === updated.id ? updated : u; });
         original = readForm();
         if (saveBtn) saveBtn.textContent = 'Lưu thay đổi';
         setEditMode(false);
@@ -308,12 +341,23 @@
 
     var prefs = ui.getPrefs();
     var bound = false;
+    var pwBound = false;
+    var currentUser = null;
+    var userId = 'u01';
+    try {
+      var q = new URLSearchParams(location.search).get('user');
+      if (q) userId = q;
+    } catch (e) { /* ignore */ }
 
     ui.runView(root, function () {
-      return api.get('config').then(function (cfg) { return { config: cfg }; });
+      return Promise.all([api.get('config'), api.getById('users', userId)]).then(function (res) {
+        if (!res[1]) throw new SV.ApiError('Không tìm thấy tài khoản “' + userId + '” để đổi mật khẩu.', 'NOT_FOUND');
+        return { config: res[0], user: res[1] };
+      });
     }, {
-      errorDetail: 'Không tải được cài đặt. Vui lòng thử lại.',
+      errorDetail: 'ERR_SET_500 — không đồng bộ được cài đặt.',
       render: function (data) {
+        currentUser = data.user;
         var toggles = (data.config && data.config.toggles) || {};
         var note = $('#set-sys-note');
         if (note) {
@@ -321,11 +365,113 @@
             ' · khách xem sơ đồ nhân quả ' + (toggles.guestCausality ? 'BẬT' : 'TẮT') +
             ' · tự ẩn lưu trữ ' + (toggles.hideArchived ? 'BẬT' : 'TẮT') + '.';
         }
+        var acc = $('#pw-account');
+        if (acc && currentUser) {
+          acc.textContent = currentUser.name + ' · ' + ui.roleLabel(currentUser.role) + ' · ' + currentUser.email;
+        }
         syncControls();
         if (!bound) { bindControls(); bound = true; }
+        if (!pwBound) { bindPassword(); pwBound = true; }
         renderNotifPreview();
       }
     });
+
+    function markPwBad(fldId, isBad) {
+      var fld = document.getElementById(fldId);
+      if (!fld) return;
+      fld.classList.toggle('bad', !!isBad);
+      var input = fld.querySelector('.inp');
+      if (input) input.setAttribute('aria-invalid', isBad ? 'true' : 'false');
+    }
+
+    function bindPassword() {
+      var form = $('#pw-form');
+      if (!form) return;
+      var cur = $('#pw-current');
+      var nw = $('#pw-new');
+      var cf = $('#pw-confirm');
+      var submit = $('#pw-submit');
+      var reset = $('#pw-reset');
+      var successBox = $('#pw-success');
+      var errorBox = $('#pw-error');
+
+      function clearPwErrors() {
+        markPwBad('pw-current-f', false);
+        markPwBad('pw-new-f', false);
+        markPwBad('pw-confirm-f', false);
+        if (errorBox) errorBox.hidden = true;
+      }
+
+      [cur, nw, cf].forEach(function (input) {
+        if (!input) return;
+        input.addEventListener('input', function () {
+          var fld = input.closest('.fld');
+          if (fld) fld.classList.remove('bad');
+          input.setAttribute('aria-invalid', 'false');
+        });
+      });
+
+      if (reset) {
+        reset.addEventListener('click', function () {
+          form.reset();
+          clearPwErrors();
+          if (successBox) successBox.hidden = true;
+        });
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!currentUser) return;
+        if (successBox) successBox.hidden = true;
+        if (errorBox) errorBox.hidden = true;
+
+        var curVal = cur ? cur.value : '';
+        var newVal = nw ? nw.value : '';
+        var cfVal = cf ? cf.value : '';
+        var expected = currentUser.password || 'Sviet@123';
+
+        var curBad = curVal !== expected;
+        var newBad = newVal.length < 8 || newVal.length > 64 || !/[A-Za-z]/.test(newVal) || !/\d/.test(newVal) || newVal === expected;
+        var cfBad = cfVal !== newVal || !cfVal;
+
+        markPwBad('pw-current-f', curBad);
+        markPwBad('pw-new-f', newBad);
+        markPwBad('pw-confirm-f', cfBad);
+
+        var newErr = $('#pw-new-err');
+        if (newErr) newErr.textContent = newVal === expected ? 'Mật khẩu mới phải khác mật khẩu hiện tại.' : 'Mật khẩu mới từ 8–64 ký tự, gồm chữ và số.';
+
+        if (curBad || newBad || cfBad) {
+          var firstBad = curBad ? cur : (newBad ? nw : cf);
+          if (firstBad) firstBad.focus();
+          ui.toast('Vui lòng kiểm tra lại thông tin đổi mật khẩu.', 'warn');
+          return;
+        }
+
+        var btnText = submit ? submit.textContent : '';
+        if (submit) { submit.disabled = true; submit.textContent = 'Đang lưu…'; }
+        var ts = new Date().toISOString();
+        api.patch('users', currentUser.id, { password: newVal, passwordUpdatedAt: ts }).then(function (updated) {
+          currentUser = updated;
+          form.reset();
+          clearPwErrors();
+          if (successBox) {
+            successBox.hidden = false;
+            successBox.textContent = 'Đã đổi mật khẩu cho ' + updated.name + ' (' + updated.email + ') lúc ' + ui.formatDate(ts, true) + '.';
+          }
+          ui.toast('Đổi mật khẩu thành công.', 'ok');
+          try { api.logAudit({ actor: ui.roleLabel(updated.role) + ' ' + updated.name, action: 'Đổi mật khẩu', target: updated.email }); } catch (e) { /* ignore */ }
+        }).catch(function (err) {
+          if (errorBox) {
+            errorBox.hidden = false;
+            errorBox.textContent = 'Đổi mật khẩu thất bại: ' + (err && err.message ? err.message : 'lỗi không xác định') + '. Vui lòng thử lại.';
+          }
+          ui.toast('Không đổi được mật khẩu. Vui lòng thử lại.', 'err');
+        }).then(function () {
+          if (submit) { submit.disabled = false; submit.textContent = btnText || 'Đổi mật khẩu'; }
+        });
+      });
+    }
 
     function syncControls() {
       prefs = ui.getPrefs();

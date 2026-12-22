@@ -94,31 +94,35 @@
     </div>
 
     <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải biểu mẫu phản hồi…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
-        </div>
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có dữ liệu để hiển thị</div>
-        <div class="d">Không có thời kỳ nào đang mở để gắn phản hồi. Bạn vẫn có thể thử lại hoặc gửi phản hồi chung sau.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải biểu mẫu phản hồi</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_FB_500 — không tải được dữ liệu phản hồi.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Phản hồi đã được gửi thành công.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Thao tác tạm vô hiệu hóa khi chưa đủ điều kiện.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

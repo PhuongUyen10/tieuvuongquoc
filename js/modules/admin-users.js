@@ -19,6 +19,8 @@
     justCreatedId: null
   };
 
+  var CLASS_OPTIONS = ['10A1', '10A2', '11A1', '12A1'];
+
   var els = {
     search: document.getElementById('um-search'),
     role: document.getElementById('um-role'),
@@ -37,7 +39,7 @@
   ui.runView(root, function () {
     return api.get('users');
   }, {
-    errorDetail: 'Không tải được danh sách tài khoản. Vui lòng thử lại.',
+    errorDetail: 'ERR_USER_500 — không tải được danh sách tài khoản.',
     isEmpty: function (users) { return !users.length; },
     render: function (users) {
       state.users = users.slice();
@@ -160,7 +162,7 @@
   }
 
   function actionButtons(u) {
-    var btns = [];
+    var btns = ['<button type="button" class="bt bt-o bt-xs" data-um-edit="' + ui.escapeHtml(u.id) + '">Sửa</button>'];
     if (u.status === 'pending') {
       btns.push('<button type="button" class="bt bt-j bt-xs" data-um-approve="' + ui.escapeHtml(u.id) + '">Duyệt</button>');
       btns.push('<button type="button" class="bt bt-o bt-xs" data-um-reject="' + ui.escapeHtml(u.id) + '">Từ chối</button>');
@@ -179,6 +181,14 @@
     return btns.join(' ');
   }
 
+  function classOptions(selected) {
+    var opts = CLASS_OPTIONS.slice();
+    if (selected && selected !== '—' && opts.indexOf(selected) === -1) opts.push(selected);
+    return opts.map(function (c) {
+      return '<option value="' + ui.escapeHtml(c) + '"' + (c === selected ? ' selected' : '') + '>' + ui.escapeHtml(c) + '</option>';
+    }).join('') + '<option value="—"' + (selected === '—' || !selected ? ' selected' : '') + '>— Chưa xếp lớp</option>';
+  }
+
   function renderList() {
     var rows = filteredUsers();
     if (!rows.length) {
@@ -194,7 +204,9 @@
     tbody.innerHTML = rows.map(function (u) {
       var arch = u.status === 'archived' || u.status === 'disabled';
       var isStudent = u.role === 'student';
-      var clsDisplay = isStudent ? (u.className || '—') : '—';
+      var clsCell = isStudent
+        ? '<select class="inp ad-role-select" data-um-class="' + ui.escapeHtml(u.id) + '" aria-label="Lớp của ' + ui.escapeHtml(u.name) + '">' + classOptions(u.className || '—') + '</select>'
+        : '<span class="hintline">—</span>';
       var avatarTone = u.role === 'teacher' ? 'background:var(--jade)' : (u.role === 'admin' ? 'background:var(--hue)' : 'background:var(--primary)');
       var statusTitle = u.statusReason ? ' title="' + ui.escapeHtml(u.statusReason) + '"' : '';
       var reasonLine = u.statusReason && arch
@@ -206,7 +218,7 @@
         '<div class="hintline">' + ui.escapeHtml(u.id) + ' · tham gia ' + ui.escapeHtml(ui.formatDate(u.joinedAt || u.createdAt)) + '</div></div></div></td>' +
         '<td data-label="Email"><span class="ad-user-email">' + ui.escapeHtml(u.email) + '</span></td>' +
         '<td data-label="Vai trò"><select class="inp ad-role-select" data-um-role="' + ui.escapeHtml(u.id) + '" aria-label="Vai trò của ' + ui.escapeHtml(u.name) + '">' + roleOptions(u.role) + '</select></td>' +
-        '<td data-label="Lớp">' + ui.escapeHtml(clsDisplay) + '</td>' +
+        '<td data-label="Lớp / khối">' + clsCell + '</td>' +
         '<td data-label="Trạng thái"><span' + statusTitle + '>' + ui.statusBadge(u.status) + '</span>' + reasonLine + '</td>' +
         '<td data-label="Thao tác"><div class="ad-actions">' + actionButtons(u) + '</div></td>' +
         '</tr>';
@@ -235,7 +247,8 @@
     }
     var el = ev.target.closest('button');
     if (!el) return;
-    if (el.dataset.umApprove) handleApprove(el.dataset.umApprove);
+    if (el.dataset.umEdit) handleEdit(el.dataset.umEdit);
+    else if (el.dataset.umApprove) handleApprove(el.dataset.umApprove);
     else if (el.dataset.umReject) handleReject(el.dataset.umReject);
     else if (el.dataset.umToggle) handleToggle(el.dataset.umToggle);
     else if (el.dataset.umArchive) handleArchive(el.dataset.umArchive);
@@ -243,6 +256,11 @@
   }
 
   function onTableChange(ev) {
+    var clsSel = ev.target.closest('[data-um-class]');
+    if (clsSel) {
+      handleClassChange(clsSel.getAttribute('data-um-class'), clsSel.value, clsSel);
+      return;
+    }
     var sel = ev.target.closest('[data-um-role]');
     if (!sel) return;
     var id = sel.getAttribute('data-um-role');
@@ -435,6 +453,145 @@
       }),
       'Đã đổi vai trò của ' + u.name + ' thành ' + ui.roleLabel(newRole) + '.'
     );
+  }
+
+  function handleClassChange(id, newClass, selectEl) {
+    var u = findUser(id);
+    if (!u || busyGuard()) return;
+    state.busy = false;
+    if (u.role !== 'student') return;
+    if ((u.className || '—') === newClass) return;
+    runAction(
+      api.patch('users', id, { className: newClass }).then(function (updated) {
+        api.logAudit({ actor: 'Admin', action: 'Gán lớp/khối', target: updated.email + ' → ' + newClass });
+        return updated;
+      }),
+      'Đã gán lớp ' + newClass + ' cho ' + u.name + '.'
+    );
+  }
+
+  function handleEdit(id) {
+    var u = findUser(id);
+    if (!u || busyGuard()) return;
+    state.busy = false;
+    openEditDialog(u).then(function (payload) {
+      if (!payload || busyGuard()) return;
+      runAction(
+        api.patch('users', id, payload).then(function (updated) {
+          api.logAudit({ actor: 'Admin', action: 'Cập nhật tài khoản', target: updated.email + ' · ' + updated.name });
+          return updated;
+        }),
+        'Đã cập nhật thông tin tài khoản ' + payload.name + '.'
+      );
+    });
+  }
+
+  function openEditDialog(u) {
+    return new Promise(function (resolve) {
+      var dlg = document.createElement('dialog');
+      dlg.className = 'ad-modal';
+      dlg.setAttribute('aria-label', 'Sửa tài khoản');
+      dlg.innerHTML =
+        '<div class="ad-modal-head"><h2>Sửa tài khoản ' + ui.escapeHtml(u.id) + '</h2><button type="button" class="ad-modal-close" data-cancel aria-label="Đóng">✕</button></div>' +
+        '<div class="ad-modal-body">' +
+        '<div class="box-error" data-edit-err role="alert" hidden></div>' +
+        '<div class="grid g2" style="gap:12px">' +
+        '<div class="fld" id="em-name-f"><label for="em-name">Họ và tên <em>*</em></label>' +
+        '<input class="inp" id="em-name" type="text" maxlength="60" autocomplete="off" value="' + ui.escapeHtml(u.name) + '">' +
+        '<span class="err">Họ tên từ 2–60 ký tự.</span></div>' +
+        '<div class="fld" id="em-email-f"><label for="em-email">Email <em>*</em></label>' +
+        '<input class="inp" id="em-email" type="email" autocomplete="off" value="' + ui.escapeHtml(u.email) + '">' +
+        '<span class="err" id="em-email-err">Email không hợp lệ hoặc đã tồn tại.</span></div>' +
+        '<div class="fld"><label for="em-role">Vai trò</label>' +
+        '<select class="inp" id="em-role">' + roleOptions(u.role) + '</select></div>' +
+        '<div class="fld" id="em-cls-f"><label for="em-cls">Lớp / khối</label>' +
+        '<select class="inp" id="em-cls">' + classOptions(u.className || '—') + '</select></div>' +
+        '</div></div>' +
+        '<div class="ad-modal-foot">' +
+        '<button type="button" class="bt bt-o" data-cancel>Hủy</button>' +
+        '<button type="button" class="bt bt-p" data-ok>Lưu thay đổi</button>' +
+        '</div>';
+      document.body.appendChild(dlg);
+
+      var nameEl = dlg.querySelector('#em-name');
+      var emailEl = dlg.querySelector('#em-email');
+      var roleEl = dlg.querySelector('#em-role');
+      var clsEl = dlg.querySelector('#em-cls');
+      var clsF = dlg.querySelector('#em-cls-f');
+      var errBox = dlg.querySelector('[data-edit-err]');
+
+      function syncClsField() {
+        if (clsF) clsF.hidden = roleEl.value !== 'student';
+      }
+      syncClsField();
+      roleEl.addEventListener('change', syncClsField);
+
+      function markBad(fldId, isBad) {
+        var fld = dlg.querySelector('#' + fldId);
+        if (!fld) return;
+        fld.classList.toggle('bad', !!isBad);
+        var input = fld.querySelector('.inp');
+        if (input) input.setAttribute('aria-invalid', isBad ? 'true' : 'false');
+      }
+      [nameEl, emailEl].forEach(function (input) {
+        input.addEventListener('input', function () {
+          var fld = input.closest('.fld');
+          if (fld) fld.classList.remove('bad');
+          input.setAttribute('aria-invalid', 'false');
+          if (errBox) errBox.hidden = true;
+        });
+      });
+
+      function done(value) {
+        try { dlg.close(); } catch (e) { /* ignore */ }
+        dlg.remove();
+        resolve(value);
+      }
+      dlg.querySelectorAll('[data-cancel]').forEach(function (b) {
+        b.addEventListener('click', function () { done(null); });
+      });
+      dlg.addEventListener('cancel', function (ev) { ev.preventDefault(); done(null); });
+      dlg.querySelector('[data-ok]').addEventListener('click', function () {
+        if (errBox) errBox.hidden = true;
+        var name = nameEl.value.trim();
+        var email = emailEl.value.trim().toLowerCase();
+        var role = roleEl.value;
+        var cls = clsEl ? clsEl.value : '—';
+
+        var nameBad = name.length < 2 || name.length > 60;
+        var emailFormatBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        var emailDup = !emailFormatBad && state.users.some(function (x) {
+          return x.id !== u.id && String(x.email || '').toLowerCase() === email;
+        });
+        var emailBad = emailFormatBad || emailDup;
+        var emailErr = dlg.querySelector('#em-email-err');
+        if (emailErr) emailErr.textContent = emailDup ? 'Email đã được dùng bởi tài khoản khác.' : 'Email không hợp lệ.';
+
+        markBad('em-name-f', nameBad);
+        markBad('em-email-f', emailBad);
+
+        if (isLastActiveAdmin(u) && role !== 'admin') {
+          if (errBox) {
+            errBox.hidden = false;
+            errBox.textContent = 'Không thể hạ quyền quản trị viên đang hoạt động cuối cùng.';
+          }
+          return;
+        }
+        if (nameBad || emailBad) {
+          var firstBad = nameBad ? nameEl : emailEl;
+          if (firstBad) firstBad.focus();
+          return;
+        }
+        done({
+          name: name,
+          email: email,
+          role: role,
+          className: role === 'student' ? (cls || '—') : '—'
+        });
+      });
+      try { dlg.showModal(); } catch (e) { dlg.remove(); resolve(null); }
+      if (nameEl) setTimeout(function () { nameEl.focus(); }, 60);
+    });
   }
 
   function clearBad(fldId) {

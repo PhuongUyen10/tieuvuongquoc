@@ -148,32 +148,56 @@
       </main>
     </div>
 
-    <div class="layer layer-loading" role="status" aria-live="polite">
-      <div class="mc" style="text-align:center;padding:26px">
-        <div class="spinner" style="margin-bottom:12px"></div>
-        <b style="font-size:14px">Đang tải cấu hình hệ thống…</b>
-        <div class="hintline" style="margin-top:4px">Kết nối mock API · db.json ↔ LocalStorage</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-          <div class="skel" style="width:70%;margin:0 auto"></div>
-          <div class="skel" style="width:90%;margin:0 auto"></div>
-          <div class="skel" style="width:50%;margin:0 auto"></div>
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã hủy / Lưu trữ:</b> Thời kỳ / chủ đề đã lưu trữ bị ẩn khỏi bộ lọc và trục thời gian; có thể khôi phục bất cứ lúc nào.</div>
+        <div class="mc">
+          <div class="mc-h">Phiên bản cấu hình giai đoạn đã lưu trữ<span class="bd b-arch">Đã hủy / Lưu trữ</span></div>
+          <div class="table-wrap">
+            <table class="mt"><tbody>
+              <tr><td style="width:230px;font-weight:700">Phiên bản</td><td>Cấu hình v2.3 — 15/12/2026</td></tr>
+              <tr><td style="width:230px;font-weight:700">Thay đổi chính</td><td>Ẩn giai đoạn “Pháp thuộc”, đổi màu chủ đề Trung đại</td></tr>
+              <tr><td style="width:230px;font-weight:700">Người lưu trữ</td><td>Quản trị viên · QT</td></tr>
+              <tr><td style="width:230px;font-weight:700">Hiển thị</td><td>Không áp dụng cho trục thời gian công khai</td></tr>
+            </tbody></table>
+          </div>
         </div>
+        <div class="m-row">
+          <button type="button" class="bt bt-p bt-sm" data-toast="Đã khôi phục cấu hình v2.3 (mock).">Khôi phục phiên bản này</button>
+          <button type="button" class="bt bt-o bt-sm" data-toast="v2.3 khác v2.4 ở 2 mục giai đoạn (mock).">So sánh với hiện tại</button>
+        </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
       </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
     </div>
     <div class="layer layer-empty" role="status">
       <div class="box-empty">
-        <span class="bd b-empty">Rỗng</span>
-        <div class="t">Chưa có cấu hình để hiển thị</div>
-        <div class="d">Không tải được giai đoạn hoặc cấu hình hệ thống. Bạn có thể thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này.</div>
       </div>
     </div>
     <div class="layer layer-error" role="alert">
-      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-        <span class="bd b-err">Lỗi tải dữ liệu</span>
-        <b style="font-size:14px">Không thể tải cấu hình</b>
-        <div data-state-detail>Không kết nối được mock API. Vui lòng thử lại.</div>
-        <button type="button" class="bt bt-p bt-sm" data-retry>Thử lại</button>
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_CFG_500 — không tải được cấu hình hệ thống.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Cấu hình đã lưu và áp dụng ngay toàn hệ.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Nút Lưu mờ khi khoảng năm chồng lấn.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
       </div>
     </div>
   </div>

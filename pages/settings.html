@@ -104,6 +104,43 @@
             <p class="hintline" style="margin-top:10px">Mẹo demo trạng thái: thêm <code>?state=empty</code> hoặc <code>?state=error</code> vào URL của bất kỳ trang SV3 nào.</p>
           </section>
         </div>
+
+        <section class="mc vs-settings-card" id="pw-card" style="margin-top:14px" aria-labelledby="pw-title">
+          <div class="mc-h">
+            <span id="pw-title">Đổi mật khẩu</span>
+            <span class="hint" id="pw-account">Đang tải tài khoản…</span>
+          </div>
+          <form id="pw-form" novalidate>
+            <div class="grid g3" style="gap:12px">
+              <div class="fld" id="pw-current-f">
+                <label for="pw-current">Mật khẩu hiện tại <em>*</em></label>
+                <input class="inp" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-err">
+                <span class="err" id="pw-current-err">Mật khẩu hiện tại không đúng.</span>
+              </div>
+              <div class="fld" id="pw-new-f">
+                <label for="pw-new">Mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-err">
+                <span class="err" id="pw-new-err">Mật khẩu mới từ 8–64 ký tự, gồm chữ và số.</span>
+              </div>
+              <div class="fld" id="pw-confirm-f">
+                <label for="pw-confirm">Xác nhận mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-err">
+                <span class="err" id="pw-confirm-err">Xác nhận mật khẩu chưa khớp.</span>
+              </div>
+            </div>
+
+            <div class="box-success" id="pw-success" role="status" hidden style="margin-top:12px"></div>
+            <div class="box-error" id="pw-error" role="alert" hidden style="margin-top:12px"></div>
+
+            <div class="m-row between" style="margin-top:12px">
+              <div class="m-row">
+                <button type="submit" class="bt bt-p" id="pw-submit">Đổi mật khẩu</button>
+                <button type="button" class="bt bt-o" id="pw-reset">Nhập lại</button>
+              </div>
+              <span class="hintline">Mật khẩu mẫu ban đầu: <code>Sviet@123</code> · lưu vào bảng <code>users</code> (mock API).</span>
+            </div>
+          </form>
+        </section>
       </main>
     </div>
 

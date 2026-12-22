@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng ký tài khoản Học sinh hoặc Giáo viên trên hệ thống học Lịch sử SỬ VIỆT TimeLine.">
+  <title>Đăng ký tài khoản · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/multitask.css">
+  <link rel="stylesheet" href="../css/sv2/auth.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="ready">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="visitor-stem-overview.html"><i></i>SỬ VIỆT · BTL-09</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng khách">
+          <a href="visitor-stem-overview.html">Tổng quan</a>
+          <a href="visitor-challenge-preview.html">Xem thử</a>
+          <a href="register.html" class="on" aria-current="page">Đăng ký</a>
+          <a href="forgot-password.html">Quên mật khẩu</a>
+          <a href="teacher-dashboard.html">Khu vực GV</a>
+        </nav>
+      </header>
+
+      <main class="tc-auth-wrap" id="main" tabindex="-1">
+        <section class="tc-auth-aside" aria-label="Giới thiệu SỬ VIỆT">
+          <span class="bd" style="background:rgba(255,246,232,.15);color:#FDE68A;border-color:rgba(253,230,138,.4);align-self:flex-start">SỬ VIỆT · BTL-09</span>
+          <blockquote class="tc-quote">“Dân ta phải biết sử ta,<br>cho tường gốc tích nước nhà Việt Nam.”</blockquote>
+          <p class="tc-quote-sub">Tạo tài khoản Học sinh để học ngay, hoặc tài khoản Giáo viên để dựng học liệu (chờ Admin phê duyệt). Mọi trường đều kiểm tra hợp lệ ngay khi nhập.</p>
+          <div class="tc-quote-author">Hồ Chí Minh · Lịch sử nước ta (1942)</div>
+        </section>
+
+        <section class="tc-auth-main" aria-labelledby="reg-heading">
+          <div class="mc tc-auth-card">
+            <h1 class="m-h1" id="reg-heading">Tạo tài khoản</h1>
+            <p class="m-sub">Nhập đầy đủ thông tin để bắt đầu hành trình học Lịch sử trực quan.</p>
+
+            <div id="reg-status" hidden style="margin-bottom:12px"></div>
+
+            <form id="reg-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+              <div class="fld" id="f-name">
+                <label for="reg-name">Họ và tên <em>*</em></label>
+                <input class="inp" id="reg-name" name="name" type="text" placeholder="Nguyễn Minh Anh" autocomplete="name" required>
+                <span class="err">Vui lòng nhập họ và tên (tối thiểu 2 ký tự).</span>
+              </div>
+
+              <div class="fld" id="f-email">
+                <label for="reg-email">Email <em>*</em></label>
+                <input class="inp" id="reg-email" name="email" type="email" placeholder="ten@domain.com" autocomplete="email" required>
+                <span class="err">Email không đúng định dạng hoặc đã tồn tại trong hệ thống.</span>
+              </div>
+
+              <div class="tc-form-grid">
+                <div class="fld" id="f-pass">
+                  <label for="reg-pass">Mật khẩu <em>*</em></label>
+                  <input class="inp" id="reg-pass" name="password" type="password" placeholder="≥ 8 ký tự, gồm chữ và số" autocomplete="new-password" required>
+                  <span class="err">Mật khẩu tối thiểu 8 ký tự, có cả chữ và số.</span>
+                </div>
+                <div class="fld" id="f-pass2">
+                  <label for="reg-pass2">Nhập lại mật khẩu <em>*</em></label>
+                  <input class="inp" id="reg-pass2" name="password2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                  <span class="err">Mật khẩu nhập lại chưa khớp.</span>
+                </div>
+              </div>
+
+              <div class="tc-form-grid">
+                <div class="fld" id="f-role">
+                  <label for="reg-role">Vai trò <em>*</em></label>
+                  <select class="inp" id="reg-role" name="role">
+                    <option value="student">Học sinh</option>
+                    <option value="teacher">Giáo viên</option>
+                  </select>
+                  <span class="hint" id="reg-role-hint">Học sinh: đăng ký xong vào học ngay.</span>
+                </div>
+                <div class="fld" id="f-class">
+                  <label for="reg-class">Lớp</label>
+                  <select class="inp" id="reg-class" name="className">
+                    <option value="10A1">10A1</option>
+                    <option value="10A2">10A2</option>
+                    <option value="11A1">11A1</option>
+                    <option value="11B2">11B2</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fld" id="f-agree">
+                <label class="tc-check-row">
+                  <input type="checkbox" id="reg-agree" required>
+                  <span>Tôi đồng ý với điều khoản sử dụng và quy tắc học liệu cộng đồng.</span>
+                </label>
+                <span class="err">Bạn cần đồng ý điều khoản sử dụng để tiếp tục.</span>
+              </div>
+
+              <div class="m-row" style="margin-top:4px">
+                <button type="submit" class="bt bt-p" id="reg-submit">Đăng ký</button>
+                <a class="bt bt-o" href="teacher-dashboard.html">Đã có tài khoản</a>
+              </div>
+
+              <div class="box-info" style="font-size:11.5px;padding:10px 12px">
+                Mẹo duyệt nhanh: chọn vai trò <b>Giáo viên</b> rồi bấm <b>Đăng ký</b> để xem trạng thái <span class="bd b-warn">Đang chờ</span> Admin duyệt (tự đồng bộ sang trang <code>admin-user-management.html</code>).
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/register-forgot.js" defer></script>
+  <script src="../js/modules/teacher-multitask.js" defer></script>
+</body>
+</html>

@@ -35,9 +35,10 @@
   /* Trang Học sinh: topbar gọn, burger mở drawer sidebar */
   .st-page .m-top{flex-wrap:nowrap;padding:10px 16px;gap:10px}
   .st-page .m-nav{display:none}
+  .st-page .m-nav.open{display:flex}
   .st-page .m-search{display:none}
   .st-burger{display:inline-flex}
-  .st-page .m-top-actions{margin-left:auto}
+  .st-page .st-top-actions{margin-left:0}
   .st-page .m-body{flex-direction:row}
   .st-page .m-side{
     position:fixed;top:0;left:0;bottom:0;width:256px;max-width:84vw;min-height:0;

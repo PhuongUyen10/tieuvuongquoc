@@ -1,0 +1,225 @@
+/* ============================================================
+   [SV1] RESPONSIVE — tối ưu điện thoại / tablet cho toàn bộ trang SV1
+   Nạp SAU CÙNG (style.css → responsive.css → shell.css → footer.css →
+   sv1/<trang>.css → sv1/responsive.css) để ghi đè đúng thứ tự.
+   Breakpoints: 1100 / 900 / 720 / 520
+   ============================================================ */
+
+/* ---------- Tablet & nhỏ hơn ---------- */
+@media (max-width:1100px){
+  /* Trang chủ Khách */
+  .st-hero{padding:34px 22px 36px}
+  .st-home-main{padding:16px 20px 32px}
+
+  /* Dashboard: biểu đồ + tiếp tục học xếp dọc */
+  .st-dash-grid{grid-template-columns:1fr}
+
+  /* Trục thời gian */
+  .st-tl-main{padding:18px 18px 38px}
+  .st-tl-layout{grid-template-columns:1fr}
+  .st-tl-cause{min-height:0}
+
+  /* Sơ đồ nhân quả */
+  .st-cs-main{padding:18px 18px 38px}
+  .st-cs-layout{grid-template-columns:1fr}
+  .st-cs-panel{min-height:0}
+
+  /* Quiz */
+  .st-quiz-main{padding:18px 18px 38px}
+  .st-quiz-layout{grid-template-columns:1fr;max-width:760px;margin:0 auto}
+
+  /* Nộp bài */
+  .st-sub-main{padding:18px 18px 38px}
+  .st-sub-layout{grid-template-columns:1fr}
+}
+
+/* ---------- Tablet dọc ---------- */
+@media (max-width:900px){
+  /* Dashboard: KPI 2 cột như mockup mobile */
+  .st-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+
+  /* Đăng nhập: ẩn cột giới thiệu, form 1 cột */
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-aside{display:none}
+  .auth-top-mobile{display:flex}
+  .auth-panel{padding:22px 16px;align-items:flex-start}
+  .auth-card{margin:auto 0}
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width:720px){
+  /* ===== Trang chủ Khách ===== */
+  .st-hero{padding:24px 16px 26px}
+  .st-hero h1{font-size:26px}
+  .st-hero p{margin-top:10px;font-size:12.5px;line-height:1.65}
+  .st-hero-cta{margin-top:16px;gap:8px}
+  .st-hero .bt-gold,.st-hero .bt-ghost{padding:9px 13px;font-size:12.5px}
+  .st-guest-top .m-search{display:none}
+  .st-home-main{padding:14px 14px 28px}
+  .st-stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .st-stat{padding:12px 14px}
+  .st-stat b{font-size:24px}
+  .st-stat span{font-size:11px}
+  .st-section-head{margin:20px 0 10px}
+  .st-section-head h2{font-size:15px}
+  .st-section-head span{font-size:11px}
+  .st-featured{grid-template-columns:1fr;gap:12px}
+  .st-period-card{padding:12px 14px 14px}
+  .st-period-visual{min-height:84px}
+  .st-period-visual span{font-size:26px}
+  .st-period-card p{font-size:12px}
+  .st-info-box{margin-top:16px;padding:12px 13px;font-size:12px}
+
+  /* ===== Header Học sinh (trang không sidebar) ===== */
+  .st-page .st-top-actions{gap:8px}
+  .st-page .st-top-actions .m-ava{width:30px;height:30px;font-size:11px}
+
+  /* ===== Dashboard ===== */
+  .st-dash-title{font-size:21px}
+  .st-kpi{padding:12px 13px;border-radius:12px}
+  .st-kpi-v{font-size:24px}
+  .st-kpi-l{font-size:11.5px}
+  .st-kpi-d{font-size:10.5px}
+  .st-bars{gap:6px;padding:2px 2px 0;min-height:196px}
+  .st-col-v{font-size:10px}
+  .st-col-fill{max-width:46px;border-radius:6px 6px 0 0}
+  .st-col-l{font-size:10px;padding-top:6px}
+  .st-continue-visual b{font-size:34px}
+  .st-continue p{margin:10px 0 12px;font-size:12px}
+  /* Bảng hoạt động: thẻ dọc, dòng Thời gian / Hoạt động / Kết quả / Trạng thái */
+  .st-activity .mt-cards tr{padding:8px 12px 10px;border-radius:12px}
+  .st-activity .mt-cards td{padding:5px 0;font-size:12px}
+  .st-activity .mt-cards td::before{font:500 11.5px var(--font-sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+  .st-activity .mt-cards td:first-child{display:flex;justify-content:space-between;align-items:center;padding:5px 0;margin-bottom:0;border-bottom:none;text-align:right;white-space:nowrap;color:var(--text);font-weight:500;font-size:12px}
+  .st-activity .mt-cards td:first-child::before{display:block}
+  .st-act-table td:nth-child(3),.st-act-table td:nth-child(4){width:auto}
+  .st-act-table td:nth-child(3){font-weight:700}
+
+  /* ===== Trục thời gian ===== */
+  .st-tl-main{padding:14px 14px 30px}
+  .st-tl-head{flex-direction:column;gap:10px;margin-bottom:12px}
+  .st-tl-title{font-size:26px}
+  .st-tl-head .m-sub{margin-top:4px;font-size:12px}
+  .st-tl-nav{padding-top:0;gap:6px}
+  .st-tl-nav .bt{padding:6px 12px;font-size:12px}
+  .st-tl-search{margin-bottom:12px}
+  .st-tl-search input{max-width:none;height:38px;font-size:12.5px;padding:0 12px}
+  .st-era-chips{gap:6px;margin-bottom:12px}
+  .st-era-chips .era-chip{padding:5px 10px;font-size:11px}
+  /* Track: xuống dòng 11 mốc/hàng, bỏ đường nối ngang */
+  .st-track{padding:14px 8px 12px;margin-bottom:12px;border-radius:12px}
+  .st-track-list{flex-wrap:wrap;justify-content:flex-start;row-gap:12px;column-gap:0}
+  .st-track-list::before{display:none}
+  .st-track-list li{flex:0 0 9.09%;justify-content:center}
+  .st-dot{min-width:0;padding:0;gap:5px}
+  .st-dot i{width:8px;height:8px;box-shadow:0 0 0 1.5px var(--surface)}
+  .st-dot span{font-size:8.5px;letter-spacing:-.1px}
+  .st-dot.on i{box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px rgba(126,27,44,.24)}
+  .st-tl-layout{gap:12px}
+  .st-tl-card{padding:14px 14px 16px;border-radius:12px}
+  .st-tl-card-head{margin-bottom:10px}
+  .st-tl-name{font-size:24px;margin-bottom:12px}
+  .st-tl-visual{min-height:112px;border-radius:10px}
+  .st-tl-visual b{font-size:38px}
+  .st-tl-visual span{font-size:10.5px}
+  .st-tl-desc{font-size:12.5px}
+  .st-tl-points{gap:7px}
+  .st-tl-point{padding:8px 8px;border-radius:9px}
+  .st-tl-point span{font-size:8.5px;letter-spacing:.04em}
+  .st-tl-point b{font-size:11.5px}
+  .st-tl-cause{padding:14px;border-radius:12px}
+  .st-cause-box{padding:11px 12px}
+  .st-cause-box b{font-size:12.5px}
+
+  /* ===== Sơ đồ nhân quả ===== */
+  .st-cs-main{padding:14px 14px 30px}
+  .st-cs-head{flex-direction:column;gap:10px;margin-bottom:12px}
+  .st-cs-title{font-size:24px}
+  .st-cs-head .m-sub{font-size:12px}
+  .st-cs-tools{padding-top:0;gap:6px}
+  .st-cs-tools .bt{padding:6px 11px}
+  .st-cs-layout{gap:12px}
+  .st-graph-card{padding:8px 6px;border-radius:12px}
+  .st-cs-panel{padding:14px;border-radius:12px}
+  .st-cs-milestone{font-size:14.5px}
+  .st-cs-name{font-size:15px}
+  .st-cs-desc{font-size:12.5px}
+  .st-cs-legend{flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
+  .st-cs-legend .hint{margin-left:0;font-size:11px}
+  .st-arch-rows > div{grid-template-columns:1fr;gap:2px;padding:8px 0}
+  .st-arch-rows b{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+  /* ===== Quiz ===== */
+  .st-quiz-main{padding:14px 14px 30px}
+  .st-quiz-layout{gap:12px}
+  .st-quiz-card{padding:14px 13px 16px;border-radius:12px}
+  .st-quiz-top{gap:6px}
+  .st-quiz-count{font-size:13px}
+  .st-quiz-deck{font-size:11px}
+  .st-quiz-prog{margin:8px 0 14px}
+  .st-quiz-prompt{font-size:15px;margin-bottom:12px}
+  .st-qopt{padding:9px 10px;font-size:12.5px;gap:10px}
+  .st-quiz-foot{gap:10px;margin-top:14px}
+  .st-quiz-side{padding:14px 13px 16px;border-radius:12px}
+  .st-qnav{gap:8px}
+  .st-qnum{height:36px}
+
+  /* ===== Nộp bài ===== */
+  .st-sub-main{padding:14px 14px 30px}
+  .st-sub-title{font-size:26px}
+  .st-sub-head .m-sub{font-size:12px}
+  .st-sub-layout{gap:12px}
+  .st-sub-card,.st-sub-side{padding:14px 13px 16px;border-radius:12px}
+  .st-sub-card .inp{font-size:12.5px;padding:9px 10px}
+  .st-sub-actions{gap:10px}
+  .st-sub-actions .bt{padding:9px 16px}
+  /* Danh sách bài nộp: mỗi bài 1 thẻ, nhãn trái – giá trị phải */
+  .st-subs-head{display:none}
+  .st-sub-item{display:block;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:6px 12px 8px;margin-top:10px}
+  .st-sub-item:first-child{margin-top:0}
+  .st-sub-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+  .st-sub-row .lb{display:block;font:500 11.5px var(--font-sans);color:var(--muted);flex:none}
+  .st-sub-name{font-size:12px;text-align:right}
+  .st-sub-badge{display:inline-flex;justify-content:flex-end}
+  .st-sub-score{font-size:12.5px}
+  .st-sub-info{margin-top:12px}
+
+  /* ===== Trang trạng thái 403 / 404 ===== */
+  .st-status{padding:0 12px 30px}
+  .st-status-top{flex-wrap:wrap;gap:8px}
+  .st-status-card{margin-top:18px;padding:26px 16px 24px;border-radius:18px}
+  .st-status-code{font-size:60px}
+  .st-status-card h1{font-size:20px}
+  .st-status-card p{font-size:12.5px}
+  .st-status-actions .bt{flex:1 1 auto;justify-content:center}
+}
+
+/* ---------- Điện thoại nhỏ ---------- */
+@media (max-width:520px){
+  .st-hero h1{font-size:24px}
+  .st-hero p{font-size:12px}
+  .st-hero .bt-gold,.st-hero .bt-ghost{padding:8px 11px;font-size:12px}
+  .st-home-main{padding:12px 12px 26px}
+
+  .st-tl-main,.st-cs-main,.st-quiz-main,.st-sub-main{padding:12px 12px 26px}
+  .st-tl-title{font-size:24px}
+  .st-cs-title{font-size:22px}
+  .st-sub-title{font-size:24px}
+  .st-tl-name{font-size:22px}
+  .st-tl-points{gap:6px}
+  .st-tl-point{padding:7px 6px}
+  .st-tl-point span{font-size:8px;letter-spacing:.02em}
+  .st-tl-point b{font-size:11px}
+
+  .st-bars{gap:4px}
+  .st-col-l{font-size:9px}
+  .st-kpi{padding:11px 11px}
+  .st-kpi-v{font-size:22px}
+
+  .st-qopt{padding:8px 9px;font-size:12px}
+  .st-quiz-prompt{font-size:14px}
+
+  .auth-panel{padding:16px 12px}
+  .auth-card{padding:20px 16px 18px}
+  .auth-card h2{font-size:22px}
+}

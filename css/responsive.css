@@ -93,6 +93,8 @@
   .mt-cards td .ad-actions{justify-content:flex-start;flex-wrap:wrap}
   .mt-cards td .ad-user-main{width:100%}
   .mt-cards td select.ad-role-select{max-width:170px}
+  .mt-cards.is-collapsed > tbody > tr.mt-row-hidden{display:none}
+  .table-more{display:flex}
 
   /* Modal full-width an toàn */
   dialog.ad-modal{width:94vw;max-width:460px}

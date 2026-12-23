@@ -151,6 +151,7 @@
     if (els.count) els.count.textContent = state.subjects.length + ' giai đoạn';
     if (!state.subjects.length) {
       tbody.innerHTML = '<tr class="ad-empty-row"><td colspan="5" class="ad-empty-cell">Chưa có giai đoạn nào — bấm “+ Thêm giai đoạn” để tạo mới.</td></tr>';
+      ui.collapseRows(tbody.closest('table'), { limit: 6 });
       return;
     }
     tbody.innerHTML = state.subjects.map(function (s) {
@@ -174,6 +175,7 @@
         '<td data-label="Thao tác"><div class="ad-actions">' + actions + '</div></td>' +
         '</tr>';
     }).join('');
+    ui.collapseRows(tbody.closest('table'), { limit: 6 });
   }
 
   function onTableClick(ev) {

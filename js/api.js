@@ -590,6 +590,54 @@
     });
   }
 
+  function collapseRows(table, opts) {
+    if (!table) return;
+    opts = opts || {};
+    var limit = Math.max(1, Number(opts.limit) || 4);
+    var body = table.tBodies && table.tBodies[0];
+    if (!body) return;
+    var wrap = table.closest('.table-wrap') || table.parentElement;
+    if (!wrap) return;
+
+    var old = wrap.querySelector('.table-more');
+    if (old) old.remove();
+    table.classList.remove('mt-collapsible', 'is-collapsed');
+
+    var rows = Array.prototype.slice.call(body.rows).filter(function (row) {
+      return !row.classList.contains('ad-empty-row');
+    });
+    rows.forEach(function (row) { row.classList.remove('mt-row-hidden'); });
+    if (rows.length <= limit) return;
+
+    table.classList.add('mt-collapsible', 'is-collapsed');
+    rows.slice(limit).forEach(function (row) { row.classList.add('mt-row-hidden'); });
+
+    if (!table.id) table.id = 'mt-table-' + Math.random().toString(36).slice(2, 7);
+    var more = document.createElement('div');
+    more.className = 'table-more';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bt bt-o bt-sm table-more-btn';
+    btn.setAttribute('aria-controls', table.id);
+    more.appendChild(btn);
+    wrap.appendChild(more);
+
+    function sync() {
+      var expanded = !table.classList.contains('is-collapsed');
+      btn.textContent = expanded ? 'Thu gọn' : ('Xem thêm ' + (rows.length - limit) + ' mục');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var collapsed = table.classList.toggle('is-collapsed');
+      sync();
+      if (collapsed) {
+        var top = table.getBoundingClientRect().top + window.pageYOffset - 12;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+    sync();
+  }
+
   var ui = {
     toast: toast,
     escapeHtml: escapeHtml,
@@ -602,6 +650,7 @@
     debounce: debounce,
     setViewState: setViewState,
     runView: runView,
+    collapseRows: collapseRows,
     getPrefs: getPrefs,
     savePrefs: savePrefs,
     applyPrefs: applyPrefs,

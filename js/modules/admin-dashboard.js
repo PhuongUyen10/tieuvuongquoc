@@ -220,6 +220,7 @@
     var logs = (state.stats && state.stats.auditLog) || [];
     if (!logs.length) {
       el.innerHTML = '<tr class="ad-empty-row"><td colspan="4" class="ad-empty-cell">Chưa có hoạt động nào được ghi nhận.</td></tr>';
+      ui.collapseRows(el.closest('table'), { limit: 4 });
       return;
     }
     el.innerHTML = logs.slice(0, 8).map(function (row) {
@@ -228,6 +229,7 @@
         '<td data-label="Hành động">' + ui.escapeHtml(row.action) + '</td>' +
         '<td data-label="Đối tượng">' + ui.escapeHtml(row.target) + '</td></tr>';
     }).join('');
+    ui.collapseRows(el.closest('table'), { limit: 4 });
   }
 
   function renderDbMeta() {

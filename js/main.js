@@ -90,6 +90,7 @@
 
   /* ---------- Shell Học sinh: drawer sidebar + đăng xuất + tìm kiếm ---------- */
   function initShell(user) {
+    if (ui.initShell) ui.initShell();
     if (user) fillUser(user);
 
     var body = document.body;

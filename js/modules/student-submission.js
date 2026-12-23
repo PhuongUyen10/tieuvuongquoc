@@ -40,8 +40,36 @@
   var busy = false;
   var pendingId = null;
   var draft = null;
+  var currentUser = null;
+
+  var DRAFT_KEY = 'sviet_sv1_sub_draft_v1';
+  var OWN_SOURCE = 'sv1-submission';
 
   function esc(v) { return ui.escapeHtml(v); }
+
+  function saveDraftState() {
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        assign: selectEl.value,
+        body: bodyEl.value,
+        consent: consentEl.checked
+      }));
+    } catch (e) { /* ignore */ }
+  }
+  function clearDraftState() {
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+  }
+  function loadDraftState() {
+    try {
+      var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+      return d && (d.body || d.assign) ? d : null;
+    } catch (e) { return null; }
+  }
+  function applyDraft(d) {
+    selectEl.value = d.assign || '';
+    bodyEl.value = d.body || '';
+    consentEl.checked = !!d.consent;
+  }
 
   function fileSizeText(bytes) {
     if (!bytes && bytes !== 0) return '';
@@ -158,11 +186,10 @@
 
   function restoreDraft() {
     if (!draft) { resetForm(); return; }
-    selectEl.value = draft.assign || '';
-    bodyEl.value = draft.body || '';
-    consentEl.checked = !!draft.consent;
+    applyDraft(draft);
     attached = draft.file || null;
     updateFileHint();
+    saveDraftState();
   }
 
   /* --- Đính kèm tệp --- */
@@ -187,9 +214,9 @@
   });
 
   /* --- Xóa lỗi khi người dùng sửa --- */
-  selectEl.addEventListener('change', function () { setBad('fld-assign', false); selectEl.removeAttribute('aria-invalid'); });
-  bodyEl.addEventListener('input', function () { if (bodyEl.value.trim().length >= MIN_CHARS) { setBad('fld-body', false); bodyEl.removeAttribute('aria-invalid'); } });
-  consentEl.addEventListener('change', function () { if (consentEl.checked) setBad('fld-consent', false); });
+  selectEl.addEventListener('change', function () { setBad('fld-assign', false); selectEl.removeAttribute('aria-invalid'); saveDraftState(); });
+  bodyEl.addEventListener('input', function () { if (bodyEl.value.trim().length >= MIN_CHARS) { setBad('fld-body', false); bodyEl.removeAttribute('aria-invalid'); } saveDraftState(); });
+  consentEl.addEventListener('change', function () { if (consentEl.checked) setBad('fld-consent', false); saveDraftState(); });
 
   /* --- Gửi bài --- */
   form.addEventListener('submit', function (ev) {
@@ -209,7 +236,9 @@
       fileSize: attached ? fileSizeText(attached.size) : '',
       status: 'pending',
       score: null,
-      submittedAt: new Date().toISOString()
+      submittedAt: new Date().toISOString(),
+      studentId: currentUser ? currentUser.id : '',
+      source: OWN_SOURCE
     };
 
     draft = { assign: selectEl.value, body: bodyEl.value, consent: true, file: attached };
@@ -223,11 +252,15 @@
         score: null,
         submittedAt: payload.submittedAt,
         fileName: payload.fileName,
-        fileSize: payload.fileSize
+        fileSize: payload.fileSize,
+        content: payload.content,
+        studentId: payload.studentId,
+        source: OWN_SOURCE
       };
       subs.unshift(sub);
       setBusy(false);
       resetForm();
+      clearDraftState();
       showPending(sub);
       renderList();
       ui.toast('Đã nộp bài — đang chờ giáo viên chấm.', 'ok', 2600);
@@ -247,8 +280,10 @@
       cancelText: 'Giữ nguyên'
     }).then(function (ok) {
       if (!ok) return;
-      subs = subs.filter(function (s) { return s.id !== pendingId; });
+      var removedId = pendingId;
+      subs = subs.filter(function (s) { return s.id !== removedId; });
       pendingId = null;
+      api.remove('submissions', removedId).then(function () {}, function () {});
       doneEl.hidden = true;
       form.hidden = false;
       restoreDraft();
@@ -259,20 +294,55 @@
 
   SV1.guard('student').then(function (user) {
     if (!user) return;
+    currentUser = user;
     SV1.initShell(user);
 
     ui.runView(app, function () {
-      return api.get('subjects').then(function () { return { ok: true }; });
+      return Promise.all([api.get('subjects'), api.get('submissions')]).then(function (res) {
+        return { subs: res[1] || [] };
+      });
     }, {
       errorDetail: 'ERR_SUBMIT_502 — không tải được biểu mẫu nộp bài và danh sách bài nộp.',
       isEmpty: function () { return DATA.ASSIGNMENTS.length === 0; },
-      render: function () {
+      render: function (data) {
+        (data.subs || []).forEach(function (s) {
+          if (s.source !== OWN_SOURCE || s.studentId !== user.id) return;
+          if (subs.some(function (x) { return x.id === s.id; })) return;
+          subs.unshift({
+            id: s.id,
+            title: s.title,
+            status: s.status,
+            score: s.score,
+            submittedAt: s.submittedAt,
+            fileName: s.fileName,
+            fileSize: s.fileSize,
+            content: s.content || '',
+            studentId: s.studentId,
+            source: s.source
+          });
+        });
         fillAssignments();
         updateFileHint();
         renderList();
-        if (api.forcedState() === 'form-error') {
+
+        var forced = api.forcedState();
+        if (forced === 'form-error') {
           validate();
           ui.toast('Chưa thể nộp bài: kiểm tra các trường báo đỏ.', 'err', 2800);
+          return;
+        }
+        if (forced) return;
+
+        var ownPending = subs.filter(function (s) { return s.status === 'pending' && s.source === OWN_SOURCE; })[0];
+        if (ownPending) {
+          draft = { assign: ownPending.title, body: ownPending.content || '', consent: true, file: null };
+          showPending(ownPending);
+          return;
+        }
+        var saved = loadDraftState();
+        if (saved) {
+          applyDraft(saved);
+          ui.toast('Đã khôi phục bản nháp bạn đang nhập dở.', '', 2400);
         }
       }
     });

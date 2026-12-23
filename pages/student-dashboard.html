@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tổng quan học tập của Học sinh — SỬ VIỆT · TimeLine: tiến độ mốc, điểm quiz, bài chờ chấm và hoạt động gần đây.">
+  <title>Tổng quan · Học sinh · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv1/shell.css">
+  <link rel="stylesheet" href="../css/sv1/dashboard.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="student-dashboard" class="st-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top st-top">
+        <a class="m-brand" href="student-dashboard.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="st-burger" data-st-burger aria-label="Mở menu học tập" aria-controls="st-side" aria-expanded="false">☰</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="student-dashboard.html" class="on" aria-current="page">Tổng quan</a>
+          <a href="student-timeline.html">Trục thời gian</a>
+          <a href="student-causality.html">Nhân quả</a>
+          <a href="student-quiz.html">Quiz</a>
+          <a href="student-submission.html">Nộp bài</a>
+        </nav>
+        <div class="st-top-actions">
+          <form class="m-search" role="search" data-st-search data-search-live>
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="st-top-search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện trong hoạt động gần đây" autocomplete="off">
+          </form>
+          <a class="m-bell" href="notifications.html" aria-label="Thông báo" title="Thông báo">🔔<i></i></a>
+          <a class="m-ava" data-st-ava href="profile.html" aria-label="Hồ sơ cá nhân" title="Hồ sơ cá nhân">MA</a>
+        </div>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side st-side" id="st-side" aria-label="Menu học tập">
+          <div class="st-side-head">
+            <a class="m-brand" href="student-dashboard.html"><i></i>SỬ VIỆT</a>
+            <button type="button" class="st-side-close" data-st-side-close aria-label="Đóng menu">✕</button>
+          </div>
+          <div class="st-side-user">
+            <span class="m-ava" data-st-ava aria-hidden="true">MA</span>
+            <div><b data-st-name>Học sinh</b><small data-st-class></small></div>
+          </div>
+          <div class="cap">Học tập</div>
+          <a class="m-menu on" href="student-dashboard.html" aria-current="page"><span aria-hidden="true">🏠</span> Tổng quan</a>
+          <a class="m-menu" href="student-timeline.html"><span aria-hidden="true">🕰</span> Trục thời gian</a>
+          <a class="m-menu" href="student-causality.html"><span aria-hidden="true">🔗</span> Sơ đồ nhân quả</a>
+          <a class="m-menu" href="student-quiz.html"><span aria-hidden="true">📝</span> Quiz ôn tập</a>
+          <a class="m-menu" href="student-submission.html"><span aria-hidden="true">📤</span> Nộp bài</a>
+          <div class="cap">Cá nhân</div>
+          <a class="m-menu" href="profile.html"><span aria-hidden="true">👤</span> Hồ sơ</a>
+          <a class="m-menu" href="settings.html"><span aria-hidden="true">⚙</span> Cài đặt</a>
+          <button type="button" class="st-menu-btn st-logout" data-st-logout><span aria-hidden="true">⎋</span> Đăng xuất</button>
+          <div class="side-card"><b>Chuỗi học <span data-st-streak>6</span> ngày 🔥</b><br>Giữ chuỗi bằng 1 quiz mỗi ngày.</div>
+        </aside>
+        <div class="st-backdrop" data-st-backdrop hidden></div>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <div class="st-dash-head">
+            <h1 class="st-dash-title" id="st-greeting">Chào buổi tối, Minh Anh 👋</h1>
+            <p class="m-sub" id="st-classline">Lớp 10A1 · Tiếp tục từ mốc 19 – Chiến thắng Điện Biên Phủ</p>
+          </div>
+
+          <section class="st-kpis" id="st-kpis" aria-label="Chỉ số học tập"></section>
+
+          <div class="st-dash-grid">
+            <section class="mc st-chart-card" aria-labelledby="st-chart-title">
+              <div class="mc-h">
+                <span id="st-chart-title">Điểm 6 quiz gần nhất</span>
+                <span class="hint">thang 10 · nhãn trực tiếp</span>
+              </div>
+              <div class="st-bars" id="st-bars" role="img" aria-label="Biểu đồ điểm 6 quiz gần nhất"></div>
+            </section>
+
+            <section class="mc st-continue" aria-labelledby="st-continue-title">
+              <div class="mc-h"><span id="st-continue-title">Tiếp tục học</span></div>
+              <div class="st-continue-visual">
+                <b id="st-continue-year">1954</b>
+                <span id="st-continue-cap">Điện Biên Phủ – 56 ngày đêm</span>
+              </div>
+              <p id="st-continue-text">Bạn đã xem 60% hồ sơ mốc 19. Còn sơ đồ nhân quả và 5 câu quiz.</p>
+              <a class="bt bt-p" id="st-continue-cta" href="student-timeline.html?m=19">Học tiếp mốc 19</a>
+            </section>
+          </div>
+
+          <section class="mc st-activity" aria-labelledby="st-activity-title">
+            <div class="mc-h">
+              <span id="st-activity-title">Hoạt động gần đây</span>
+              <span class="hint" id="st-activity-hint" aria-live="polite"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="mt mt-cards st-act-table">
+                <thead>
+                  <tr><th scope="col">Thời gian</th><th scope="col">Hoạt động</th><th scope="col">Kết quả</th><th scope="col">Trạng thái</th></tr>
+                </thead>
+                <tbody id="st-activity-body"></tbody>
+              </table>
+            </div>
+            <div class="box-empty" id="st-activity-empty" hidden>
+              <div class="t">Không có hoạt động phù hợp</div>
+              <div class="d">Thử từ khóa khác như “Quiz”, “tự luận” hoặc “mốc 19”.</div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <!-- SV1-FOOTER -->
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ:</b> thống kê nhanh số bài tập đang chờ chấm — 2 bài tự luận nằm trong hàng đợi của giáo viên, chưa có điểm.</div>
+        <div class="mc">
+          <div class="mc-h">Bài tập đang chờ chấm <span class="bd b-warn">2 bài</span></div>
+          <div class="table-wrap">
+            <table class="mt mt-cards">
+              <thead><tr><th scope="col">Bài nộp</th><th scope="col">Gửi lúc</th><th scope="col">Trạng thái</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td data-label="Bài nộp">Tự luận: Ý nghĩa Bạch Đằng 938</td>
+                  <td data-label="Gửi lúc">13/12 20:12</td>
+                  <td data-label="Trạng thái"><span class="bd b-warn">Đang chờ</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Bài nộp">Tự luận: Nhân quả Điện Biên Phủ</td>
+                  <td data-label="Gửi lúc">14/12 21:02</td>
+                  <td data-label="Trạng thái"><span class="bd b-warn">Đang chờ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> số bài / quiz đã hoàn thành trong tuần — 5 bản ghi đạt yêu cầu, điểm đã khóa sổ.</div>
+        <div class="mc">
+          <div class="mc-h">Bản ghi đã hoàn thành <span class="bd b-ok">5 bản ghi</span></div>
+          <div class="table-wrap">
+            <table class="mt mt-cards">
+              <thead><tr><th scope="col">Bản ghi</th><th scope="col">Điểm</th><th scope="col">Trạng thái</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td data-label="Bản ghi">Quiz: Khởi nghĩa Lam Sơn</td>
+                  <td data-label="Điểm"><b>9.0</b></td>
+                  <td data-label="Trạng thái"><span class="bd b-ok">Hoàn thành</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Bản ghi">Quiz: Nhà Trần – Đông A</td>
+                  <td data-label="Điểm"><b>8.5</b></td>
+                  <td data-label="Trạng thái"><span class="bd b-ok">Hoàn thành</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Bản ghi">Tự luận: Chiếu dời đô</td>
+                  <td data-label="Điểm"><b>8.0</b></td>
+                  <td data-label="Trạng thái"><span class="bd b-ok">Hoàn thành</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
+      </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có hoạt động nào: hãy mở mốc đầu tiên trên trục thời gian để bắt đầu chuỗi học.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_SYNC_502 — không đồng bộ được tiến độ và điểm quiz.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Tạm khóa:</b> Tài khoản đang tạm khóa để bảo trì – dữ liệu tiến độ chỉ xem, không thể mở quiz mới.</div>
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Một số thao tác học tập tạm thời bị vô hiệu hóa trong thời gian bảo trì hệ thống.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/sv1-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/modules/student-dashboard.js" defer></script>
+</body>
+</html>

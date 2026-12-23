@@ -148,6 +148,23 @@
     return list[0] || null;
   }
 
+  /* Nút quay lại + thông tin phiên trên trang 403/404 */
+  document.addEventListener('click', function (ev) {
+    var back = ev.target.closest('[data-history-back]');
+    if (!back) return;
+    ev.preventDefault();
+    if (history.length > 1) history.back();
+    else location.href = 'index.html';
+  });
+  (function fillSessionInfo() {
+    var s = session.get();
+    var els = document.querySelectorAll('[data-st-session-info]');
+    if (!s || !els.length) return;
+    Array.prototype.forEach.call(els, function (el) {
+      el.textContent = s.name + ' (' + ui.roleLabel(s.role) + ' · ' + s.email + ')';
+    });
+  })();
+
   window.SV1 = {
     session: session,
     guard: guard,

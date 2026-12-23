@@ -53,7 +53,7 @@
   .st-page .m-menu{border-left:3px solid transparent;border-bottom:none;border-radius:9px;padding:9px 10px;flex:none}
   .st-page .m-menu.on{border-left-color:var(--primary)}
   .st-side-head{display:flex}
-  body.st-nav-open .st-page .m-side{transform:none}
+  body.st-nav-open .m-side{transform:none}
   body.st-nav-open{overflow:hidden}
 }
 

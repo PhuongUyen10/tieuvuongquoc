@@ -3,7 +3,7 @@
 Website học Lịch sử Việt Nam bằng **trục thời gian tương tác**, **thử thách trắc nghiệm** và **quản trị nội dung**. Kho bài tập lớn môn CSE122, nhóm thực hiện trên nền web tĩnh (HTML + CSS + JavaScript thuần, không cần build).
 
 Bản hiện tại tích hợp đầy đủ phần của **3 thành viên**:
-- **SV1 — Thảo**: Khách (Trang chủ) + Đăng nhập + trang lỗi 403/404 + Học sinh (5 màn hình: Tổng quan, Trục thời gian, Sơ đồ nhân quả, Quiz ôn tập, Nộp bài & phản hồi) + khung điều hướng/phiên đăng nhập & dữ liệu mốc lịch sử.
+- **SV1 — Thảo**: Khách (Trang chủ) + Đăng nhập + trang lỗi 403/404 + Học sinh (5 màn hình: Tổng quan, Trục thời gian, Sơ đồ nhân quả, Quiz ôn tập, Nộp bài & phản hồi) + khung điều hướng/phiên đăng nhập & dữ liệu mốc lịch sử + đa nhiệm (Ctrl+K, ngăn kéo, tự lưu nháp, `@view-transition`).
 - **SV2 — Đỗ Phạm Phương Uyên**: Giáo viên (5 màn hình) + Dùng chung (3 màn hình: đăng ký, quên mật khẩu, thông báo).
 - **SV3 — Mai Thị Quyên**: Quản trị viên (3 màn hình) + Khách (3 màn hình) + Dùng chung (2 màn hình: hồ sơ, cài đặt) + Core API (`js/api.js`, `db.json`, `css/style.css`).
 
@@ -79,6 +79,7 @@ Sau đó mở:
 │   │   ├── causality.css    # Sơ đồ nhân quả SVG
 │   │   ├── quiz.css         # Quiz ôn tập
 │   │   ├── submission.css   # Nộp bài tự luận & phản hồi
+│   │   ├── command.css      # [SV1] Command Palette, ngăn kéo đa nhiệm, @view-transition
 │   │   └── responsive.css   # [SV1] Ghi đè responsive điện thoại/tablet, nạp sau cùng
 │   └── sv2/                 # CSS tách riêng theo từng trang của SV2 (kèm responsive riêng)
 │       ├── teacher-dashboard.css
@@ -99,7 +100,8 @@ Sau đó mở:
 │       ├── student-timeline.js    # [SV1] Trục thời gian: lọc thời kỳ, tìm kiếm không dấu, prev/next, ?m= / ?q=
 │       ├── student-causality.js   # [SV1] Sơ đồ nhân quả SVG: chọn mốc/cạnh, thu phóng, bảng liên kết
 │       ├── student-quiz.js        # [SV1] Quiz 6 câu: chọn đáp án, kiểm tra từng câu, nộp bài & tính điểm
-│       ├── student-submission.js  # [SV1] Nộp bài tự luận: validate, đính kèm tệp, nộp/hủy, danh sách bài nộp
+│       ├── student-submission.js  # [SV1] Nộp bài tự luận: validate, đính kèm tệp, nộp/hủy, lưu mock API, tự lưu nháp
+│       ├── sv1-command.js         # [SV1] Ctrl+K chuyển nhanh, ngăn kéo đa nhiệm, ghi chú nhanh, đồng bộ đa tab
 │       ├── teacher-store.js       # [SV2] Kho dữ liệu LocalStorage cho Giáo viên & Thông báo
 │       ├── teacher-dashboard.js   # [SV2] Tổng quan lớp học + biểu đồ SVG phổ điểm
 │       ├── teacher-events.js      # [SV2] CRUD sự kiện lịch sử, lọc/sắp xếp, lưu trữ, gợi ý AI
@@ -146,7 +148,12 @@ Sau đó mở:
 │       ├── sv2/             # 8 ảnh mockup PNG xuất từ Figma cho các màn SV2 phụ trách
 │       └── sv3/             # 7 ảnh mockup PNG tham chiếu cho các màn SV3 phụ trách
 └── docs/
-    └── ai-usage-report.md   # Khai báo sử dụng công cụ AI (AI Usage Disclosure)
+    ├── ai-usage-report.md    # Khai báo sử dụng công cụ AI (AI Usage Disclosure) — SV2 & SV1
+    ├── screen-list.md        # Bảng kiểm kê màn hình SV1 / SV2 / SV3
+    ├── team-assignment.md    # Phân công nhóm 3 sinh viên
+    ├── project-proposal.md   # Đề cương đề tài
+    ├── obs-script-sv2.md     # Kịch bản quay video OBS + bài sửa nhanh của SV2
+    └── obs-script-sv1.md     # Kịch bản quay video OBS + bài sửa nhanh của SV1
 ```
 
 Phân vùng CSS để tránh xung đột khi làm việc nhóm:
@@ -217,7 +224,9 @@ Tham số demo của SV1:
 
 - Mọi trang SV1: `?state=loading`, `?state=empty`, `?state=error`, `?state=success`, `?state=disabled`.
 - Trạng thái nghiệp vụ: `index.html?state=archived`; `student-timeline.html?state=archived`; `student-causality.html?state=archived`; `student-quiz.html?state=completed|archived`; `student-submission.html?state=pending|rejected|completed|archived|form-error`; `student-dashboard.html?state=pending|completed`.
-- `student-timeline.html?m=19` mở đúng mốc, `?q=Nhà%20Lý` lọc sẵn theo từ khóa; `student-causality.html?m=8` chọn sẵn mốc trên sơ đồ.
+- `student-timeline.html?m=19` mở đúng mốc, `?q=Nhà%20Lý` lọc sẵn theo từ khóa, `?era=s06` lọc sẵn theo thời kỳ (chip lọc và URL `?m=` / `?era=` / `?q=` luôn đồng bộ); `student-causality.html?m=8` chọn sẵn mốc trên sơ đồ.
+- Trải nghiệm nâng cao SV1 (trên 6 trang `index` + 5 trang Học sinh): **Ctrl/Cmd + K** mở bảng lệnh nhanh (10 trang SV1, 23 mốc lịch sử, 12 thời kỳ, các trạng thái demo của trang hiện tại); nút nổi **⚡ Chuyển nhanh** / **🗂 Đa nhiệm** mở ngăn kéo đa nhiệm (Tra mốc · Bài nộp · Ghi chú nhanh tự lưu ở `localStorage` khóa `sviet_sv1_quick_notes_v1`); chuyển trang mượt bằng `@view-transition`.
+- Lịch sử làm quiz lưu ở `localStorage` khóa `sviet_sv1_quiz_history_v1` (tối đa 20 lượt) và tự phản ánh vào Dashboard (điểm trung bình, biểu đồ, số bài hoàn thành, hoạt động gần đây); bài nộp mới lưu vào mock API (`submissions` kèm `studentId`, `source: 'sv1-submission'`) nên khi tải lại vẫn còn thẻ Đang chờ để hủy; bản nháp biểu mẫu nộp bài tự lưu ở `sessionStorage` khóa `sviet_sv1_sub_draft_v1`; dữ liệu đổi từ tab khác tự đồng bộ qua sự kiện `storage`.
 - Chưa đăng nhập vẫn xem được khu Học sinh bằng phiên demo Học sinh `u01` (Minh Anh) — cơ chế Role Guard tự đăng nhập demo; đăng nhập đúng vai trò khác (giáo viên/quản trị) sẽ bị chuyển tới `403.html`.
 
 Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (`sviet_prefs_v1`), áp dụng cho **tất cả** các trang SV3 và tự khôi phục khi tải lại:
@@ -237,11 +246,12 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 - **403 / 404** (`403.html`, `404.html`): trang lỗi có mã lỗi lớn, hiển thị phiên hiện tại, nút quay lại / về trang chủ / xem thử trục thời gian; Role Guard tự chuyển tới 403 khi sai vai trò.
 
 ### Học sinh (khung topbar + sidebar/drawer mobile dùng chung)
-- **Tổng quan** (`student-dashboard.html`): lời chào theo giờ, 4 thẻ KPI (mốc đã học kèm thanh tiến độ, điểm quiz trung bình, bài đang chờ chấm, bài/quiz hoàn thành), biểu đồ điểm 6 quiz gần nhất, thẻ “Tiếp tục học” (mốc 19), bảng “Hoạt động gần đây” lọc trực tiếp theo từ khóa (ô tìm kiếm topbar).
-- **Trục thời gian** (`student-timeline.html`): chip lọc theo 12 thời kỳ kèm số mốc, tìm kiếm không dấu theo tên/năm/mô tả/điểm nhấn, track 23 mốc, thẻ chi tiết mốc (badge năm, thời kỳ, khung tư liệu, mô tả, 3 điểm nhấn), nút Trước/Tiếp theo theo danh sách đang lọc, khối “Nhân quả của mốc này” + nút mở sơ đồ, đồng bộ URL `?m=` / `?q=`.
-- **Sơ đồ nhân quả** (`student-causality.html`): đồ thị SVG 18 mốc · 9 liên kết (6 trực tiếp mũi tên liền, 3 gián tiếp mũi tên đứt), bấm mốc/cạnh bằng chuột hoặc bàn phím (Tab, Enter/Space) để xem mốc & liên kết đầu ra trong bảng bên cạnh, thu phóng − / + / Vừa khung, chú giải, đồng bộ URL `?m=`.
-- **Quiz ôn tập** (`student-quiz.html`): đề 6 câu, chọn đáp án, “Kiểm tra đáp án” hiện đáp án đúng + giải thích từng câu, bảng tiến độ 6 câu (đã làm/đúng/sai), nút Nộp bài chỉ mở khi trả lời đủ 6 câu, tính điểm /10, thông báo kết quả + toast.
-- **Nộp bài & phản hồi** (`student-submission.html`): form tự luận (chọn bài tập, nội dung ≥ 40 ký tự, đính kèm tệp .pdf/.zip/.html bằng chọn hoặc kéo thả ≤ 10 MB, xác nhận), validate hiện lỗi đỏ từng trường, nộp → thẻ “Đang chờ” có nút Hủy bài nộp (hộp thoại xác nhận, khôi phục nháp), danh sách bài nộp của tôi (Hoàn thành / Đang chờ / Đã lưu trữ); đủ layer Đang chờ, Bị từ chối (làm lại), Hoàn thành (khóa sửa), Đã lưu trữ (chỉ xem).
+- **Tổng quan** (`student-dashboard.html`): lời chào theo giờ, 4 thẻ KPI (mốc đã học kèm thanh tiến độ, điểm quiz trung bình, bài đang chờ chấm, bài/quiz hoàn thành), biểu đồ điểm 6 quiz gần nhất, thẻ “Tiếp tục học” (mốc 19), bảng “Hoạt động gần đây” lọc trực tiếp theo từ khóa (ô tìm kiếm topbar); tự cập nhật khi làm quiz mới và đồng bộ đa tab.
+- **Trục thời gian** (`student-timeline.html`): chip lọc theo 12 thời kỳ kèm số mốc, tìm kiếm không dấu theo tên/năm/mô tả/điểm nhấn, track 23 mốc, thẻ chi tiết mốc (badge năm, thời kỳ, khung tư liệu, mô tả, 3 điểm nhấn), nút Trước/Tiếp theo theo danh sách đang lọc, khối “Nhân quả của mốc này” + nút mở sơ đồ, đồng bộ URL `?m=` / `?era=` / `?q=` (mở đúng bộ lọc thời kỳ và mốc khi chia sẻ liên kết).
+- **Sơ đồ nhân quả** (`student-causality.html`): đồ thị SVG 18 mốc · 9 liên kết (6 trực tiếp mũi tên liền, 3 gián tiếp mũi tên đứt), bấm mốc/cạnh bằng chuột hoặc bàn phím (Tab, Enter/Space) để xem mốc & liên kết đầu ra trong bảng bên cạnh, thu phóng − / + / Vừa khung, chú giải, đồng bộ URL `?m=`, nút **Xem mốc NN trên trục thời gian →** mở thẳng mốc đang chọn.
+- **Quiz ôn tập** (`student-quiz.html`): đề 6 câu, chọn đáp án, “Kiểm tra đáp án” hiện đáp án đúng + giải thích từng câu, bảng tiến độ 6 câu (đã làm/đúng/sai), nút Nộp bài chỉ mở khi trả lời đủ 6 câu, tính điểm /10, lưu lượt làm vào lịch sử ở `localStorage`, nút **Làm lại đề** đặt lại toàn bộ để làm lượt mới, thông báo kết quả + toast.
+- **Nộp bài & phản hồi** (`student-submission.html`): form tự luận (chọn bài tập, nội dung ≥ 40 ký tự, đính kèm tệp .pdf/.zip/.html bằng chọn hoặc kéo thả ≤ 10 MB, xác nhận), validate hiện lỗi đỏ từng trường, tự lưu bản nháp đang nhập vào `sessionStorage` và khôi phục khi quay lại trang, nộp → ghi vào mock API rồi chuyển thẻ “Đang chờ” có nút Hủy bài nộp (hộp thoại xác nhận, xóa khỏi mock API, khôi phục nháp), tải lại trang vẫn giữ bài Đang chờ; danh sách bài nộp của tôi (Hoàn thành / Đang chờ / Đã lưu trữ); đủ layer Đang chờ, Bị từ chối (làm lại), Hoàn thành (khóa sửa), Đã lưu trữ (chỉ xem).
+- **Đa nhiệm & chuyển trang mượt** (`js/modules/sv1-command.js`, `css/sv1/command.css`): áp dụng cho 6 trang SV1 — `@view-transition` fade khi đổi trang (tôn trọng `prefers-reduced-motion` và `html[data-motion="off"]`), Command Palette `Ctrl/Cmd+K` tìm không dấu trang/mốc/thời kỳ/trạng thái demo và điều hướng bằng phím ↑ ↓ Enter, ngăn kéo trượt 3 thẻ (Tra mốc 23 mốc kèm liên kết sang Trục thời gian / Nhân quả · Bài nộp của tôi · Ghi chú nhanh tự lưu), đồng bộ đa tab qua `storage` event.
 
 ## 6. Chức năng theo trang (phần SV3)
 
@@ -283,7 +293,7 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 ## 9. Thiết kế & ghi chú
 
 - Mockup tham chiếu: `design/mockups/sv3/` (SV3-01, SV3-02, SV3-04, CH-03, CH-04, SV1-01, SV1-02) và `design/mockups/sv1/` (SV1-01, SV1-04 → SV1-08, kèm 17 ảnh trạng thái trong `states/`).
-- Khác biệt SV1 có chủ đích so với ảnh mockup: biểu đồ điểm quiz vẽ bằng CSS (không cần Canvas), trang chủ Khách hiển thị 4 giai đoạn nổi bật (mockup 3), sơ đồ nhân quả nối mốc 19 → 21 (“Đại thắng Mùa Xuân 1975”, 18 mốc/9 liên kết) thay vì nút 20 như một mockup, footer dùng chung không có trong mockup, lời chào Dashboard đổi theo giờ, khung tư liệu mốc dùng ảnh lịch sử thật làm nền mờ; các trang Đăng nhập, 403, 404 không có mockup Figma và được thiết kế đồng bộ với hệ thống.
+- Khác biệt SV1 có chủ đích so với ảnh mockup: biểu đồ điểm quiz vẽ bằng CSS (không cần Canvas), trang chủ Khách hiển thị 4 giai đoạn nổi bật (mockup 3), sơ đồ nhân quả nối mốc 19 → 21 (“Đại thắng Mùa Xuân 1975”, 18 mốc/9 liên kết) thay vì nút 20 như một mockup, footer dùng chung không có trong mockup, lời chào Dashboard đổi theo giờ, khung tư liệu mốc dùng ảnh lịch sử thật làm nền mờ; các trang Đăng nhập, 403, 404 không có mockup Figma và được thiết kế đồng bộ với hệ thống; nút nổi **Chuyển nhanh / Đa nhiệm** (Ctrl+K) và ngăn kéo trượt giống SV2 được bổ sung sau khi đối chiếu sản phẩm, không có trong mockup SV1.
 - Bảng màu & font lấy theo thiết kế Figma: `Be Vietnam Pro`, `Playfair Display`, tông giấy sử liệu `#F7F3EA` / đỏ son `#7E1B2C` / vàng đồng `#C8963E`.
 - Không lưu token hay thông tin đăng nhập thật trong kho mã; dữ liệu demo (kể cả mật khẩu mock khi đổi ở trang Cài đặt) chỉ tồn tại trong `localStorage` của trình duyệt.
 - Sản phẩm có sử dụng công cụ AI để hỗ trợ soạn mã nguồn và kiểm thử; nhóm đã rà soát, chạy thử và chịu trách nhiệm về nội dung. Xem chi tiết khai báo tại `docs/ai-usage-report.md`.

@@ -17,3 +17,10 @@ npm-debug.log*
 .env.*
 *.pem
 *.key
+
+# Build / kiểm thử / tạm
+build/
+dist/
+coverage/
+.cache/
+*.local

@@ -2,7 +2,8 @@
 
 Website học Lịch sử Việt Nam bằng **trục thời gian tương tác**, **thử thách trắc nghiệm** và **quản trị nội dung**. Kho bài tập lớn môn CSE122, nhóm thực hiện trên nền web tĩnh (HTML + CSS + JavaScript thuần, không cần build).
 
-Nhánh `dev` hiện tích hợp đầy đủ phần của **2 thành viên**:
+Bản hiện tại tích hợp đầy đủ phần của **3 thành viên**:
+- **SV1 — Thảo**: Khách (Trang chủ) + Đăng nhập + trang lỗi 403/404 + Học sinh (5 màn hình: Tổng quan, Trục thời gian, Sơ đồ nhân quả, Quiz ôn tập, Nộp bài & phản hồi) + khung điều hướng/phiên đăng nhập & dữ liệu mốc lịch sử.
 - **SV2 — Đỗ Phạm Phương Uyên**: Giáo viên (5 màn hình) + Dùng chung (3 màn hình: đăng ký, quên mật khẩu, thông báo).
 - **SV3 — Mai Thị Quyên**: Quản trị viên (3 màn hình) + Khách (3 màn hình) + Dùng chung (2 màn hình: hồ sơ, cài đặt) + Core API (`js/api.js`, `db.json`, `css/style.css`).
 
@@ -21,6 +22,17 @@ npx serve .
 ```
 
 Sau đó mở:
+
+### Phần của SV1 — Khách, Học sinh & Dùng chung (9 trang)
+- Khách — Trang chủ: <http://localhost:8000/pages/index.html>
+- Dùng chung — Đăng nhập: <http://localhost:8000/pages/login.html>
+- Dùng chung — Lỗi 403 (không có quyền): <http://localhost:8000/pages/403.html>
+- Dùng chung — Lỗi 404 (không tìm thấy trang): <http://localhost:8000/pages/404.html>
+- Học sinh — Tổng quan: <http://localhost:8000/pages/student-dashboard.html>
+- Học sinh — Trục thời gian tương tác: <http://localhost:8000/pages/student-timeline.html>
+- Học sinh — Sơ đồ nhân quả: <http://localhost:8000/pages/student-causality.html>
+- Học sinh — Quiz ôn tập: <http://localhost:8000/pages/student-quiz.html>
+- Học sinh — Nộp bài & xem phản hồi: <http://localhost:8000/pages/student-submission.html>
 
 ### Phần của SV2 — Giáo viên & Dùng chung (8 trang)
 - Giáo viên — Tổng quan lớp: <http://localhost:8000/pages/teacher-dashboard.html>
@@ -52,9 +64,22 @@ Sau đó mở:
 .
 ├── db.json                  # Dữ liệu mẫu dùng chung (users, subjects, projects, tasks, challenges,
 │                            #   submissions, scores, feedbacks, config, meta.activity7d, meta.auditLog)
+├── assets/
+│   └── images/lich-su/        # [SV1] 23 ảnh minh họa mốc lịch sử (JPG tối ưu, dùng đường dẫn tương đối)
 ├── css/
 │   ├── style.css            # Design tokens, layout, component dùng chung + vùng .ad-* & .vs-* (SV3)
 │   ├── responsive.css       # Breakpoints 1100 / 900 / 720 / 520px dùng chung
+│   ├── sv1/                 # [SV1] CSS khung + tách riêng theo từng trang, kèm responsive riêng
+│   │   ├── shell.css        # Topbar, sidebar Học sinh, drawer mobile
+│   │   ├── footer.css       # Footer dùng chung các trang SV1
+│   │   ├── index.css        # Trang chủ Khách
+│   │   ├── auth.css         # Đăng nhập + trang trạng thái 403/404
+│   │   ├── dashboard.css    # Tổng quan Học sinh
+│   │   ├── timeline.css     # Trục thời gian tương tác
+│   │   ├── causality.css    # Sơ đồ nhân quả SVG
+│   │   ├── quiz.css         # Quiz ôn tập
+│   │   ├── submission.css   # Nộp bài tự luận & phản hồi
+│   │   └── responsive.css   # [SV1] Ghi đè responsive điện thoại/tablet, nạp sau cùng
 │   └── sv2/                 # CSS tách riêng theo từng trang của SV2 (kèm responsive riêng)
 │       ├── teacher-dashboard.css
 │       ├── teacher-event-manage.css
@@ -65,7 +90,16 @@ Sau đó mở:
 │       └── notifications.css
 ├── js/
 │   ├── api.js               # Core mock API dùng chung: db.json ↔ LocalStorage, CRUD, config, audit, stats, UI helper
+│   ├── sv1-data.js          # [SV1] Dữ liệu Học sinh: 23 mốc lịch sử, 9 liên kết nhân quả, tọa độ đồ thị, quiz, dashboard, bài tập
+│   ├── main.js              # [SV1] Phiên đăng nhập, role guard, shell Học sinh, helper dùng chung (window.SV1)
 │   └── modules/
+│       ├── guest-home.js          # [SV1] Trang chủ Khách: thống kê, giai đoạn nổi bật, tìm kiếm
+│       ├── auth.js                # [SV1] Đăng nhập: kiểm tra hợp lệ, phân quyền điều hướng theo vai trò
+│       ├── student-dashboard.js   # [SV1] Dashboard Học sinh: KPI, biểu đồ điểm quiz, tiếp tục học, lọc hoạt động
+│       ├── student-timeline.js    # [SV1] Trục thời gian: lọc thời kỳ, tìm kiếm không dấu, prev/next, ?m= / ?q=
+│       ├── student-causality.js   # [SV1] Sơ đồ nhân quả SVG: chọn mốc/cạnh, thu phóng, bảng liên kết
+│       ├── student-quiz.js        # [SV1] Quiz 6 câu: chọn đáp án, kiểm tra từng câu, nộp bài & tính điểm
+│       ├── student-submission.js  # [SV1] Nộp bài tự luận: validate, đính kèm tệp, nộp/hủy, danh sách bài nộp
 │       ├── teacher-store.js       # [SV2] Kho dữ liệu LocalStorage cho Giáo viên & Thông báo
 │       ├── teacher-dashboard.js   # [SV2] Tổng quan lớp học + biểu đồ SVG phổ điểm
 │       ├── teacher-events.js      # [SV2] CRUD sự kiện lịch sử, lọc/sắp xếp, lưu trữ, gợi ý AI
@@ -80,6 +114,15 @@ Sau đó mở:
 │       ├── admin-users.js         # [SV3] Quản lý tài khoản (sửa thông tin, gán lớp/khối, duyệt/từ chối/khóa mềm/lưu trữ/vai trò)
 │       └── admin-config.js        # [SV3] Cấu hình giai đoạn lịch sử, chủ đề hiển thị, ngưỡng huy hiệu
 ├── pages/
+│   ├── index.html                    # [SV1] Khách — Trang chủ
+│   ├── login.html                    # [SV1] Dùng chung — Đăng nhập
+│   ├── 403.html                      # [SV1] Dùng chung — Lỗi 403
+│   ├── 404.html                      # [SV1] Dùng chung — Lỗi 404
+│   ├── student-dashboard.html        # [SV1] Học sinh — Tổng quan
+│   ├── student-timeline.html         # [SV1] Học sinh — Trục thời gian tương tác
+│   ├── student-causality.html        # [SV1] Học sinh — Sơ đồ nhân quả
+│   ├── student-quiz.html             # [SV1] Học sinh — Quiz ôn tập
+│   ├── student-submission.html       # [SV1] Học sinh — Nộp bài & xem phản hồi
 │   ├── teacher-dashboard.html        # [SV2]
 │   ├── teacher-event-manage.html     # [SV2]
 │   ├── teacher-timeline-build.html   # [SV2]
@@ -99,6 +142,7 @@ Sau đó mở:
 ├── design/
 │   ├── figma-link.txt       # Liên kết Figma BTL-09 của SV2
 │   └── mockups/
+│       ├── sv1/             # [SV1] 12 mockup chính + 17 ảnh trạng thái (states/) xuất từ Figma
 │       ├── sv2/             # 8 ảnh mockup PNG xuất từ Figma cho các màn SV2 phụ trách
 │       └── sv3/             # 7 ảnh mockup PNG tham chiếu cho các màn SV3 phụ trách
 └── docs/
@@ -169,6 +213,13 @@ Tham số demo hữu ích:
 - `visitor-topic-feedback.html?subject=s06` — chọn sẵn giai đoạn trong form phản hồi.
 - Mọi trang SV3: `?state=loading`, `?state=empty`, `?state=error`, `?state=success`, `?state=disabled` (và các state nghiệp vụ nêu trên).
 
+Tham số demo của SV1:
+
+- Mọi trang SV1: `?state=loading`, `?state=empty`, `?state=error`, `?state=success`, `?state=disabled`.
+- Trạng thái nghiệp vụ: `index.html?state=archived`; `student-timeline.html?state=archived`; `student-causality.html?state=archived`; `student-quiz.html?state=completed|archived`; `student-submission.html?state=pending|rejected|completed|archived|form-error`; `student-dashboard.html?state=pending|completed`.
+- `student-timeline.html?m=19` mở đúng mốc, `?q=Nhà%20Lý` lọc sẵn theo từ khóa; `student-causality.html?m=8` chọn sẵn mốc trên sơ đồ.
+- Chưa đăng nhập vẫn xem được khu Học sinh bằng phiên demo Học sinh `u01` (Minh Anh) — cơ chế Role Guard tự đăng nhập demo; đăng nhập đúng vai trò khác (giáo viên/quản trị) sẽ bị chuyển tới `403.html`.
+
 Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (`sviet_prefs_v1`), áp dụng cho **tất cả** các trang SV3 và tự khôi phục khi tải lại:
 
 - Chủ đề: `paper` (Giấy sử liệu) / `light` (Sáng) / `dark` (Tối) → `html[data-theme]`
@@ -178,7 +229,21 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 
 ---
 
-## 5. Chức năng theo trang (phần SV3)
+## 5. Chức năng theo trang (phần SV1)
+
+### Khách & Dùng chung
+- **Trang chủ Khách** (`index.html`): hero giới thiệu, 4 thẻ thống kê từ dữ liệu thật (23 mốc · 12 thời kỳ · 9 quan hệ nhân quả · 120 câu hỏi), lưới giai đoạn nổi bật có màu riêng từng thời kỳ, tìm kiếm lọc trực tiếp các thẻ, các layer trạng thái loading/empty/error/success/disabled/archived.
+- **Đăng nhập** (`login.html`): kiểm tra hợp lệ email/mật khẩu, hiện/ẩn mật khẩu, ghi nhớ đăng nhập, tài khoản demo, điều hướng theo vai trò (Học sinh → Tổng quan, Giáo viên → Tổng quan lớp, Quản trị → Tổng quan quản trị), tài khoản bị khóa/lưu trữ bị chặn kèm thông báo.
+- **403 / 404** (`403.html`, `404.html`): trang lỗi có mã lỗi lớn, hiển thị phiên hiện tại, nút quay lại / về trang chủ / xem thử trục thời gian; Role Guard tự chuyển tới 403 khi sai vai trò.
+
+### Học sinh (khung topbar + sidebar/drawer mobile dùng chung)
+- **Tổng quan** (`student-dashboard.html`): lời chào theo giờ, 4 thẻ KPI (mốc đã học kèm thanh tiến độ, điểm quiz trung bình, bài đang chờ chấm, bài/quiz hoàn thành), biểu đồ điểm 6 quiz gần nhất, thẻ “Tiếp tục học” (mốc 19), bảng “Hoạt động gần đây” lọc trực tiếp theo từ khóa (ô tìm kiếm topbar).
+- **Trục thời gian** (`student-timeline.html`): chip lọc theo 12 thời kỳ kèm số mốc, tìm kiếm không dấu theo tên/năm/mô tả/điểm nhấn, track 23 mốc, thẻ chi tiết mốc (badge năm, thời kỳ, khung tư liệu, mô tả, 3 điểm nhấn), nút Trước/Tiếp theo theo danh sách đang lọc, khối “Nhân quả của mốc này” + nút mở sơ đồ, đồng bộ URL `?m=` / `?q=`.
+- **Sơ đồ nhân quả** (`student-causality.html`): đồ thị SVG 18 mốc · 9 liên kết (6 trực tiếp mũi tên liền, 3 gián tiếp mũi tên đứt), bấm mốc/cạnh bằng chuột hoặc bàn phím (Tab, Enter/Space) để xem mốc & liên kết đầu ra trong bảng bên cạnh, thu phóng − / + / Vừa khung, chú giải, đồng bộ URL `?m=`.
+- **Quiz ôn tập** (`student-quiz.html`): đề 6 câu, chọn đáp án, “Kiểm tra đáp án” hiện đáp án đúng + giải thích từng câu, bảng tiến độ 6 câu (đã làm/đúng/sai), nút Nộp bài chỉ mở khi trả lời đủ 6 câu, tính điểm /10, thông báo kết quả + toast.
+- **Nộp bài & phản hồi** (`student-submission.html`): form tự luận (chọn bài tập, nội dung ≥ 40 ký tự, đính kèm tệp .pdf/.zip/.html bằng chọn hoặc kéo thả ≤ 10 MB, xác nhận), validate hiện lỗi đỏ từng trường, nộp → thẻ “Đang chờ” có nút Hủy bài nộp (hộp thoại xác nhận, khôi phục nháp), danh sách bài nộp của tôi (Hoàn thành / Đang chờ / Đã lưu trữ); đủ layer Đang chờ, Bị từ chối (làm lại), Hoàn thành (khóa sửa), Đã lưu trữ (chỉ xem).
+
+## 6. Chức năng theo trang (phần SV3)
 
 ### Khách
 - **Tổng quan** (`visitor-stem-overview.html`): hero giới thiệu, thống kê từ dữ liệu thật (mốc, giai đoạn đang hiển thị, thử thách công khai, câu hỏi mẫu), thẻ giai đoạn lọc theo trạng thái, liên kết xem thử/gửi phản hồi; nút đăng ký hiển thị thông báo “thuộc phần SV2”.
@@ -196,33 +261,36 @@ Tùy chọn giao diện ở `settings.html` được lưu trong `localStorage` (
 
 ---
 
-## 6. Dữ liệu demo
+## 7. Dữ liệu demo
 
 - 10 người dùng: 5 học sinh (u01–u04, u09 lưu trữ), 4 giáo viên (u05–u07 chờ duyệt, u08 bị từ chối), 1 quản trị (u10).
 - 14 giai đoạn lịch sử: 12 đang hoạt động, 1 tạm ẩn (`s13`), 1 lưu trữ (`s14`).
 - 7 thử thách: 6 công khai (c01–c06), 1 lưu trữ (`c07`).
 - 5 phản hồi mẫu, 8 bài nộp, điểm và huy hiệu, nhật ký kiểm toán `au01–au05`.
+- Dữ liệu SV1 (`js/sv1-data.js`): 23 mốc lịch sử, 9 liên kết nhân quả, tọa độ 18 nút đồ thị, đề quiz 6 câu, 5 bài tập tự luận, 3 bài nộp mẫu (Chiếu dời đô, Điện Biên Phủ, Lam Sơn).
 - Tài khoản demo chính: `minhanh@sviet.vn` (học sinh 10A1), `admin@sviet.vn` (quản trị). Mật khẩu mẫu ban đầu của mọi tài khoản: `Sviet@123` (chỉ phục vụ demo mock API; đổi được ở trang Cài đặt).
 
 ---
 
-## 7. Responsive
+## 8. Responsive
 
 - Breakpoints: `1100px` (topbar gọn, menu hamburger, sidebar thành thanh cuộn ngang), `900px`, `720px` (bảng `.mt-cards` chuyển thành thẻ dọc trên mobile, form 1 cột, modal full-width), `520px`.
 - Đã kiểm tra không tràn ngang và không lỗi console ở **390×844** và **1440×900** cho cả 8 trang.
+- Riêng SV1 có thêm `css/sv1/responsive.css` nạp sau cùng để tinh chỉnh điện thoại/tablet: KPI và thống kê 2 cột, bảng hoạt động thành thẻ, track 23 mốc xuống dòng 11 mốc/hàng, đồ thị nhân quả co gọn, sơ đồ 1 cột, danh sách bài nộp thành thẻ; đã kiểm tra ở **375×812**, **768×1024** và **1440×900**.
 
 ---
 
-## 8. Thiết kế & ghi chú
+## 9. Thiết kế & ghi chú
 
-- Mockup tham chiếu: `design/mockups/sv3/` (SV3-01, SV3-02, SV3-04, CH-03, CH-04, SV1-01, SV1-02).
+- Mockup tham chiếu: `design/mockups/sv3/` (SV3-01, SV3-02, SV3-04, CH-03, CH-04, SV1-01, SV1-02) và `design/mockups/sv1/` (SV1-01, SV1-04 → SV1-08, kèm 17 ảnh trạng thái trong `states/`).
+- Khác biệt SV1 có chủ đích so với ảnh mockup: biểu đồ điểm quiz vẽ bằng CSS (không cần Canvas), trang chủ Khách hiển thị 4 giai đoạn nổi bật (mockup 3), sơ đồ nhân quả nối mốc 19 → 21 (“Đại thắng Mùa Xuân 1975”, 18 mốc/9 liên kết) thay vì nút 20 như một mockup, footer dùng chung không có trong mockup, lời chào Dashboard đổi theo giờ, khung tư liệu mốc dùng ảnh lịch sử thật làm nền mờ; các trang Đăng nhập, 403, 404 không có mockup Figma và được thiết kế đồng bộ với hệ thống.
 - Bảng màu & font lấy theo thiết kế Figma: `Be Vietnam Pro`, `Playfair Display`, tông giấy sử liệu `#F7F3EA` / đỏ son `#7E1B2C` / vàng đồng `#C8963E`.
 - Không lưu token hay thông tin đăng nhập thật trong kho mã; dữ liệu demo (kể cả mật khẩu mock khi đổi ở trang Cài đặt) chỉ tồn tại trong `localStorage` của trình duyệt.
 - Sản phẩm có sử dụng công cụ AI để hỗ trợ soạn mã nguồn và kiểm thử; nhóm đã rà soát, chạy thử và chịu trách nhiệm về nội dung. Xem chi tiết khai báo tại `docs/ai-usage-report.md`.
 
 ---
 
-## 9. Phần của SV2 — Đỗ Phạm Phương Uyên (Giáo viên + Dùng chung)
+## 10. Phần của SV2 — Đỗ Phạm Phương Uyên (Giáo viên + Dùng chung)
 
 ### Danh sách 8 màn hình phụ trách
 

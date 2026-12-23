@@ -198,6 +198,7 @@
         '<div>' + (hasFilter ? 'Thử từ khóa khác hoặc xóa bộ lọc để xem toàn bộ ' + state.users.length + ' tài khoản.' : 'Chưa có tài khoản nào trong hệ thống.') + '</div>' +
         (hasFilter ? '<div style="margin-top:8px"><button type="button" class="bt bt-o bt-xs" data-um-clear-filters>Xóa bộ lọc</button></div>' : '') +
         '</td></tr>';
+      ui.collapseRows(tbody.closest('table'), { limit: 4 });
       return;
     }
 
@@ -223,6 +224,7 @@
         '<td data-label="Thao tác"><div class="ad-actions">' + actionButtons(u) + '</div></td>' +
         '</tr>';
     }).join('');
+    ui.collapseRows(tbody.closest('table'), { limit: 4 });
   }
 
   function findUser(id) {

@@ -235,6 +235,8 @@ code,.mono{font-family:var(--font-mono)}
 .mt tr:hover td{background:var(--paper)}
 .mt tr.arch:hover td{filter:brightness(.98)}
 .table-wrap{overflow-x:auto;border-radius:var(--r-lg)}
+.table-more{display:none;justify-content:center;margin-top:10px}
+.table-more-btn{width:100%;justify-content:center}
 
 /* Forms */
 .fld{display:flex;flex-direction:column;gap:5px;min-width:0}

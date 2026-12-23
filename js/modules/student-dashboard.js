@@ -24,6 +24,51 @@
     completed: { label: 'Hoàn thành', cls: 'b-ok' }
   };
 
+  var HISTORY_KEY = 'sviet_sv1_quiz_history_v1';
+  var CHART_COLORS = ['#7E1B2C', '#C8963E', '#0F766E', '#1D4ED8', '#DB2777', '#0E7490'];
+  var lastUser = null;
+
+  function readHistory() {
+    try {
+      var list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (h) { return h && typeof h.score === 'number'; });
+    } catch (e) { return []; }
+  }
+
+  function chartItems() {
+    var base = D.quizChart.slice();
+    readHistory().forEach(function (h, i) {
+      base.push({
+        label: 'Làm lại ' + (i + 1),
+        value: Math.round(h.score * 10) / 10,
+        color: CHART_COLORS[i % CHART_COLORS.length]
+      });
+    });
+    return base.slice(-6);
+  }
+
+  function avgScore(items) {
+    if (!items.length) return D.avgScore;
+    var sum = items.reduce(function (acc, q) { return acc + Number(q.value || 0); }, 0);
+    return (Math.round((sum / items.length) * 10) / 10).toFixed(1);
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function activityItems() {
+    var extra = readHistory().slice().reverse().map(function (h) {
+      var dt = new Date(h.at || Date.now());
+      return {
+        time: pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()),
+        text: 'Làm quiz ' + (h.title || 'ôn tập'),
+        score: Number(h.score).toFixed(1),
+        status: 'completed'
+      };
+    });
+    return extra.concat(D.activity);
+  }
+
   function greetingFor(hour) {
     if (hour < 11) return 'Chào buổi sáng';
     if (hour < 14) return 'Chào buổi trưa';
@@ -46,6 +91,8 @@
     var total = DATA.MILESTONES.length;
     var learned = Math.max(0, Math.min(Number(user.milestonesLearned || 0), total));
     var pct = total ? Math.round((learned / total) * 100) : 0;
+    var history = readHistory();
+    var avg = avgScore(chartItems());
     kpisEl.innerHTML = '' +
       '<article class="st-kpi">' +
         '<div class="st-kpi-v">' + learned + '/' + total + '</div>' +
@@ -53,7 +100,7 @@
         '<div class="st-kpi-bar" role="img" aria-label="Đã học ' + learned + ' trên ' + total + ' mốc, đạt ' + pct + '%"><i style="width:' + pct + '%"></i></div>' +
       '</article>' +
       '<article class="st-kpi">' +
-        '<div class="st-kpi-v">' + ui.escapeHtml(D.avgScore) + '</div>' +
+        '<div class="st-kpi-v">' + ui.escapeHtml(avg) + '</div>' +
         '<div class="st-kpi-l">Điểm quiz trung bình</div>' +
         '<div class="st-kpi-d up">▲ ' + ui.escapeHtml(D.avgDelta) + ' so với tuần trước</div>' +
       '</article>' +
@@ -63,18 +110,19 @@
         '<div class="st-kpi-d warn">Đang chờ phản hồi GV</div>' +
       '</article>' +
       '<article class="st-kpi">' +
-        '<div class="st-kpi-v jade">' + D.doneCount + '</div>' +
+        '<div class="st-kpi-v jade">' + (D.doneCount + history.length) + '</div>' +
         '<div class="st-kpi-l">Bài / quiz hoàn thành</div>' +
         '<div class="st-kpi-d up">Đạt yêu cầu tuần</div>' +
       '</article>';
   }
 
   function renderBars() {
-    var label = 'Biểu đồ cột điểm 6 quiz gần nhất (thang 10): ' + D.quizChart.map(function (q) {
+    var items = chartItems();
+    var label = 'Biểu đồ cột điểm ' + items.length + ' quiz gần nhất (thang 10): ' + items.map(function (q) {
       return q.label + ' ' + q.value;
     }).join('; ') + '.';
     barsEl.setAttribute('aria-label', label);
-    barsEl.innerHTML = D.quizChart.map(function (q) {
+    barsEl.innerHTML = items.map(function (q) {
       var p = Math.max(0, Math.min(1, q.value / 10));
       return '' +
         '<div class="st-col" aria-hidden="true">' +
@@ -100,7 +148,7 @@
   }
 
   function renderActivity() {
-    actBody.innerHTML = D.activity.map(function (a) {
+    actBody.innerHTML = activityItems().map(function (a) {
       var st = STATUS[a.status] || { label: a.status, cls: 'b-mut' };
       var q = (a.time + ' ' + a.text + ' ' + a.score + ' ' + st.label).toLowerCase();
       return '' +
@@ -130,6 +178,13 @@
     searchInput.addEventListener('input', ui.debounce(function () { applyFilter(searchInput.value); }, 120));
   }
   window.addEventListener('st-search', function (ev) { applyFilter(ev.detail); });
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== HISTORY_KEY || !lastUser) return;
+    renderKpis(lastUser);
+    renderBars();
+    renderActivity();
+    applyFilter(searchInput ? searchInput.value : '');
+  });
 
   SV1.guard('student').then(function (user) {
     if (!user) return;
@@ -142,6 +197,7 @@
     }, {
       errorDetail: 'ERR_SYNC_502 — không đồng bộ được tiến độ và điểm quiz.',
       render: function (data) {
+        lastUser = data.user;
         renderHead(data.user);
         renderKpis(data.user);
         renderBars();

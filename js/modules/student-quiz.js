@@ -36,6 +36,29 @@
   var resultScore = null;
   var resultCorrect = 0;
 
+  var HISTORY_KEY = 'sviet_sv1_quiz_history_v1';
+
+  function readHistory() {
+    try {
+      var list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function saveAttempt(score, correct) {
+    var list = readHistory();
+    list.push({ at: Date.now(), score: score, correct: correct, total: N, title: QUIZ.title });
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(-20))); } catch (e) { /* ignore */ }
+  }
+  function resetQuiz() {
+    for (var i = 0; i < N; i += 1) { answers[i] = null; checked[i] = false; }
+    idx = 0;
+    submitted = false;
+    resultScore = null;
+    resultCorrect = 0;
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+  }
+
   function esc(v) { return ui.escapeHtml(v); }
 
   function answeredCount() {
@@ -116,7 +139,8 @@
       resultEl.hidden = false;
       resultEl.innerHTML = '<b>Thành công:</b> Nộp bài quiz thành công — điểm <b>' +
         resultScore.toFixed(1) + '/10</b> (' + resultCorrect + '/' + N + ' câu đúng). ' +
-        'Đáp án đúng đã hiển thị bên dưới.';
+        'Đáp án đúng đã hiển thị bên dưới. Kết quả đã lưu vào lịch sử làm bài.' +
+        '<div><button type="button" class="bt bt-o bt-sm st-quiz-retake" id="st-quiz-retake">Làm lại đề</button></div>';
     }
   }
 
@@ -152,9 +176,18 @@
     resultCorrect = correct;
     resultScore = Math.round((correct / N) * 100) / 10;
     submitted = true;
+    saveAttempt(resultScore, correct);
     render();
     ui.toast('Đã nộp bài — ' + resultScore.toFixed(1) + '/10 (' + correct + '/' + N + ' câu đúng).', 'ok', 2800);
     if (resultEl.scrollIntoView) resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  resultEl.addEventListener('click', function (ev) {
+    if (!ev.target.closest('#st-quiz-retake')) return;
+    resetQuiz();
+    render();
+    scrollToCard();
+    ui.toast('Đã đặt lại đề — bắt đầu lượt làm mới.', 'ok', 2200);
   });
 
   SV1.guard('student').then(function (user) {

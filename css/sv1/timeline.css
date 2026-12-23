@@ -1,0 +1,113 @@
+/* ============================================================
+   [SV1-05] TRỤC THỜI GIAN TƯƠNG TÁC — Học sinh
+   Bộ lọc thời kỳ, tìm kiếm, track 23 mốc, thẻ chi tiết + nhân quả
+   ============================================================ */
+
+body[data-page="student-timeline"]{background:var(--bg)}
+
+.st-tl-main{padding:22px 32px 48px}
+
+/* --- Đầu trang --- */
+.st-tl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.st-tl-title{font:800 30px/1.22 var(--font-serif);letter-spacing:-.2px;color:var(--text)}
+.st-tl-head .m-sub{margin-top:6px;font-size:12.5px}
+.st-tl-nav{display:flex;gap:8px;flex:none;padding-top:8px}
+.st-tl-nav .bt[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* --- Tìm kiếm --- */
+.st-tl-search{margin-bottom:14px}
+.st-tl-search input{
+  width:100%;max-width:300px;height:40px;border:1px solid var(--border);border-radius:10px;
+  background:var(--field);padding:0 14px;font:500 13px var(--font-sans);color:var(--text);
+  transition:border-color .15s,box-shadow .15s;
+}
+.st-tl-search input::placeholder{color:var(--muted)}
+.st-tl-search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.18)}
+
+/* --- Chip thời kỳ --- */
+.st-era-chips{gap:8px;margin-bottom:16px}
+.st-era-chips .era-chip{padding:6px 13px;font-size:11.5px;background:var(--field)}
+
+/* --- Track 23 mốc --- */
+.st-track{padding:20px 26px 16px;margin-bottom:14px;overflow:hidden}
+.st-track-list{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.st-track-list::before{
+  content:"";position:absolute;left:6px;right:6px;top:4.5px;height:3px;border-radius:99px;opacity:.9;
+  background:linear-gradient(90deg,#C8963E 0%,#B45309 16%,#7E1B2C 42%,#5B4A8A 62%,#1D4ED8 80%,#0E7490 100%);
+}
+.st-track-list li{display:flex;justify-content:center;min-width:0}
+.st-dot{
+  display:flex;flex-direction:column;align-items:center;gap:9px;min-width:38px;padding:0 2px;
+  border:none;background:none;cursor:pointer;font-family:var(--font-sans);border-radius:8px;
+}
+.st-dot i{
+  position:relative;z-index:1;width:12px;height:12px;border-radius:50%;
+  background:var(--c,#7E1B2C);box-shadow:0 0 0 3px var(--surface);transition:transform .15s;
+}
+.st-dot span{font-size:11px;font-weight:600;line-height:1;color:var(--muted);white-space:nowrap;transition:color .15s}
+.st-dot:hover i{transform:scale(1.22)}
+.st-dot:hover span{color:var(--text)}
+.st-dot.on i{background:var(--primary);transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px rgba(126,27,44,.22)}
+.st-dot.on:hover i{transform:scale(1.35)}
+.st-dot.on span{color:var(--primary-d);font-weight:800}
+.st-dot.off{opacity:.22;cursor:default}
+.st-dot.off:hover i{transform:none}
+.st-dot.off:hover span{color:var(--muted)}
+.st-dot:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* --- Bố cục chi tiết + nhân quả --- */
+.st-tl-layout{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start}
+#st-tl-empty{margin-bottom:14px}
+
+.st-tl-card{padding:20px 22px 22px}
+.st-tl-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.st-tl-badge{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;
+  background:var(--primary);color:#fff;font:800 11px var(--font-sans);letter-spacing:.2px;
+}
+.st-tl-era{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;
+  background:color-mix(in srgb,var(--sky) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--sky) 28%,var(--surface));
+  color:var(--sky);font:700 11px var(--font-sans);
+}
+.st-tl-era::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-tl-name{font:800 26px/1.25 var(--font-serif);color:var(--text);margin-bottom:14px}
+
+.st-tl-visual{
+  position:relative;min-height:118px;border:2px dashed rgba(255,255,255,.55);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  text-align:center;padding:16px;background:linear-gradient(112deg,#0D5C7A 0%,#23305E 48%,#4E0E1D 100%);
+}
+.st-tl-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.85)}
+.st-tl-visual::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(112deg,rgba(13,92,122,.78) 0%,rgba(35,48,94,.74) 48%,rgba(78,14,29,.82) 100%);
+}
+.st-tl-visual b{position:relative;z-index:2;font:800 42px/1.05 var(--font-serif);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.st-tl-visual span{position:relative;z-index:2;font:600 11.5px var(--font-sans);color:rgba(255,255,255,.86)}
+
+.st-tl-desc{margin:14px 0;font-size:13px;line-height:1.62;color:var(--text)}
+.st-tl-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st-tl-point{border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);min-width:0}
+.st-tl-point span{
+  display:block;font:800 9.5px var(--font-sans);letter-spacing:.8px;text-transform:uppercase;
+  color:var(--gold-d);margin-bottom:4px;
+}
+.st-tl-point b{display:block;font:700 12.5px/1.42 var(--font-sans);color:var(--text)}
+
+/* --- Thẻ nhân quả --- */
+.st-tl-cause{padding:18px;min-height:290px;display:flex;flex-direction:column;align-items:flex-start}
+.st-tl-cause .mc-h{width:100%;margin-bottom:10px;font-size:14px}
+.st-tl-cause-body{width:100%;display:flex;flex-direction:column;gap:8px}
+.st-cause-box{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.st-cause-tag{font:800 9.5px var(--font-sans);letter-spacing:.7px;color:var(--gold-d);margin-bottom:5px}
+.st-cause-box.ind .st-cause-tag{color:var(--muted)}
+.st-cause-box b{display:block;font:700 13px/1.4 var(--font-sans);color:var(--text);margin-bottom:4px}
+.st-cause-box p{margin:0;font-size:11.5px;line-height:1.58;color:var(--muted)}
+.st-tl-cause .bt{margin-top:12px}
+
+/* --- Trạng thái lưu trữ (demo) --- */
+.st-arch-card{border:1px dashed var(--border2);background:transparent;box-shadow:none;margin-top:12px}
+.st-arch-card .mc-h{margin-bottom:4px;color:var(--muted)}
+.st-arch-card p{font-size:12px;color:var(--muted);line-height:1.55}

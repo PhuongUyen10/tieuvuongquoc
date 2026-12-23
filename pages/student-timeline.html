@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trục thời gian tương tác — Khám phá 23 mốc sử Việt theo thời kỳ, tìm kiếm sự kiện và xem liên kết nhân quả của từng mốc.">
+  <title>Trục thời gian · Học sinh · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv1/shell.css">
+  <link rel="stylesheet" href="../css/sv1/timeline.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="student-timeline" class="st-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top st-top">
+        <a class="m-brand" href="student-dashboard.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="st-burger" data-shell-toggle aria-label="Mở menu học tập" aria-expanded="false">☰</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="student-dashboard.html">Tổng quan</a>
+          <a href="student-timeline.html" class="on" aria-current="page">Trục thời gian</a>
+          <a href="student-causality.html">Nhân quả</a>
+          <a href="student-quiz.html">Quiz</a>
+          <a href="student-submission.html">Nộp bài</a>
+        </nav>
+        <div class="st-top-actions">
+          <form class="m-search" role="search" data-st-search>
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="st-top-search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện trên trục thời gian" autocomplete="off">
+          </form>
+          <a class="m-bell" href="notifications.html" aria-label="Thông báo" title="Thông báo">🔔<i></i></a>
+          <a class="m-ava" data-st-ava href="profile.html" aria-label="Hồ sơ cá nhân" title="Hồ sơ cá nhân">MA</a>
+        </div>
+      </header>
+
+      <main class="m-main st-tl-main" id="main" tabindex="-1">
+        <div class="st-tl-head">
+          <div>
+            <h1 class="st-tl-title">Khám phá sự kiện theo thời gian</h1>
+            <p class="m-sub">23 mốc · lọc theo thời kỳ hoặc tìm kiếm · sự kiện lưu trữ đã tự động ẩn</p>
+          </div>
+          <div class="st-tl-nav">
+            <button type="button" class="bt bt-o bt-sm" id="st-prev">← Trước</button>
+            <button type="button" class="bt bt-p bt-sm" id="st-next">Tiếp theo →</button>
+          </div>
+        </div>
+
+        <form class="st-tl-search" role="search" id="st-tl-search-form">
+          <input type="search" id="st-tl-search" placeholder="Tìm theo tên sự kiện, năm..." aria-label="Tìm theo tên sự kiện, năm" autocomplete="off">
+        </form>
+
+        <div class="chips st-era-chips" id="st-era-chips" role="group" aria-label="Lọc theo thời kỳ"></div>
+
+        <div class="mc st-track" role="group" aria-label="Trục thời gian 23 mốc lịch sử">
+          <ol class="st-track-list" id="st-track-list"></ol>
+        </div>
+
+        <div class="box-empty" id="st-tl-empty" hidden>
+          <div class="t">Không tìm thấy sự kiện phù hợp</div>
+          <div class="d">Thử từ khóa khác như “Điện Biên Phủ”, “1945” hoặc chọn lại thời kỳ “Tất cả”.</div>
+        </div>
+
+        <div class="st-tl-layout" id="st-tl-layout">
+          <section class="mc st-tl-card" id="st-tl-card" aria-live="polite" aria-atomic="true"></section>
+          <aside class="mc st-tl-cause" aria-labelledby="st-cause-title">
+            <div class="mc-h"><span id="st-cause-title">Nhân quả của mốc này</span></div>
+            <div class="st-tl-cause-body" id="st-cause-body"></div>
+            <a class="bt bt-o bt-sm" id="st-cause-link" href="student-causality.html?m=19">Mở sơ đồ nhân quả</a>
+          </aside>
+        </div>
+        <!-- SV1-FOOTER -->
+      </main>
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-info"><b>Đã hủy / Lưu trữ (ẩn):</b> trục của Học sinh tự động lọc bỏ sự kiện đang lưu trữ. Ví dụ: mốc “Thành nhà Hồ – bản nháp 2025” đã lưu trữ nên không xuất hiện trên track.</div>
+        <div class="mc st-arch-card">
+          <div class="mc-h">
+            <span>Mốc 10b · Thành nhà Hồ (bản nháp cũ)</span>
+            <span class="bd b-arch">Đã lưu trữ</span>
+          </div>
+          <p>Bị ẩn khỏi trục Học sinh và trang Khách; chỉ còn thấy trong màn quản lý của GV/Admin kèm nút Khôi phục.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:42%;height:24px"></div>
+        <div class="skel" style="width:64%;height:14px;margin-top:10px"></div>
+        <div class="skel" style="width:100%;height:76px;margin-top:16px"></div>
+        <div class="skel" style="width:100%;height:158px;margin-top:14px"></div>
+      </div>
+      <div class="hintline">Đang tải trục thời gian từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có mốc nào được công khai trên trục thời gian — nội dung sẽ xuất hiện khi giáo viên gửi duyệt.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_TRACK_502 — không tải được trục thời gian và bộ lọc thời kỳ.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Tạm khóa:</b> Trục thời gian đang ở chế độ chỉ xem – bộ lọc thời kỳ và nút chuyển mốc tạm thời bị vô hiệu hóa để bảo trì.</div>
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Bạn vẫn có thể xem danh sách mốc khi hệ thống mở lại.</p>
+        <button type="button" class="bt bt-d" disabled>Chuyển mốc bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/sv1-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/modules/student-timeline.js" defer></script>
+</body>
+</html>

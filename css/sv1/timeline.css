@@ -27,6 +27,7 @@ body[data-page="student-timeline"]{background:var(--bg)}
 /* --- Chip thời kỳ --- */
 .st-era-chips{gap:8px;margin-bottom:16px}
 .st-era-chips .era-chip{padding:6px 13px;font-size:11.5px;background:var(--field)}
+.st-era-chips .era-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
 
 /* --- Track 23 mốc --- */
 .st-track{padding:20px 26px 16px;margin-bottom:14px;overflow:hidden}
@@ -79,10 +80,10 @@ body[data-page="student-timeline"]{background:var(--bg)}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   text-align:center;padding:16px;background:linear-gradient(112deg,#0D5C7A 0%,#23305E 48%,#4E0E1D 100%);
 }
-.st-tl-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.85)}
+.st-tl-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;filter:saturate(.8)}
 .st-tl-visual::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(112deg,rgba(13,92,122,.78) 0%,rgba(35,48,94,.74) 48%,rgba(78,14,29,.82) 100%);
+  background:linear-gradient(112deg,rgba(13,92,122,.88) 0%,rgba(35,48,94,.86) 48%,rgba(78,14,29,.9) 100%);
 }
 .st-tl-visual b{position:relative;z-index:2;font:800 42px/1.05 var(--font-serif);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .st-tl-visual span{position:relative;z-index:2;font:600 11.5px var(--font-sans);color:rgba(255,255,255,.86)}

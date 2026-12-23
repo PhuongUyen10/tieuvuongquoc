@@ -5,7 +5,9 @@
 
 body[data-page="student-dashboard"]{background:var(--bg)}
 body[data-page="student-dashboard"] .m-top{background:var(--bg)}
-.st-page .m-side{position:sticky;top:var(--tbh);align-self:flex-start;height:calc(100vh - var(--tbh))}
+@media (min-width:1101px){
+  .st-page .m-side{position:sticky;top:var(--tbh);align-self:flex-start;height:calc(100vh - var(--tbh))}
+}
 .st-page .m-top .m-brand small{display:none}
 .st-page .st-top-actions .m-ava{width:32px;height:32px;font-size:11.5px}
 

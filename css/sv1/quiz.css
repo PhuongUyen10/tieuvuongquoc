@@ -1,0 +1,81 @@
+/* ============================================================
+   [SV1-07] QUIZ ÔN TẬP SỰ KIỆN — Học sinh
+   Thẻ câu hỏi, 4 đáp án, kiểm tra đáp án, tiến độ đề, nộp bài
+   ============================================================ */
+
+body[data-page="student-quiz"]{background:var(--bg)}
+
+.st-quiz-main{padding:22px 32px 48px}
+.st-quiz-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:14px;align-items:start}
+
+/* --- Thẻ câu hỏi --- */
+.st-quiz-card{padding:16px 16px 18px}
+.st-quiz-result{margin-bottom:12px}
+.st-quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st-quiz-count{font:800 13.5px var(--font-sans);color:var(--text)}
+.st-quiz-deck{font-size:11.5px;font-weight:500;color:var(--muted)}
+.st-quiz-prog{height:5px;border-radius:99px;background:var(--paper2);overflow:hidden;margin:10px 0 16px}
+.st-quiz-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--primary));transition:width .3s ease}
+.st-quiz-prompt{font:700 15px/1.45 var(--font-sans);color:var(--text);margin-bottom:14px}
+
+.st-qopts{display:flex;flex-direction:column;gap:8px}
+.st-qopt{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:9px 12px;text-align:left;
+  background:var(--field);border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font:600 13px var(--font-sans);color:var(--text);transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.st-qopt:not(:disabled):hover{border-color:var(--primary)}
+.st-qopt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.st-qopt .k{
+  flex:none;width:24px;height:24px;border-radius:6px;background:var(--paper2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;font:800 11.5px var(--font-sans);color:var(--text);
+}
+.st-qopt.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--surface));box-shadow:0 0 0 2px rgba(126,27,44,.12)}
+.st-qopt.sel .k{background:var(--primary);border-color:var(--primary);color:#fff}
+.st-qopt.ok{border-color:var(--ok-d);background:var(--ok-bg)}
+.st-qopt.ok .k{background:var(--ok-d);border-color:var(--ok-d);color:#fff}
+.st-qopt.bad{border-color:var(--err-d);background:var(--err-bg)}
+.st-qopt.bad .k{background:var(--err-d);border-color:var(--err-d);color:#fff}
+.st-qopt .mark{margin-left:auto;font:700 11px var(--font-sans);white-space:nowrap}
+.st-qopt.ok .mark{color:var(--ok-d)}
+.st-qopt.bad .mark{color:var(--err-d)}
+.st-qopt:disabled{cursor:default}
+
+.st-qexp{margin-top:12px;border:1px solid var(--border);border-left:3px solid var(--border2);border-radius:10px;background:var(--paper);padding:10px 12px;font-size:12px;line-height:1.6;color:var(--muted)}
+.st-qexp.ok{border-left-color:var(--ok-d)}
+.st-qexp.bad{border-left-color:var(--err-d)}
+.st-qexp b{color:var(--text)}
+
+.st-quiz-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.st-quiz-check[disabled]{background:#DDE4EF;border-color:#CFD8E6;color:#8A97AB;opacity:1;cursor:not-allowed}
+.st-quiz-answered{font-size:12px;color:var(--muted)}
+
+/* --- Thẻ tiến độ đề --- */
+.st-quiz-side{padding:16px 16px 18px}
+.st-quiz-side h2{font:700 14px var(--font-sans);color:var(--text);margin-bottom:12px}
+.st-qnav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st-qnum{
+  height:38px;border-radius:8px;border:1px solid var(--border);background:var(--surface);
+  font:700 12.5px var(--font-sans);color:var(--text);cursor:pointer;transition:all .15s;
+}
+.st-qnum:hover{border-color:var(--primary)}
+.st-qnum:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.st-qnum.cur{border-color:var(--primary);box-shadow:0 0 0 2px rgba(126,27,44,.16)}
+.st-qnum.done{background:var(--primary);border-color:var(--primary);color:#fff}
+.st-qnum.cur.done{box-shadow:0 0 0 2px rgba(200,150,62,.6)}
+.st-qnum.ok{background:var(--ok-bg);border-color:var(--ok-d);color:var(--ok-d)}
+.st-qnum.bad{background:var(--err-bg);border-color:var(--err-d);color:var(--err-d)}
+
+.st-quiz-submit{width:100%;padding:10px 14px;border-radius:9px}
+.st-quiz-submit[disabled]{background:#DDE4EF;border-color:#CFD8E6;color:#8A97AB;opacity:1;cursor:not-allowed;box-shadow:none}
+.st-quiz-note{font-size:11.5px;line-height:1.6;color:var(--muted);margin:10px 0 12px}
+.st-quiz-hint{background:#F1F4F8;border:1px solid #E1E7EF;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.6;color:#4B5563}
+
+/* --- Lưu trữ (demo) --- */
+.st-arch-card{border:1px dashed var(--border2);background:transparent;box-shadow:none;margin-top:12px}
+.st-arch-card .mc-h{margin-bottom:4px;color:var(--muted)}
+.st-arch-card p{font-size:12px;color:var(--muted);line-height:1.55}
+
+[data-theme="dark"] .st-quiz-hint{background:var(--paper);border-color:var(--border);color:var(--muted)}
+[data-theme="dark"] .st-quiz-check[disabled],
+[data-theme="dark"] .st-quiz-submit[disabled]{background:var(--paper2);border-color:var(--border);color:var(--muted)}

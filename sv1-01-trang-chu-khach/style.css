@@ -300,6 +300,14 @@ body {
 
 .btn-small:hover { background: #faf6ee; }
 
+.nav-link:focus-visible,
+.btn:focus-visible,
+.btn-small:focus-visible,
+.search input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 .info-box {
   margin-top: 14px;
   padding: 16px 17px 12px;
@@ -338,4 +346,14 @@ body {
   .search { width: 140px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .periods { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .topbar { gap: 8px; padding: 0 12px; }
+  .search { flex: 1; width: auto; min-width: 0; }
+  .hero { padding: 24px 16px 20px; }
+  .hero h1 { font-size: 28px; }
+  .hero-actions { flex-wrap: wrap; }
+  .main { padding: 14px 12px 32px; }
+  .section-head { flex-wrap: wrap; gap: 4px; }
 }

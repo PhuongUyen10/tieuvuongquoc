@@ -11,8 +11,12 @@ function showToast(message) {
 document.querySelectorAll(".nav-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("is-active"));
+    document.querySelectorAll(".nav-link").forEach((item) => {
+      item.classList.remove("is-active");
+      item.removeAttribute("aria-current");
+    });
     link.classList.add("is-active");
+    link.setAttribute("aria-current", "page");
   });
 });
 

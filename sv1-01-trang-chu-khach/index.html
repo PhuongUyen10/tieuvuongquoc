@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sử Việt — Trang chủ Khách</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark"></span>SỬ VIỆT</a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-link is-active" href="#" aria-current="page">Trang chủ</a>
+      <a class="nav-link" href="#">Xem thử</a>
+      <a class="nav-link" href="#">Đăng ký</a>
+      <a class="nav-link" href="#">Đăng nhập</a>
+    </nav>
+    <label class="search">
+      <input id="search" type="search" aria-label="Tìm mốc lịch sử" placeholder="🔎 Tìm mốc lịch sử…" />
+    </label>
+  </header>
+
+  <section class="hero">
+    <h1>Dòng thời gian Lịch sử Việt Nam — từ Hùng Vương đến kỷ nguyên vươn mình</h1>
+    <p>Hệ thống hỗ trợ giảng dạy và học tập môn Lịch sử: trục thời gian tương tác, sơ đồ nhân quả, gallery sự kiện và quiz ôn tập. Dữ liệu công khai gồm 23 mốc · 12 thời kỳ · 9 quan hệ nhân quả đã kiểm duyệt.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button">Xem thử trục thời gian</button>
+      <button class="btn btn-outline" type="button">Đăng ký học miễn phí</button>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="stats">
+      <div class="stat"><strong>23</strong><span>Mốc sự kiện công khai</span></div>
+      <div class="stat"><strong>12</strong><span>Thời kỳ / giai đoạn</span></div>
+      <div class="stat"><strong>9</strong><span>Quan hệ nhân – quả</span></div>
+      <div class="stat"><strong>120</strong><span>Câu hỏi trắc nghiệm</span></div>
+    </section>
+
+    <div class="section-head">
+      <h2>Giai đoạn nổi bật</h2>
+      <span>Chỉ hiển thị trục thời gian công khai đang hoạt động</span>
+    </div>
+
+    <section class="periods" id="periods">
+      <article class="period" style="--accent:#b45309">
+        <div class="period-head">
+          <h3>Hồng Bàng – Văn Lang</h3>
+          <span class="badge">1 mốc</span>
+        </div>
+        <div class="period-visual">-2879–-2879</div>
+        <p class="period-desc">Thời đại Hùng Vương dựng nước</p>
+        <button class="btn-small" type="button">Xem thử thời kỳ</button>
+      </article>
+
+      <article class="period" style="--accent:#c8963e">
+        <div class="period-head">
+          <h3>Nhà Lý</h3>
+          <span class="badge">1 mốc</span>
+        </div>
+        <div class="period-visual">1009–1009</div>
+        <p class="period-desc">Dời đô về Thăng Long &amp; Phục hưng Đại Việt</p>
+        <button class="btn-small" type="button">Xem thử thời kỳ</button>
+      </article>
+
+      <article class="period" style="--accent:#0e7490">
+        <div class="period-head">
+          <h3>Hiện đại (1945–nay)</h3>
+          <span class="badge">6 mốc</span>
+        </div>
+        <div class="period-visual">1945–2007</div>
+        <p class="period-desc">Tuyên ngôn Độc lập &amp; Nước VNDCCH · Hội nhập sâu rộng &amp; Kỷ nguyên vươn mình</p>
+        <button class="btn-small" type="button">Xem thử thời kỳ</button>
+      </article>
+    </section>
+
+    <p class="empty" id="emptyState" hidden>Không tìm thấy giai đoạn phù hợp với từ khóa.</p>
+
+    <aside class="info-box">
+      Nội dung nháp và học liệu đã lưu trữ của giáo viên được <strong>tự động ẩn</strong> khỏi trang công khai. Chuyển trạng thái “Lưu trữ” ở thanh trên để xem biểu hiện.
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -28,15 +28,28 @@
 | SV3-02 | Quản trị viên | Quản lý tài khoản | `pages/admin-user-management.html` | `C/R/U/D` | Hoàn thành |
 | SV3-04 | Quản trị viên | Cấu hình & giai đoạn | `pages/admin-program-config.html` | `C/R/U` | Hoàn thành |
 
-## 3. Bảng kiểm kê màn hình của SV1 (chờ tích hợp vào `dev`)
-- Dùng chung (4): `pages/index.html`, `pages/login.html`, `pages/403.html`, `pages/404.html`
-- Học sinh (4): `pages/student-dashboard.html`, `pages/student-timeline.html` (hoặc `student-project.html`), `pages/student-causality.html` / `student-challenge-arena.html`, `pages/student-submission.html`
+## 3. Bảng kiểm kê màn hình của SV1 (đã tích hợp `dev` + `sync/main-all`)
+
+| Mã | Vai trò | Màn hình | Tệp HTML | CSS riêng | Module JS | CRUD / Trạng thái | Trạng thái triển khai |
+|---|---|---|---|---|---|---|---|
+| SV1-01 | Khách | Trang chủ Khách | `pages/index.html` | `css/sv1/index.css` | `js/modules/guest-home.js` | `R` · Loading/Empty/Error/Success/Disabled/Archived | Hoàn thành |
+| CH-01 | Dùng chung | Đăng nhập | `pages/login.html` | `css/sv1/auth.css` | `js/modules/auth.js` | `R` (kiểm tra hợp lệ, phân quyền theo vai trò) | Hoàn thành |
+| 403 / 404 | Dùng chung | Trang lỗi 403 / 404 | `pages/403.html`, `pages/404.html` | `css/sv1/auth.css` | `js/main.js` | `R` (hiển thị phiên hiện tại, quay lại) | Hoàn thành |
+| SV1-04 | Học sinh | Tổng quan Học sinh | `pages/student-dashboard.html` | `css/sv1/dashboard.css` | `js/modules/student-dashboard.js` | `R` · Loading/Empty/Error/Success/Disabled/Pending/Completed | Hoàn thành |
+| SV1-05 | Học sinh | Trục thời gian tương tác | `pages/student-timeline.html` | `css/sv1/timeline.css` | `js/modules/student-timeline.js` | `R` (lọc 12 thời kỳ, tìm kiếm không dấu, `?m=`/`?era=`/`?q=`) · Archived | Hoàn thành |
+| SV1-06 | Học sinh | Sơ đồ nhân quả tương tác | `pages/student-causality.html` | `css/sv1/causality.css` | `js/modules/student-causality.js` | `R` (18 mốc · 9 liên kết, thu phóng, `?m=`) · Archived | Hoàn thành |
+| SV1-07 | Học sinh | Quiz ôn tập | `pages/student-quiz.html` | `css/sv1/quiz.css` | `js/modules/student-quiz.js` | `C/R` (6 câu, kiểm tra từng câu, nộp bài, lưu lịch sử, làm lại) · Completed/Archived/Success | Hoàn thành |
+| SV1-08 | Học sinh | Nộp bài & xem phản hồi | `pages/student-submission.html` | `css/sv1/submission.css` | `js/modules/student-submission.js` | `C/R/D` (nộp, hủy, tự lưu nháp, đính kèm tệp) · Pending/Rejected/Completed/Archived/Form-error | Hoàn thành |
+
+> Thành phần dùng chung xuyên suốt các trang SV1: `js/main.js` (phiên đăng nhập, Role Guard, shell Học sinh), `js/sv1-data.js` (23 mốc, 9 liên kết, quiz, dashboard), `css/sv1/shell.css`, `css/sv1/footer.css`, `css/sv1/responsive.css`, `js/modules/sv1-command.js` + `css/sv1/command.css` (Ctrl+K, ngăn kéo đa nhiệm, tự lưu nháp, chuyển trang mượt `@view-transition`).
+> Mockup Figma: `design/mockups/sv1/` (12 ảnh chính desktop/mobile + 17 ảnh trạng thái trong `states/`).
 
 ## 4. Bao phủ trạng thái bắt buộc (Definition of Done)
-- [x] Bản mô phỏng Figma + xuất ảnh PNG (`design/mockups/sv2/`, `design/mockups/sv3/`)
+- [x] Bản mô phỏng Figma + xuất ảnh PNG (`design/mockups/sv1/`, `design/mockups/sv2/`, `design/mockups/sv3/`)
 - [x] HTML5 ngữ nghĩa + khả năng tiếp cận cơ bản (`aria-label`, `skip-link`, `role`)
-- [x] CSS hoàn chỉnh + Responsive (Desktop 1440px, Tablet ≤1100px, Mobile ≤720px / 390px)
+- [x] CSS hoàn chỉnh + Responsive (Desktop 1440px, Tablet ≤1100px, Mobile ≤720px / 375px)
 - [x] JavaScript tương tác + kiểm tra hợp lệ biểu mẫu (validation)
-- [x] Dữ liệu mock API / LocalStorage + 9 trạng thái (`?state=empty`, `?state=error`, loading, disabled, pending, rejected, completed, archived, success)
-- [x] Pull Request đã merge vào `dev` theo Conventional Commit
-- [ ] Video OBS giảng giải + chứng minh "làm lại được" (SV tự quay và cập nhật link)
+- [x] Dữ liệu mock API / LocalStorage + 9 trạng thái (`?state=empty`, `?state=error`, loading, disabled, pending, rejected, completed, archived, success) — đã kiểm tra tự động 6 trang SV1 × 11 trạng thái, không còn trang trắng
+- [x] Trải nghiệm nâng cao: `@view-transition`, Command Palette (`Ctrl+K`), ngăn kéo đa nhiệm, tự lưu nháp (`sessionStorage`) và đồng bộ đa tab (`storage`)
+- [x] Pull Request đã merge vào `dev` / `sync/main-all` theo Conventional Commit
+- [ ] Video OBS giảng giải + chứng minh "làm lại được" (SV tự quay và cập nhật link — xem `docs/obs-script-sv2.md`, `docs/obs-script-sv1.md`)

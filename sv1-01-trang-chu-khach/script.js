@@ -18,9 +18,13 @@ document.querySelectorAll(".nav-link").forEach((link) => {
 
 document.getElementById("search").addEventListener("input", (event) => {
   const keyword = event.target.value.trim().toLowerCase();
+  let visibleCount = 0;
   document.querySelectorAll(".period").forEach((card) => {
-    card.classList.toggle("is-hidden", !card.textContent.toLowerCase().includes(keyword));
+    const hidden = !card.textContent.toLowerCase().includes(keyword);
+    card.classList.toggle("is-hidden", hidden);
+    if (!hidden) visibleCount += 1;
   });
+  document.getElementById("emptyState").hidden = visibleCount > 0;
 });
 
 document.querySelectorAll(".btn-small").forEach((button) => {

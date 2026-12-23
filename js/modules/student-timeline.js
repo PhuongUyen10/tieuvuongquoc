@@ -144,6 +144,11 @@
     try {
       var u = new URL(location.href);
       u.searchParams.set('m', String(state.current));
+      if (state.era && state.era !== 'all') u.searchParams.set('era', state.era);
+      else u.searchParams.delete('era');
+      var q = String(state.query || '').trim();
+      if (q) u.searchParams.set('q', q);
+      else u.searchParams.delete('q');
       history.replaceState(null, '', u.toString());
     } catch (e) { /* ignore */ }
   }
@@ -186,6 +191,7 @@
       emptyEl.hidden = false;
       prevBtn.disabled = true;
       nextBtn.disabled = true;
+      syncUrl();
       return;
     }
 
@@ -196,8 +202,8 @@
       cardN = state.current;
       renderCard(byN[state.current]);
       renderCause(byN[state.current]);
-      syncUrl();
     }
+    syncUrl();
     updateNav();
   }
 
@@ -291,6 +297,8 @@
             if (pageSearch) pageSearch.value = q;
             if (topSearch) topSearch.value = q;
           }
+          var eraParam = params.get('era') || 'all';
+          state.era = eraList.some(function (e) { return e.id === eraParam; }) ? eraParam : 'all';
           var mParam = parseInt(params.get('m'), 10);
           state.current = byN[mParam] ? mParam : 19;
         }

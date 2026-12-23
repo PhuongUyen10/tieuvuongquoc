@@ -72,6 +72,7 @@ body[data-page="student-causality"]{background:var(--bg)}
 .st-cs-box.none .st-cs-tag{color:var(--muted)}
 .st-cs-box b{display:block;font:700 13px/1.4 var(--font-sans);color:var(--text);margin-bottom:4px}
 .st-cs-box p{margin:0;font-size:11.5px;line-height:1.58;color:var(--muted)}
+.st-cs-tl-link{margin-top:14px;align-self:flex-start}
 
 /* --- Trạng thái lưu trữ (demo) --- */
 .st-arch-card{margin-top:12px}

@@ -131,7 +131,8 @@
       '<h2 class="st-cs-name">' + esc(m.title) + '</h2>' +
       '<p class="st-cs-desc">' + esc(m.desc) + '</p>' +
       '<div class="st-cs-links-title">Liên kết (' + outs.length + ')</div>' +
-      '<div class="st-cs-links">' + boxes + '</div>';
+      '<div class="st-cs-links">' + boxes + '</div>' +
+      '<a class="bt bt-o bt-sm st-cs-tl-link" href="student-timeline.html?m=' + n + '">Xem mốc ' + pad2(n) + ' trên trục thời gian →</a>';
   }
 
   function syncGraph() {

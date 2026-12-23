@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trung tâm thông báo SỬ VIỆT TimeLine: điểm & phản hồi, hạn nộp, sơ đồ nhân quả và thông báo hệ thống.">
+  <title>Thông báo · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/multitask.css">
+  <link rel="stylesheet" href="../css/sv2/notifications.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="notifications">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng">
+          <a href="teacher-dashboard.html">← Tổng quan</a>
+          <a href="teacher-assignment.html">Giao &amp; chấm</a>
+          <a href="notifications.html" class="on" aria-current="page">Thông báo</a>
+        </nav>
+        <a class="m-ava jade" href="profile.html" title="Hồ sơ cá nhân" style="margin-left:auto">HT</a>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <div class="tc-notif-wrap">
+          <div class="tc-head-row">
+            <div>
+              <h1 class="m-h1">Thông báo của bạn</h1>
+              <p class="m-sub" id="nt-sub">Đang tải thông báo…</p>
+            </div>
+            <div class="tc-actions">
+              <button type="button" class="bt bt-o bt-sm" id="nt-mark-all">Đánh dấu tất cả đã đọc</button>
+            </div>
+          </div>
+
+          <div class="chips" id="nt-filters" role="tablist" aria-label="Lọc theo loại thông báo">
+            <button type="button" class="era-chip on" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="era-chip" data-cat="grade" role="tab" aria-selected="false">Điểm &amp; phản hồi</button>
+            <button type="button" class="era-chip" data-cat="deadline" role="tab" aria-selected="false">Hạn nộp</button>
+            <button type="button" class="era-chip" data-cat="causality" role="tab" aria-selected="false">Nhân quả</button>
+            <button type="button" class="era-chip" data-cat="system" role="tab" aria-selected="false">Hệ thống</button>
+          </div>
+
+          <div class="tc-notif-list" id="nt-list" aria-live="polite"></div>
+
+          <p class="hintline" style="text-align:center;margin-top:18px">Trạng thái demo: <code>?state=empty</code> / <code>?state=error</code> · Dữ liệu lưu cục bộ qua LocalStorage.</p>
+        </div>
+      </main>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:70%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:55%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có thông báo nào</div>
+        <div class="d">Khi có điểm chấm, hạn nộp hoặc cập nhật sơ đồ nhân quả mới, thông báo sẽ hiển thị tại đây.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>Không thể tải danh sách thông báo</b>
+        <div data-state-detail>Không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/notifications.js" defer></script>
+  <script src="../js/modules/teacher-multitask.js" defer></script>
+</body>
+</html>

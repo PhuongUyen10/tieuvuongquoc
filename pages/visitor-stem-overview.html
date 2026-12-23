@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SỬ VIỆT · TimeLine — khám phá tiến trình lịch sử Việt Nam qua trục thời gian tương tác, thử thách trắc nghiệm mẫu và phản hồi chủ đề.">
+  <title>Tổng quan · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="visitor-overview">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="visitor-stem-overview.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="visitor-stem-overview.html" class="on" aria-current="page">Trang chủ</a>
+          <a href="visitor-challenge-preview.html">Xem thử</a>
+          <a href="visitor-topic-feedback.html">Gửi phản hồi</a>
+        </nav>
+        <div class="m-ava gold" style="margin-left:auto" title="Khách xem thử" aria-label="Khách">K</div>
+      </header>
+
+      <section class="vs-hero" aria-labelledby="vo-title">
+        <span class="bd" style="background:rgba(255,255,255,.16);color:#FFF6E8;border-color:rgba(255,255,255,.35)">Khám phá miễn phí · không cần đăng nhập</span>
+        <h1 id="vo-title" style="margin-top:10px">Dòng thời gian Lịch sử Việt Nam — từ Hùng Vương đến kỷ nguyên vươn mình</h1>
+        <p>Hành trình hơn 4.000 năm lịch sử được kể lại bằng trục thời gian tương tác, thử thách trắc nghiệm có giải thích và sơ đồ nhân quả. Chọn một thời kỳ bên dưới để bắt đầu trải nghiệm mẫu.</p>
+        <div class="cta">
+          <a class="bt bt-g" href="visitor-challenge-preview.html">Xem thử trục thời gian →</a>
+          <a class="bt bt-o" href="visitor-topic-feedback.html">Gửi phản hồi chủ đề</a>
+          <button type="button" class="bt bt-o" data-coming-soon>Đăng ký học miễn phí</button>
+        </div>
+      </section>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <section class="grid g4" id="vo-stats" aria-label="Thống kê nhanh"></section>
+
+        <section style="margin-top:22px" aria-labelledby="vo-eras-title">
+          <div class="m-row between" style="margin-bottom:10px">
+            <div>
+              <h2 id="vo-eras-title" style="font:700 21px/1.3 var(--font-serif)">Thời kỳ lịch sử đang mở</h2>
+              <p class="hintline" style="margin-top:3px">Các giai đoạn lưu trữ hoặc tạm ẩn được tự động loại khỏi khu vực công khai.</p>
+            </div>
+            <a class="bt bt-o bt-sm" href="visitor-challenge-preview.html">Làm thử thách mẫu</a>
+          </div>
+          <div class="grid g3" id="vo-eras"></div>
+        </section>
+
+        <section class="mc" style="margin-top:14px" aria-labelledby="vo-all-eras-title">
+          <div class="mc-h"><span id="vo-all-eras-title">Tất cả thời kỳ đang hiển thị</span><span class="hint">Bấm một thời kỳ để lọc thử thách tương ứng</span></div>
+          <div class="chips" id="vo-all-eras"></div>
+          <div class="box-info" id="vo-archive-note" style="margin-top:12px;font-size:11.5px">Hệ thống tự ẩn học liệu lưu trữ khỏi công khai.</div>
+        </section>
+
+        <section class="mc" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div style="min-width:220px;flex:1">
+            <b style="font-size:13.5px">Bạn muốn bổ sung chủ đề nào?</b>
+            <div class="hintline" style="margin-top:3px">Gửi phản hồi để đội ngũ biên soạn thêm thử thách, mốc lịch sử và sơ đồ nhân quả phù hợp với chương trình học.</div>
+          </div>
+          <a class="bt bt-p" href="visitor-topic-feedback.html">Gửi phản hồi ngay</a>
+        </section>
+
+        <p class="hintline" style="text-align:center;margin-top:20px">SỬ VIỆT · TimeLine — BTL-09 CSE122 · Phân hệ Khách &amp; Quản trị (SV3)</p>
+      </main>
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ (ẩn):</b> Trang chủ chỉ hiển thị các trục thời gian công khai ở trạng thái hoạt động; nội dung đã lưu trữ của giáo viên bị tự động ẩn khỏi Khách.</div>
+        <div class="mc" style="opacity:.55;border-style:dashed">
+          <div class="mc-h">Trục “Nhà Hồ – cải cách Hồ Quý Ly” <span class="bd b-arch">Đã lưu trữ · ẩn khỏi Khách</span></div>
+          <p style="font-size:12px;color:var(--muted)">Bản dựng cũ của GV đã lưu trữ — Khách không nhìn thấy thẻ này ở chế độ mặc định. Gỡ lưu trữ từ màn Quản lý giai đoạn / Kiểm duyệt học liệu để công khai lại.</p>
+        </div>
+        <div class="m-row">
+          <a class="bt bt-o bt-sm" href="admin-dashboard.html#feedbacks">Tới màn kiểm duyệt học liệu</a>
+          <a class="bt bt-o bt-sm" href="admin-program-config.html">Tới quản lý giai đoạn</a>
+        </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
+      </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có giai đoạn nổi bật nào được công khai — nội dung sẽ xuất hiện khi giáo viên gửi duyệt.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_MOCK_TIMEOUT_504 — không tải được danh sách thời kỳ công khai. Thử tải lại hoặc xem bản lưu cục bộ.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Thao tác đã được ghi nhận vào hệ thống.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Thao tác tạm vô hiệu hóa khi chưa đủ điều kiện.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/visitor.js" defer></script>
+</body>
+</html>

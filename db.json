@@ -1,0 +1,1218 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "project": "SỬ VIỆT · TimeLine BTL-09",
+    "description": "Mock database cho hệ thống TimeLine – 7 thực thể lõi (users, subjects, projects, tasks, challenges, submissions, scores) + feedbacks & config phục vụ SV3.",
+    "updatedAt": "2026-12-19T08:00:00.000Z",
+    "activity7d": [
+      {
+        "day": "T2",
+        "date": "2026-12-14",
+        "submissions": 12,
+        "visits": 40
+      },
+      {
+        "day": "T3",
+        "date": "2026-12-15",
+        "submissions": 18,
+        "visits": 52
+      },
+      {
+        "day": "T4",
+        "date": "2026-12-16",
+        "submissions": 9,
+        "visits": 47
+      },
+      {
+        "day": "T5",
+        "date": "2026-12-17",
+        "submissions": 22,
+        "visits": 66
+      },
+      {
+        "day": "T6",
+        "date": "2026-12-18",
+        "submissions": 16,
+        "visits": 58
+      },
+      {
+        "day": "T7",
+        "date": "2026-12-19",
+        "submissions": 27,
+        "visits": 74
+      },
+      {
+        "day": "CN",
+        "date": "2026-12-20",
+        "submissions": 21,
+        "visits": 69
+      }
+    ],
+    "auditLog": [
+      {
+        "id": "au01",
+        "time": "2026-12-19T22:05:00+07:00",
+        "actor": "Admin",
+        "action": "Duyệt tài khoản GV",
+        "target": "gv.hoa@sviet.vn → Hoạt động"
+      },
+      {
+        "id": "au02",
+        "time": "2026-12-19T21:40:00+07:00",
+        "actor": "GV Hoa",
+        "action": "Chấm bài Đạt 8.5",
+        "target": "Tự luận Chiếu dời đô · Minh Anh"
+      },
+      {
+        "id": "au03",
+        "time": "2026-12-19T20:12:00+07:00",
+        "actor": "Hệ thống",
+        "action": "Ẩn học liệu lưu trữ",
+        "target": "Trục Nhà Hồ (bản gộp cũ)"
+      },
+      {
+        "id": "au04",
+        "time": "2026-12-19T19:03:00+07:00",
+        "actor": "Admin",
+        "action": "Từ chối hồ sơ GV",
+        "target": "gv.thieu@sviet.vn · thiếu minh chứng"
+      },
+      {
+        "id": "au05",
+        "time": "2026-12-19T16:20:00+07:00",
+        "actor": "GV Hoa",
+        "action": "Thêm liên kết nhân quả",
+        "target": "Bạch Đằng 938 → Đinh Bộ Lĩnh"
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "u01",
+      "name": "Nguyễn Minh Anh",
+      "email": "minhanh@sviet.vn",
+      "role": "student",
+      "className": "10A1",
+      "status": "active",
+      "phone": "0901000001",
+      "favoriteMilestone": "Bạch Đằng 938",
+      "bio": "Mình thích giai đoạn Trần và những câu chuyện về hào khí Đông A.",
+      "milestonesLearned": 17,
+      "streakDays": 6,
+      "joinedAt": "2026-09-02T08:00:00.000Z",
+      "createdAt": "2026-09-02T08:00:00.000Z",
+      "updatedAt": "2026-12-18T20:10:00.000Z"
+    },
+    {
+      "id": "u02",
+      "name": "Trần Quốc Bảo",
+      "email": "quocbao@sviet.vn",
+      "role": "student",
+      "className": "10A2",
+      "status": "active",
+      "phone": "0901000002",
+      "favoriteMilestone": "Chiến thắng Điện Biên Phủ",
+      "bio": "Thích tìm hiểu về các trận đánh lịch sử.",
+      "milestonesLearned": 12,
+      "streakDays": 3,
+      "joinedAt": "2026-09-05T08:00:00.000Z",
+      "createdAt": "2026-09-05T08:00:00.000Z",
+      "updatedAt": "2026-12-17T09:20:00.000Z"
+    },
+    {
+      "id": "u03",
+      "name": "Lê Thu Hà",
+      "email": "thuha@sviet.vn",
+      "role": "student",
+      "className": "11A1",
+      "status": "active",
+      "phone": "0901000003",
+      "favoriteMilestone": "Hai Bà Trưng khởi nghĩa",
+      "bio": "Yêu thích lịch sử Việt Nam và vẽ sơ đồ tư duy.",
+      "milestonesLearned": 20,
+      "streakDays": 8,
+      "joinedAt": "2026-09-06T08:00:00.000Z",
+      "createdAt": "2026-09-06T08:00:00.000Z",
+      "updatedAt": "2026-12-18T16:45:00.000Z"
+    },
+    {
+      "id": "u04",
+      "name": "Phạm Văn Dũng",
+      "email": "vandung@sviet.vn",
+      "role": "student",
+      "className": "10A1",
+      "status": "disabled",
+      "phone": "0901000004",
+      "favoriteMilestone": "Đinh Bộ Lĩnh dẹp loạn",
+      "bio": "",
+      "milestonesLearned": 5,
+      "streakDays": 0,
+      "statusReason": "Vi phạm quy định nộp bài nhiều lần.",
+      "statusChangedAt": "2026-12-12T10:00:00.000Z",
+      "joinedAt": "2026-09-10T08:00:00.000Z",
+      "createdAt": "2026-09-10T08:00:00.000Z",
+      "updatedAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "u05",
+      "name": "Hoàng Thị Hoa",
+      "email": "gv.hoa@sviet.vn",
+      "role": "teacher",
+      "className": "—",
+      "status": "pending",
+      "phone": "0901000005",
+      "favoriteMilestone": "Chiếu dời đô 1010",
+      "bio": "Giáo viên Lịch sử THPT.",
+      "milestonesLearned": 0,
+      "streakDays": 0,
+      "joinedAt": "2026-12-14T08:12:00.000Z",
+      "createdAt": "2026-12-14T08:12:00.000Z",
+      "updatedAt": "2026-12-14T08:12:00.000Z"
+    },
+    {
+      "id": "u06",
+      "name": "Ngô Văn Nam",
+      "email": "gv.nam@sviet.vn",
+      "role": "teacher",
+      "className": "—",
+      "status": "pending",
+      "phone": "0901000006",
+      "favoriteMilestone": "Quang Trung đại phá quân Thanh",
+      "bio": "Giáo viên Lịch sử THPT.",
+      "milestonesLearned": 0,
+      "streakDays": 0,
+      "joinedAt": "2026-12-14T10:40:00.000Z",
+      "createdAt": "2026-12-14T10:40:00.000Z",
+      "updatedAt": "2026-12-14T10:40:00.000Z"
+    },
+    {
+      "id": "u07",
+      "name": "Đỗ Thị Lan",
+      "email": "gv.lan@sviet.vn",
+      "role": "teacher",
+      "className": "—",
+      "status": "pending",
+      "phone": "0901000007",
+      "favoriteMilestone": "Lam Sơn khởi nghĩa",
+      "bio": "Giáo viên Lịch sử THPT.",
+      "milestonesLearned": 0,
+      "streakDays": 0,
+      "joinedAt": "2026-12-14T15:03:00.000Z",
+      "createdAt": "2026-12-14T15:03:00.000Z",
+      "updatedAt": "2026-12-14T15:03:00.000Z"
+    },
+    {
+      "id": "u08",
+      "name": "Vũ Thiếu Minh",
+      "email": "gv.thieu@sviet.vn",
+      "role": "teacher",
+      "className": "—",
+      "status": "rejected",
+      "phone": "0901000008",
+      "favoriteMilestone": "",
+      "bio": "",
+      "milestonesLearned": 0,
+      "streakDays": 0,
+      "statusReason": "Thiếu minh chứng công tác tại trường.",
+      "statusChangedAt": "2026-12-13T19:03:00.000Z",
+      "joinedAt": "2026-12-12T09:15:00.000Z",
+      "createdAt": "2026-12-12T09:15:00.000Z",
+      "updatedAt": "2026-12-13T19:03:00.000Z"
+    },
+    {
+      "id": "u09",
+      "name": "Spam Bot",
+      "email": "spam.bot@sviet.vn",
+      "role": "student",
+      "className": "—",
+      "status": "archived",
+      "phone": "",
+      "favoriteMilestone": "",
+      "bio": "",
+      "milestonesLearned": 0,
+      "streakDays": 0,
+      "statusReason": "Đăng nội dung sai lệch, khóa và lưu trữ vĩnh viễn.",
+      "statusChangedAt": "2026-12-12T11:30:00.000Z",
+      "joinedAt": "2026-12-11T07:00:00.000Z",
+      "createdAt": "2026-12-11T07:00:00.000Z",
+      "updatedAt": "2026-12-12T11:30:00.000Z"
+    },
+    {
+      "id": "u10",
+      "name": "Quản Trị Viên",
+      "email": "admin@sviet.vn",
+      "role": "admin",
+      "className": "—",
+      "status": "active",
+      "phone": "0901000010",
+      "favoriteMilestone": "Lịch sử Việt Nam toàn thời kỳ",
+      "bio": "Quản trị hệ thống TimeLine.",
+      "milestonesLearned": 23,
+      "streakDays": 12,
+      "joinedAt": "2026-08-15T08:00:00.000Z",
+      "createdAt": "2026-08-15T08:00:00.000Z",
+      "updatedAt": "2026-12-19T07:00:00.000Z"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "s01",
+      "code": "hong-bang",
+      "name": "Hồng Bàng – Văn Lang",
+      "startYear": -2879,
+      "endYear": -258,
+      "color": "#B45309",
+      "status": "active",
+      "featured": true,
+      "description": "Thời đại Hùng Vương dựng nước",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s02",
+      "code": "au-lac",
+      "name": "Âu Lạc",
+      "startYear": -257,
+      "endYear": -179,
+      "color": "#A16207",
+      "status": "active",
+      "featured": false,
+      "description": "An Dương Vương và thành Cổ Loa",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s03",
+      "code": "bac-thuoc",
+      "name": "Bắc thuộc",
+      "startYear": 40,
+      "endYear": 542,
+      "color": "#6D28D9",
+      "status": "active",
+      "featured": false,
+      "description": "Hai Bà Trưng, Bà Triệu, Lý Bí và nước Vạn Xuân",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s04",
+      "code": "tu-chu-ngo",
+      "name": "Tự chủ – Ngô",
+      "startYear": 905,
+      "endYear": 968,
+      "color": "#0F766E",
+      "status": "active",
+      "featured": true,
+      "description": "Họ Khúc mở nền tự chủ, Ngô Quyền và chiến thắng Bạch Đằng 938",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s05",
+      "code": "dinh-tien-le",
+      "name": "Đinh – Tiền Lê",
+      "startYear": 968,
+      "endYear": 1009,
+      "color": "#7E1B2C",
+      "status": "active",
+      "featured": false,
+      "description": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lập nước Đại Cồ Việt",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s06",
+      "code": "nha-ly",
+      "name": "Nhà Lý",
+      "startYear": 1009,
+      "endYear": 1225,
+      "color": "#C8963E",
+      "status": "active",
+      "featured": true,
+      "description": "Dời đô về Thăng Long & phục hưng Đại Việt",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s07",
+      "code": "tran-ho",
+      "name": "Trần – Hồ",
+      "startYear": 1225,
+      "endYear": 1407,
+      "color": "#1D4ED8",
+      "status": "active",
+      "featured": false,
+      "description": "Ba lần kháng chiến chống Nguyên – Mông, hào khí Đông A",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s08",
+      "code": "lam-son-le-so",
+      "name": "Lam Sơn – Lê sơ",
+      "startYear": 1418,
+      "endYear": 1527,
+      "color": "#DB2777",
+      "status": "active",
+      "featured": false,
+      "description": "Lê Lợi và Bình Ngô đại cáo, thời kỳ thịnh trị Hồng Đức",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s09",
+      "code": "nam-bac-tay-son",
+      "name": "Nam – Bắc & Tây Sơn",
+      "startYear": 1527,
+      "endYear": 1802,
+      "color": "#4D7C0F",
+      "status": "active",
+      "featured": false,
+      "description": "Phân tranh Đàng Trong – Đàng Ngoài và Quang Trung đại phá quân Thanh",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s10",
+      "code": "nha-nguyen",
+      "name": "Nhà Nguyễn",
+      "startYear": 1802,
+      "endYear": 1858,
+      "color": "#475569",
+      "status": "active",
+      "featured": false,
+      "description": "Thống nhất lãnh thổ & Kinh đô Huế",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s11",
+      "code": "phap-thuoc",
+      "name": "Pháp thuộc",
+      "startYear": 1858,
+      "endYear": 1945,
+      "color": "#7C3AED",
+      "status": "active",
+      "featured": false,
+      "description": "Phong trào Cần Vương và các xu hướng cứu nước mới",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s12",
+      "code": "hien-dai",
+      "name": "Hiện đại (1945–nay)",
+      "startYear": 1945,
+      "endYear": 2026,
+      "color": "#0E7490",
+      "status": "active",
+      "featured": true,
+      "description": "Tuyên ngôn Độc lập, kháng chiến, Đổi mới và hội nhập",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "s13",
+      "code": "tien-su-hoa-binh",
+      "name": "Tiền sử – Văn hóa Hòa Bình",
+      "startYear": -12000,
+      "endYear": -2879,
+      "color": "#8A621E",
+      "status": "disabled",
+      "featured": false,
+      "description": "Chủ đề đang tạm ẩn để rà soát học liệu.",
+      "createdAt": "2026-12-02T08:00:00.000Z",
+      "updatedAt": "2026-12-15T09:00:00.000Z"
+    },
+    {
+      "id": "s14",
+      "code": "lich-su-dia-phuong",
+      "name": "Chủ đề cũ: Lịch sử địa phương",
+      "startYear": 2020,
+      "endYear": 2026,
+      "color": "#9CA3AF",
+      "status": "archived",
+      "featured": false,
+      "description": "Phiên bản chủ đề cũ đã lưu trữ, ẩn khỏi trục công khai.",
+      "createdAt": "2026-11-20T08:00:00.000Z",
+      "updatedAt": "2026-12-16T11:00:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p01",
+      "name": "Liên môn Lịch sử – Văn học: Hào khí Đông A",
+      "subjectId": "s07",
+      "teacherId": "u05",
+      "term": "HK1 2026–2027",
+      "status": "active",
+      "description": "Kết nối sự kiện lịch sử nhà Trần với tác phẩm văn học trung đại.",
+      "createdAt": "2026-12-05T08:00:00.000Z",
+      "updatedAt": "2026-12-16T10:00:00.000Z"
+    },
+    {
+      "id": "p02",
+      "name": "Bản đồ hành trình kháng chiến chống Pháp",
+      "subjectId": "s11",
+      "teacherId": "u05",
+      "term": "HK1 2026–2027",
+      "status": "active",
+      "description": "Sơ đồ hóa các mốc 1858–1954 trên nền tảng số.",
+      "createdAt": "2026-12-06T08:00:00.000Z",
+      "updatedAt": "2026-12-15T10:00:00.000Z"
+    },
+    {
+      "id": "p03",
+      "name": "Thuyết trình: Vì sao Bạch Đằng 938 là bước ngoặt?",
+      "subjectId": "s04",
+      "teacherId": "u06",
+      "term": "HK1 2026–2027",
+      "status": "active",
+      "description": "Phân tích nguyên nhân – kết quả – ý nghĩa.",
+      "createdAt": "2026-12-07T08:00:00.000Z",
+      "updatedAt": "2026-12-14T10:00:00.000Z"
+    },
+    {
+      "id": "p04",
+      "name": "Góc nhìn mới về Chiếu dời đô",
+      "subjectId": "s06",
+      "teacherId": "u06",
+      "term": "HK1 2026–2027",
+      "status": "active",
+      "description": "Tranh biện về tầm nhìn chiến lược của Lý Công Uẩn.",
+      "createdAt": "2026-12-08T08:00:00.000Z",
+      "updatedAt": "2026-12-13T10:00:00.000Z"
+    },
+    {
+      "id": "p05",
+      "name": "Sản phẩm số: Dòng thời gian địa phương",
+      "subjectId": "s12",
+      "teacherId": "u07",
+      "term": "HK1 2026–2027",
+      "status": "archived",
+      "description": "Dự án mẫu đã lưu trữ từ học kỳ trước.",
+      "createdAt": "2026-11-01T08:00:00.000Z",
+      "updatedAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "p06",
+      "name": "Cuộc thi kể chuyện lịch sử bằng tranh",
+      "subjectId": "s09",
+      "teacherId": "u07",
+      "term": "HK1 2026–2027",
+      "status": "active",
+      "description": "Học sinh tái hiện sự kiện bằng infographic.",
+      "createdAt": "2026-12-09T08:00:00.000Z",
+      "updatedAt": "2026-12-17T10:00:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t01",
+      "projectId": "p01",
+      "title": "Đọc Hịch tướng sĩ và gạch ý chính",
+      "assigneeId": "u01",
+      "dueDate": "2026-12-20",
+      "status": "done",
+      "createdAt": "2026-12-05T08:30:00.000Z",
+      "updatedAt": "2026-12-17T08:30:00.000Z"
+    },
+    {
+      "id": "t02",
+      "projectId": "p01",
+      "title": "Vẽ sơ đồ quan hệ Lịch sử – Văn học",
+      "assigneeId": "u02",
+      "dueDate": "2026-12-21",
+      "status": "doing",
+      "createdAt": "2026-12-05T08:30:00.000Z",
+      "updatedAt": "2026-12-18T08:30:00.000Z"
+    },
+    {
+      "id": "t03",
+      "projectId": "p02",
+      "title": "Sưu tầm tư liệu 1858–1884",
+      "assigneeId": "u03",
+      "dueDate": "2026-12-22",
+      "status": "done",
+      "createdAt": "2026-12-06T08:30:00.000Z",
+      "updatedAt": "2026-12-16T08:30:00.000Z"
+    },
+    {
+      "id": "t04",
+      "projectId": "p02",
+      "title": "Thiết kế mốc thời gian 1945–1954",
+      "assigneeId": "u01",
+      "dueDate": "2026-12-23",
+      "status": "todo",
+      "createdAt": "2026-12-06T08:30:00.000Z",
+      "updatedAt": "2026-12-15T08:30:00.000Z"
+    },
+    {
+      "id": "t05",
+      "projectId": "p03",
+      "title": "Lập dàn ý thuyết trình",
+      "assigneeId": "u02",
+      "dueDate": "2026-12-19",
+      "status": "done",
+      "createdAt": "2026-12-07T08:30:00.000Z",
+      "updatedAt": "2026-12-17T08:30:00.000Z"
+    },
+    {
+      "id": "t06",
+      "projectId": "p04",
+      "title": "Tìm dẫn chứng về vị trí Đại La",
+      "assigneeId": "u03",
+      "dueDate": "2026-12-20",
+      "status": "doing",
+      "createdAt": "2026-12-08T08:30:00.000Z",
+      "updatedAt": "2026-12-18T08:30:00.000Z"
+    },
+    {
+      "id": "t07",
+      "projectId": "p06",
+      "title": "Phác thảo tranh sự kiện Quang Trung",
+      "assigneeId": "u01",
+      "dueDate": "2026-12-24",
+      "status": "doing",
+      "createdAt": "2026-12-09T08:30:00.000Z",
+      "updatedAt": "2026-12-18T15:30:00.000Z"
+    },
+    {
+      "id": "t08",
+      "projectId": "p06",
+      "title": "Hoàn thiện infographic và nộp bài",
+      "assigneeId": "u02",
+      "dueDate": "2026-12-26",
+      "status": "todo",
+      "createdAt": "2026-12-09T08:30:00.000Z",
+      "updatedAt": "2026-12-17T08:30:00.000Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "c01",
+      "title": "Bạch Đằng 938 – Ai thắng?",
+      "subjectId": "s04",
+      "grade": "Khối 10",
+      "difficulty": "Khó",
+      "timeLimit": 300,
+      "milestoneYear": "938",
+      "status": "active",
+      "public": true,
+      "description": "Vận dụng hiểu biết về trận Bạch Đằng năm 938 để trả lời 3 câu hỏi nhanh.",
+      "questions": [
+        {
+          "id": "c01q1",
+          "prompt": "Ai là người chỉ huy trận thủy chiến trên sông Bạch Đằng năm 938?",
+          "options": [
+            "Ngô Quyền",
+            "Đinh Bộ Lĩnh",
+            "Lê Hoàn",
+            "Lý Thường Kiệt"
+          ],
+          "answer": 0,
+          "explanation": "Ngô Quyền chỉ huy trận Bạch Đằng năm 938, đánh tan quân Nam Hán."
+        },
+        {
+          "id": "c01q2",
+          "prompt": "Chiến thuật nổi bật của Ngô Quyền trên sông Bạch Đằng là gì?",
+          "options": [
+            "Đánh trực diện ban ngày",
+            "Cắm bãi cọc ngầm chờ thủy triều rút",
+            "Đốt kho lương của địch",
+            "Đào hào bao vây thành"
+          ],
+          "answer": 1,
+          "explanation": "Ngô Quyền cho đóng cọc ngầm, lợi dụng thủy triều lên xuống để tiêu diệt chiến thuyền Nam Hán."
+        },
+        {
+          "id": "c01q3",
+          "prompt": "Ý nghĩa lịch sử quan trọng nhất của chiến thắng Bạch Đằng 938 là gì?",
+          "options": [
+            "Mở ra thời kỳ phong kiến tự chủ lâu dài",
+            "Kết thúc ách đô hộ hơn 1000 năm, mở kỷ nguyên độc lập",
+            "Thống nhất đất nước dưới triều Nguyễn",
+            "Đánh tan quân Nguyên – Mông"
+          ],
+          "answer": 1,
+          "explanation": "Chiến thắng Bạch Đằng chấm dứt hơn 1000 năm Bắc thuộc, mở ra kỷ nguyên độc lập tự chủ."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "c02",
+      "title": "Hai Bà Trưng khởi nghĩa",
+      "subjectId": "s03",
+      "grade": "Khối 10",
+      "difficulty": "Trung bình",
+      "timeLimit": 240,
+      "milestoneYear": "40",
+      "status": "active",
+      "public": true,
+      "description": "Kiểm tra nhanh kiến thức về cuộc khởi nghĩa đầu tiên chống ách đô hộ phương Bắc.",
+      "questions": [
+        {
+          "id": "c02q1",
+          "prompt": "Hai Bà Trưng phất cờ khởi nghĩa vào năm nào?",
+          "options": [
+            "Năm 40",
+            "Năm 248",
+            "Năm 542",
+            "Năm 938"
+          ],
+          "answer": 0,
+          "explanation": "Khởi nghĩa Hai Bà Trưng bùng nổ năm 40 sau Công nguyên."
+        },
+        {
+          "id": "c02q2",
+          "prompt": "Hai Bà Trưng đóng đô ở đâu sau khi đánh đuổi Thái thú Tô Định?",
+          "options": [
+            "Thăng Long",
+            "Mê Linh",
+            "Cổ Loa",
+            "Hoa Lư"
+          ],
+          "answer": 1,
+          "explanation": "Sau thắng lợi, Trưng Trắc lên ngôi vua, đóng đô ở Mê Linh."
+        },
+        {
+          "id": "c02q3",
+          "prompt": "Cuộc khởi nghĩa Hai Bà Trưng có ý nghĩa gì?",
+          "options": [
+            "Mở ra nền tự chủ hơn 1000 năm",
+            "Là cuộc khởi nghĩa vũ trang đầu tiên giành lại quyền tự chủ",
+            "Lật đổ nhà Lương",
+            "Chấm dứt thời kỳ Bắc thuộc"
+          ],
+          "answer": 1,
+          "explanation": "Đây là cuộc khởi nghĩa vũ trang đầu tiên trong thời kỳ Bắc thuộc, khẳng định ý chí độc lập."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-17T09:00:00.000Z"
+    },
+    {
+      "id": "c03",
+      "title": "Dời đô về Thăng Long",
+      "subjectId": "s06",
+      "grade": "Khối 10",
+      "difficulty": "Dễ",
+      "timeLimit": 180,
+      "milestoneYear": "1010",
+      "status": "active",
+      "public": true,
+      "description": "Tìm hiểu Chiếu dời đô của Lý Công Uẩn và sự phát triển của Đại Việt.",
+      "questions": [
+        {
+          "id": "c03q1",
+          "prompt": "Ai ban Chiếu dời đô năm 1010?",
+          "options": [
+            "Lý Thái Tổ (Lý Công Uẩn)",
+            "Lý Thường Kiệt",
+            "Trần Thủ Độ",
+            "Lê Lợi"
+          ],
+          "answer": 0,
+          "explanation": "Năm 1010, Lý Công Uẩn ban Chiếu dời đô từ Hoa Lư về Đại La."
+        },
+        {
+          "id": "c03q2",
+          "prompt": "Đại La được đổi tên thành gì sau khi dời đô?",
+          "options": [
+            "Hoa Lư",
+            "Thăng Long",
+            "Huế",
+            "Vạn Xuân"
+          ],
+          "answer": 1,
+          "explanation": "Đại La được đổi tên thành Thăng Long – nơi rồng bay lên."
+        },
+        {
+          "id": "c03q3",
+          "prompt": "Quốc hiệu Đại Việt được đặt từ năm nào?",
+          "options": [
+            "Năm 1009",
+            "Năm 1010",
+            "Năm 1054",
+            "Năm 1225"
+          ],
+          "answer": 2,
+          "explanation": "Năm 1054, vua Lý Thánh Tông đổi quốc hiệu thành Đại Việt."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "c04",
+      "title": "Ba lần kháng chiến chống Nguyên – Mông",
+      "subjectId": "s07",
+      "grade": "Khối 10",
+      "difficulty": "Khó",
+      "timeLimit": 360,
+      "milestoneYear": "1288",
+      "status": "active",
+      "public": true,
+      "description": "Ôn tập hào khí Đông A và nghệ thuật quân sự nhà Trần.",
+      "questions": [
+        {
+          "id": "c04q1",
+          "prompt": "Nhà Trần đã mấy lần đánh bại quân Nguyên – Mông?",
+          "options": [
+            "1 lần",
+            "2 lần",
+            "3 lần",
+            "4 lần"
+          ],
+          "answer": 2,
+          "explanation": "Quân dân nhà Trần ba lần kháng chiến thắng lợi trước quân Nguyên – Mông (1258, 1285, 1287–1288)."
+        },
+        {
+          "id": "c04q2",
+          "prompt": "Hội nghị Diên Hồng năm 1284 thể hiện điều gì?",
+          "options": [
+            "Ý chí quyết tâm chống giặc của toàn dân",
+            "Sự chia rẽ trong triều đình",
+            "Kế hoạch mở rộng lãnh thổ",
+            "Chính sách ngoại giao hòa hoãn"
+          ],
+          "answer": 0,
+          "explanation": "Hội nghị Diên Hồng cho thấy tinh thần đoàn kết, quyết tâm của vua tôi nhà Trần và bô lão cả nước."
+        },
+        {
+          "id": "c04q3",
+          "prompt": "Bài thơ 'Nam quốc sơn hà' gắn với cuộc kháng chiến nào?",
+          "options": [
+            "Chống Tống thời Lý",
+            "Chống Nguyên – Mông thời Trần",
+            "Chống Minh thời Lê sơ",
+            "Chống Pháp thời Nguyễn"
+          ],
+          "answer": 0,
+          "explanation": "Bài thơ 'Nam quốc sơn hà' được cho là của Lý Thường Kiệt trong cuộc kháng chiến chống Tống."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-15T09:00:00.000Z"
+    },
+    {
+      "id": "c05",
+      "title": "Quang Trung đại phá quân Thanh",
+      "subjectId": "s09",
+      "grade": "Khối 10",
+      "difficulty": "Trung bình",
+      "timeLimit": 240,
+      "milestoneYear": "1789",
+      "status": "active",
+      "public": true,
+      "description": "Kiểm tra mốc thời gian và chiến công của phong trào Tây Sơn.",
+      "questions": [
+        {
+          "id": "c05q1",
+          "prompt": "Vua Quang Trung đại phá quân Thanh vào năm nào?",
+          "options": [
+            "Năm 1777",
+            "Năm 1785",
+            "Năm 1789",
+            "Năm 1802"
+          ],
+          "answer": 2,
+          "explanation": "Chiến thắng Ngọc Hồi – Đống Đa mùa xuân năm Kỷ Dậu 1789."
+        },
+        {
+          "id": "c05q2",
+          "prompt": "Tướng giặc nào phải thắt cổ tự tử sau thất bại?",
+          "options": [
+            "Sầm Nghi Đống",
+            "Tôn Sĩ Nghị",
+            "Thoát Hoan",
+            "Ô Mã Nhi"
+          ],
+          "answer": 0,
+          "explanation": "Sầm Nghi Đống thắt cổ tự tử tại Đống Đa."
+        },
+        {
+          "id": "c05q3",
+          "prompt": "Quang Trung là niên hiệu của ai?",
+          "options": [
+            "Nguyễn Nhạc",
+            "Nguyễn Huệ",
+            "Nguyễn Lữ",
+            "Nguyễn Ánh"
+          ],
+          "answer": 1,
+          "explanation": "Nguyễn Huệ lên ngôi Hoàng đế năm 1788 với niên hiệu Quang Trung."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "id": "c06",
+      "title": "Tuyên ngôn Độc lập 1945",
+      "subjectId": "s12",
+      "grade": "Khối 11",
+      "difficulty": "Dễ",
+      "timeLimit": 180,
+      "milestoneYear": "1945",
+      "status": "active",
+      "public": true,
+      "description": "Ghi nhớ thời khắc lịch sử ngày 2/9/1945 tại Quảng trường Ba Đình.",
+      "questions": [
+        {
+          "id": "c06q1",
+          "prompt": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập vào ngày nào?",
+          "options": [
+            "2/9/1945",
+            "19/8/1945",
+            "30/4/1975",
+            "7/5/1954"
+          ],
+          "answer": 0,
+          "explanation": "Ngày 2/9/1945 tại Quảng trường Ba Đình, Hà Nội."
+        },
+        {
+          "id": "c06q2",
+          "prompt": "Bản Tuyên ngôn Độc lập khai sinh ra nhà nước nào?",
+          "options": [
+            "Việt Nam Dân chủ Cộng hòa",
+            "Việt Nam Cộng hòa",
+            "Cộng hòa xã hội chủ nghĩa Việt Nam",
+            "Đại Việt"
+          ],
+          "answer": 0,
+          "explanation": "Nước Việt Nam Dân chủ Cộng hòa ra đời ngày 2/9/1945."
+        },
+        {
+          "id": "c06q3",
+          "prompt": "Tác phẩm nào được coi là bản tuyên ngôn độc lập thứ hai của dân tộc?",
+          "options": [
+            "Bình Ngô đại cáo",
+            "Hịch tướng sĩ",
+            "Chiếu dời đô",
+            "Nam quốc sơn hà"
+          ],
+          "answer": 0,
+          "explanation": "'Bình Ngô đại cáo' của Nguyễn Trãi được coi là bản tuyên ngôn độc lập thứ hai."
+        }
+      ],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "id": "c07",
+      "title": "Thử thách nháp lưu trữ",
+      "subjectId": "s01",
+      "grade": "Khối 10",
+      "difficulty": "Dễ",
+      "timeLimit": 120,
+      "milestoneYear": "-2879",
+      "status": "archived",
+      "public": false,
+      "description": "Thử thách cũ đã lưu trữ, không hiển thị công khai.",
+      "questions": [],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub01",
+      "projectId": "p01",
+      "challengeId": "c01",
+      "studentId": "u01",
+      "title": "Bài tự luận: Bạch Đằng 938 – bước ngoặt lịch sử",
+      "content": "Phân tích ba yếu tố: thủy triều, bãi cọc ngầm và tinh thần đoàn kết.",
+      "status": "completed",
+      "score": 8.5,
+      "feedback": "Lập luận chặt chẽ, dẫn chứng phong phú.",
+      "submittedAt": "2026-12-13T09:00:00.000Z",
+      "gradedAt": "2026-12-14T10:00:00.000Z",
+      "createdAt": "2026-12-13T09:00:00.000Z",
+      "updatedAt": "2026-12-14T10:00:00.000Z"
+    },
+    {
+      "id": "sub02",
+      "projectId": "p02",
+      "challengeId": "c02",
+      "studentId": "u02",
+      "title": "Sơ đồ kháng chiến chống Pháp",
+      "content": "Trình bày các mốc 1858–1884 theo trục thời gian.",
+      "status": "pending",
+      "score": null,
+      "feedback": "",
+      "submittedAt": "2026-12-14T11:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-14T11:00:00.000Z",
+      "updatedAt": "2026-12-14T11:00:00.000Z"
+    },
+    {
+      "id": "sub03",
+      "projectId": "p03",
+      "challengeId": "c03",
+      "studentId": "u03",
+      "title": "Thuyết trình: Chiếu dời đô",
+      "content": "Phân tích tầm nhìn chiến lược của Lý Công Uẩn.",
+      "status": "completed",
+      "score": 9.0,
+      "feedback": "Thuyết trình thuyết phục, có liên hệ thực tiễn.",
+      "submittedAt": "2026-12-15T08:30:00.000Z",
+      "gradedAt": "2026-12-16T09:00:00.000Z",
+      "createdAt": "2026-12-15T08:30:00.000Z",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "sub04",
+      "projectId": "p04",
+      "challengeId": "c04",
+      "studentId": "u01",
+      "title": "Bài tự luận: Hào khí Đông A",
+      "content": "Trình bày ba lần kháng chiến chống Nguyên – Mông.",
+      "status": "pending",
+      "score": null,
+      "feedback": "",
+      "submittedAt": "2026-12-16T14:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-16T14:00:00.000Z",
+      "updatedAt": "2026-12-16T14:00:00.000Z"
+    },
+    {
+      "id": "sub05",
+      "projectId": "p06",
+      "challengeId": "c05",
+      "studentId": "u02",
+      "title": "Infographic Quang Trung đại phá quân Thanh",
+      "content": "Mô tả trận Ngọc Hồi – Đống Đa.",
+      "status": "rejected",
+      "score": 6.0,
+      "feedback": "Cần bổ sung mốc thời gian và nguồn tư liệu.",
+      "submittedAt": "2026-12-17T09:00:00.000Z",
+      "gradedAt": "2026-12-18T10:00:00.000Z",
+      "createdAt": "2026-12-17T09:00:00.000Z",
+      "updatedAt": "2026-12-18T10:00:00.000Z"
+    },
+    {
+      "id": "sub06",
+      "projectId": "p06",
+      "challengeId": "c06",
+      "studentId": "u03",
+      "title": "Bài viết: Tuyên ngôn Độc lập 1945",
+      "content": "Nêu hoàn cảnh ra đời và giá trị lịch sử.",
+      "status": "completed",
+      "score": 8.0,
+      "feedback": "Đầy đủ ý, trình bày rõ ràng.",
+      "submittedAt": "2026-12-18T08:00:00.000Z",
+      "gradedAt": "2026-12-18T15:00:00.000Z",
+      "createdAt": "2026-12-18T08:00:00.000Z",
+      "updatedAt": "2026-12-18T15:00:00.000Z"
+    },
+    {
+      "id": "sub07",
+      "projectId": "p01",
+      "challengeId": "c01",
+      "studentId": "u01",
+      "title": "Ghi chú: Bạch Đằng 938",
+      "content": "Tóm tắt diễn biến và ý nghĩa.",
+      "status": "completed",
+      "score": 9.5,
+      "feedback": "Rất tốt!",
+      "submittedAt": "2026-12-19T07:15:00.000Z",
+      "gradedAt": "2026-12-19T07:50:00.000Z",
+      "createdAt": "2026-12-19T07:15:00.000Z",
+      "updatedAt": "2026-12-19T07:50:00.000Z"
+    },
+    {
+      "id": "sub08",
+      "projectId": "p02",
+      "challengeId": "c03",
+      "studentId": "u03",
+      "title": "Bản đồ số: Chiếu dời đô",
+      "content": "Sơ đồ hóa hành trình dời đô từ Hoa Lư về Thăng Long.",
+      "status": "completed",
+      "score": 8.5,
+      "feedback": "Bố cục đẹp, nội dung chính xác.",
+      "submittedAt": "2026-12-19T07:30:00.000Z",
+      "gradedAt": "2026-12-19T08:00:00.000Z",
+      "createdAt": "2026-12-19T07:30:00.000Z",
+      "updatedAt": "2026-12-19T08:00:00.000Z"
+    }
+  ],
+  "scores": [
+    {
+      "id": "sc01",
+      "studentId": "u01",
+      "submissionId": "sub01",
+      "challengeId": "c01",
+      "score": 8.5,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 4.5,
+        "LapLuan": 2.5,
+        "TrinhBay": 1.5
+      },
+      "badge": "silver",
+      "gradedAt": "2026-12-14T10:00:00.000Z",
+      "createdAt": "2026-12-14T10:00:00.000Z",
+      "updatedAt": "2026-12-14T10:00:00.000Z"
+    },
+    {
+      "id": "sc02",
+      "studentId": "u03",
+      "submissionId": "sub03",
+      "challengeId": "c03",
+      "score": 9.0,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 4.5,
+        "LapLuan": 3.0,
+        "TrinhBay": 1.5
+      },
+      "badge": "gold",
+      "gradedAt": "2026-12-16T09:00:00.000Z",
+      "createdAt": "2026-12-16T09:00:00.000Z",
+      "updatedAt": "2026-12-16T09:00:00.000Z"
+    },
+    {
+      "id": "sc03",
+      "studentId": "u02",
+      "submissionId": "sub05",
+      "challengeId": "c05",
+      "score": 6.0,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 3.0,
+        "LapLuan": 1.5,
+        "TrinhBay": 1.5
+      },
+      "badge": "bronze",
+      "gradedAt": "2026-12-18T10:00:00.000Z",
+      "createdAt": "2026-12-18T10:00:00.000Z",
+      "updatedAt": "2026-12-18T10:00:00.000Z"
+    },
+    {
+      "id": "sc04",
+      "studentId": "u03",
+      "submissionId": "sub06",
+      "challengeId": "c06",
+      "score": 8.0,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 4.0,
+        "LapLuan": 2.5,
+        "TrinhBay": 1.5
+      },
+      "badge": "silver",
+      "gradedAt": "2026-12-18T15:00:00.000Z",
+      "createdAt": "2026-12-18T15:00:00.000Z",
+      "updatedAt": "2026-12-18T15:00:00.000Z"
+    },
+    {
+      "id": "sc05",
+      "studentId": "u01",
+      "submissionId": "sub07",
+      "challengeId": "c01",
+      "score": 9.5,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 5.0,
+        "LapLuan": 3.0,
+        "TrinhBay": 1.5
+      },
+      "badge": "gold",
+      "gradedAt": "2026-12-19T07:50:00.000Z",
+      "createdAt": "2026-12-19T07:50:00.000Z",
+      "updatedAt": "2026-12-19T07:50:00.000Z"
+    },
+    {
+      "id": "sc06",
+      "studentId": "u03",
+      "submissionId": "sub08",
+      "challengeId": "c03",
+      "score": 8.5,
+      "maxScore": 10,
+      "rubric": {
+        "noiDung": 4.5,
+        "LapLuan": 2.5,
+        "TrinhBay": 1.5
+      },
+      "badge": "silver",
+      "gradedAt": "2026-12-19T08:00:00.000Z",
+      "createdAt": "2026-12-19T08:00:00.000Z",
+      "updatedAt": "2026-12-19T08:00:00.000Z"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "fb01",
+      "name": "Nguyễn Hoàng Yến",
+      "email": "yen.nguyen@example.com",
+      "subjectId": "s05",
+      "title": "Thêm chủ đề về Hoa Lư",
+      "content": "Mình mong có thêm thử thách và sơ đồ nhân quả về kinh đô Hoa Lư thời Đinh – Tiền Lê.",
+      "status": "new",
+      "createdAt": "2026-12-18T09:10:00.000Z",
+      "updatedAt": "2026-12-18T09:10:00.000Z"
+    },
+    {
+      "id": "fb02",
+      "name": "Trần Đức Anh",
+      "email": "ducanh.tran@example.com",
+      "subjectId": "s08",
+      "title": "Mốc thời gian Lê sơ chi tiết hơn",
+      "content": "Nên bổ sung các cải cách của Lê Thánh Tông và Hồng Đức thiện chính theo từng năm.",
+      "status": "reviewed",
+      "createdAt": "2026-12-16T14:20:00.000Z",
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "fb03",
+      "name": "Lê Minh Châu",
+      "email": "minhchau.le@example.com",
+      "subjectId": "s12",
+      "title": "Góp ý phần Đổi mới 1986",
+      "content": "Phần hiện đại nên có thêm câu hỏi về Đại hội VI và ý nghĩa công cuộc Đổi mới.",
+      "status": "new",
+      "createdAt": "2026-12-17T10:05:00.000Z",
+      "updatedAt": "2026-12-17T10:05:00.000Z"
+    },
+    {
+      "id": "fb04",
+      "name": "Phạm Gia Hân",
+      "email": "giahan.pham@example.com",
+      "subjectId": "s03",
+      "title": "Bổ sung Bà Triệu 248",
+      "content": "Mình muốn thấy một thử thách riêng cho khởi nghĩa Bà Triệu và Lý Bí – Vạn Xuân.",
+      "status": "reviewed",
+      "createdAt": "2026-12-15T16:40:00.000Z",
+      "updatedAt": "2026-12-16T09:30:00.000Z"
+    },
+    {
+      "id": "fb05",
+      "name": "Đỗ Quang Khải",
+      "email": "quangkhai.do@example.com",
+      "subjectId": "s09",
+      "title": "Trận Rạch Gầm – Xoài Mút",
+      "content": "Đề nghị thêm tư liệu về chiến thắng Rạch Gầm – Xoài Mút năm 1785 của Quang Trung.",
+      "status": "new",
+      "createdAt": "2026-12-19T06:45:00.000Z",
+      "updatedAt": "2026-12-19T06:45:00.000Z"
+    }
+  ],
+  "config": {
+    "id": "main",
+    "siteName": "SỬ VIỆT · TimeLine",
+    "badgeThresholds": {
+      "bronze": 20,
+      "silver": 40,
+      "gold": 60
+    },
+    "toggles": {
+      "causalHints": true,
+      "guestCausality": false,
+      "hideArchived": true
+    },
+    "updatedAt": "2026-12-19T08:00:00.000Z"
+  }
+}

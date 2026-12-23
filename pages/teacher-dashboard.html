@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tổng quan lớp học dành cho Giáo viên SỬ VIỆT TimeLine: tiến độ mốc, phổ điểm quiz tuần và hoạt động học sinh.">
+  <title>Tổng quan lớp học · SỬ VIỆT · GV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/multitask.css">
+  <link rel="stylesheet" href="../css/sv2/teacher-dashboard.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="teacher-dashboard">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT · GV</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng giáo viên">
+          <a href="teacher-dashboard.html" class="on" aria-current="page">Tổng quan</a>
+          <a href="admin-program-config.html">Giai đoạn</a>
+          <a href="teacher-event-manage.html">Sự kiện</a>
+          <a href="teacher-timeline-build.html">Dựng trục</a>
+          <a href="teacher-causality-build.html">Nhân quả</a>
+          <a href="teacher-assignment.html">Giao &amp; chấm</a>
+        </nav>
+        <div class="m-search">
+          <span aria-hidden="true">🔎</span>
+          <input type="search" id="tc-quick-search" placeholder="Tìm học sinh / hoạt động…" aria-label="Tìm nhanh">
+        </div>
+        <a class="m-bell" href="notifications.html" aria-label="Thông báo">🔔<i></i></a>
+        <a class="m-ava jade" href="profile.html" title="GV Hoàng Thị Hoa">HT</a>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu giảng dạy">
+          <div class="cap">GIẢNG DẠY</div>
+          <a class="m-menu on" href="teacher-dashboard.html" aria-current="page">🏠 Tổng quan lớp</a>
+          <a class="m-menu" href="admin-program-config.html">🗂 Giai đoạn</a>
+          <a class="m-menu" href="teacher-event-manage.html">📜 Sự kiện</a>
+          <a class="m-menu" href="teacher-timeline-build.html">🕰 Dựng trục</a>
+          <a class="m-menu" href="teacher-causality-build.html">🔗 Dựng nhân quả</a>
+          <a class="m-menu" href="teacher-assignment.html">📤 Giao &amp; chấm</a>
+          <div class="side-card">
+            <b style="color:var(--text)">3 lớp phụ trách</b><br>
+            10A1 · 10A2 · 11A1 — 96 học sinh.<br>
+            <button type="button" class="bt bt-o bt-xs" id="tc-reset" style="margin-top:8px">↺ Đặt lại dữ liệu GV</button>
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <h1 class="m-h1">Tổng quan lớp học</h1>
+          <div class="m-sub">Tuần 15 · năm học 2026–2027</div>
+
+          <div class="box-warn" id="tc-pending-banner" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap" role="status"></div>
+
+          <div class="grid g4" id="tc-kpis" style="margin-bottom:14px" aria-label="Chỉ số giảng dạy"></div>
+
+          <div class="grid g2">
+            <section class="mc" aria-labelledby="tc-class-title">
+              <div class="mc-h">
+                <span id="tc-class-title">Tiến độ theo lớp</span>
+                <span class="hint">3 lớp · 96 học sinh</span>
+              </div>
+              <div class="table-wrap">
+                <table class="mt mt-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Lớp</th>
+                      <th scope="col">Sĩ số</th>
+                      <th scope="col">Tiến độ mốc</th>
+                      <th scope="col">Điểm TB</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tc-class-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="mc" aria-labelledby="tc-hist-title">
+              <div class="mc-h">
+                <span id="tc-hist-title">Phổ điểm quiz tuần</span>
+                <span class="hint">6 khoảng · nhãn trực tiếp</span>
+              </div>
+              <div class="tc-chart-wrap" id="tc-hist-chart"></div>
+            </section>
+          </div>
+
+          <section class="mc" style="margin-top:14px" aria-labelledby="tc-act-title">
+            <div class="mc-h">
+              <span id="tc-act-title">Hoạt động gần đây của học sinh</span>
+              <span class="hint" id="tc-act-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="mt mt-cards">
+                <thead>
+                  <tr>
+                    <th scope="col">Học sinh</th>
+                    <th scope="col">Lớp</th>
+                    <th scope="col">Hoạt động</th>
+                    <th scope="col">Lúc</th>
+                  </tr>
+                </thead>
+                <tbody id="tc-act-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="hintline" style="text-align:center;margin-top:18px">Dữ liệu đồng bộ LocalStorage &amp; <code>js/api.js</code> · Trạng thái demo: <code>?state=empty</code> / <code>?state=error</code>.</p>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+          <div class="skel" style="width:72%;margin:0 auto"></div>
+          <div class="skel" style="width:90%;margin:0 auto"></div>
+          <div class="skel" style="width:56%;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có dữ liệu tổng quan lớp học</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này. Hãy thử tải lại hoặc khởi tạo dữ liệu mẫu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>Không thể tải dữ liệu lớp học</b>
+        <div data-state-detail>ERR_DASH_503 — không kết nối được mock API.</div>
+        <div class="m-row">
+          <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-dashboard.js" defer></script>
+  <script src="../js/modules/teacher-multitask.js" defer></script>
+</body>
+</html>

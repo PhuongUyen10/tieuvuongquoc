@@ -1,0 +1,77 @@
+/* ============================================================
+   [SV1-08] NỘP BÀI TỰ LUẬN & XEM PHẢN HỒI — Học sinh
+   Biểu mẫu nộp bài, kéo thả tệp, danh sách bài nộp của tôi
+   ============================================================ */
+
+body[data-page="student-submission"]{background:var(--bg)}
+
+.st-sub-main{padding:22px 32px 48px}
+.st-sub-head{margin-bottom:14px}
+.st-sub-title{font:800 30px/1.22 var(--font-serif);letter-spacing:-.2px;color:var(--text)}
+.st-sub-head .m-sub{margin-top:6px;font-size:12.5px}
+
+.st-sub-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:14px;align-items:start}
+.st-sub-card{padding:18px 20px 20px}
+.st-sub-side{padding:18px 20px 20px}
+
+.st-sub-h{font:700 14px var(--font-sans);color:var(--text);margin-bottom:12px}
+.st-sub-card .fld{margin-bottom:12px}
+.st-sub-card .inp{font-size:13px;border-radius:10px;border-width:1px;padding:10px 12px}
+.st-sub-card textarea.inp{min-height:96px}
+.st-sub-card .err{font-size:11.5px}
+
+/* Vùng đính kèm */
+.st-drop{
+  width:100%;border:1.5px dashed var(--border2);border-radius:10px;background:var(--surface);
+  padding:14px 12px;font:500 12px var(--font-sans);color:var(--muted);text-align:center;cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.st-drop:hover,.st-drop.dragover{border-color:var(--primary);color:var(--primary-d);background:color-mix(in srgb,var(--primary) 4%,var(--surface))}
+.st-drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.st-sub-card .fld .hint{font-size:11.5px}
+
+/* Xác nhận */
+.st-check{display:flex;align-items:flex-start;gap:8px;font:700 12px/1.5 var(--font-sans);color:var(--text);cursor:pointer}
+.st-check input{width:15px;height:15px;margin-top:1px;accent-color:var(--primary);flex:none}
+
+.st-sub-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.st-sub-note{font-size:11.5px;color:var(--muted)}
+
+/* Bài đang chờ sau khi nộp (live) */
+.st-done-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-top:12px;background:var(--surface)}
+.st-done-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.st-done-head b{font:700 13.5px var(--font-sans);color:var(--text)}
+.st-done-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.st-done-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Danh sách bài nộp */
+.st-subs-head{
+  display:grid;grid-template-columns:minmax(0,1fr) 150px 56px;gap:10px;align-items:center;
+  padding:0 2px 8px;border-bottom:1px solid var(--border);
+  font:800 9.5px var(--font-sans);letter-spacing:.7px;text-transform:uppercase;color:var(--muted);
+}
+.st-subs-head span:last-child{text-align:right}
+.st-sub-item{
+  display:grid;grid-template-columns:minmax(0,1fr) 150px 56px;gap:10px;align-items:center;
+  padding:12px 2px;border-bottom:1px solid var(--border);
+}
+.st-sub-row{display:contents}
+.st-sub-row .lb{display:none}
+.st-sub-name{font:500 13px/1.45 var(--font-sans);color:var(--text)}
+.st-sub-score{text-align:right;font:700 13px var(--font-sans);color:var(--text)}
+.st-sub-badge{display:inline-flex}
+
+.st-sub-info{
+  margin-top:14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px;
+  font-size:11.5px;line-height:1.6;color:var(--info-d);
+}
+
+/* Các thẻ trong layer trạng thái */
+.st-state-card{margin-top:12px;padding:0;background:transparent;border:none;box-shadow:none}
+.st-state-card .box-warn,.st-state-card .box-error,.st-state-card .box-success{margin-bottom:0}
+.st-state-pending,.st-state-rejected,.st-state-completed{padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);margin-top:12px}
+.st-state-pending .st-done-meta{margin-bottom:10px}
+.st-state-rejected textarea.inp{font-size:13px;border-radius:10px;border-width:1px;margin-bottom:12px;background:var(--surface)}
+.st-state-completed p{font-size:12.5px;line-height:1.6;color:var(--muted);margin-bottom:12px}
+
+[data-theme="dark"] .st-sub-info{background:var(--info-bg);border-color:transparent}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý kho sự kiện lịch sử (CRUD, lọc theo thời kỳ, lưu trữ/khôi phục và gợi ý sự kiện) — SỬ VIỆT GV.">
+  <title>Quản lý sự kiện · SỬ VIỆT · GV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/multitask.css">
+  <link rel="stylesheet" href="../css/sv2/teacher-event-manage.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="teacher-event-manage">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT · GV</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng giáo viên">
+          <a href="teacher-dashboard.html">Tổng quan</a>
+          <a href="admin-program-config.html">Giai đoạn</a>
+          <a href="teacher-event-manage.html" class="on" aria-current="page">Sự kiện</a>
+          <a href="teacher-timeline-build.html">Dựng trục</a>
+          <a href="teacher-causality-build.html">Nhân quả</a>
+          <a href="teacher-assignment.html">Giao &amp; chấm</a>
+        </nav>
+        <a class="m-bell" href="notifications.html" aria-label="Thông báo" style="margin-left:auto">🔔<i></i></a>
+        <a class="m-ava jade" href="profile.html" title="GV Hoàng Thị Hoa">HT</a>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu giảng dạy">
+          <div class="cap">GIẢNG DẠY</div>
+          <a class="m-menu" href="teacher-dashboard.html">🏠 Tổng quan lớp</a>
+          <a class="m-menu" href="admin-program-config.html">🗂 Giai đoạn</a>
+          <a class="m-menu on" href="teacher-event-manage.html" aria-current="page">📜 Sự kiện</a>
+          <a class="m-menu" href="teacher-timeline-build.html">🕰 Dựng trục</a>
+          <a class="m-menu" href="teacher-causality-build.html">🔗 Dựng nhân quả</a>
+          <a class="m-menu" href="teacher-assignment.html">📤 Giao &amp; chấm</a>
+          <div class="side-card">
+            <b style="color:var(--text)">Kho sự kiện</b><br>
+            <span id="ev-side-stats">Đang tải…</span>
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <div class="tc-head-row">
+            <div>
+              <h1 class="m-h1">Kho sự kiện lịch sử</h1>
+              <p class="m-sub">Nhập thời kỳ, sự kiện, mốc thời gian &amp; hình minh họa · sự kiện sai dùng Lưu trữ thay xóa vĩnh viễn</p>
+            </div>
+            <div class="tc-actions">
+              <button type="button" class="bt bt-o bt-sm" id="ev-view-toggle" aria-pressed="false">🖼 Gallery minh họa</button>
+              <button type="button" class="bt bt-h bt-sm" id="ev-ai-btn">✨ AI gợi ý sự kiện</button>
+              <button type="button" class="bt bt-p bt-sm" id="ev-new-btn">+ Tạo sự kiện</button>
+            </div>
+          </div>
+
+          <div id="ev-ai-panel" class="tc-ai-box" hidden></div>
+
+          <div class="tc-events-grid">
+            <section class="mc" aria-label="Danh sách sự kiện lịch sử">
+              <div class="tc-toolbar">
+                <input class="inp tc-search-inp" id="ev-search" type="search" placeholder="Tìm tên / năm…" aria-label="Tìm tên hoặc năm">
+                <select class="inp" id="ev-period-filter" aria-label="Lọc theo thời kỳ">
+                  <option value="all">Mọi thời kỳ</option>
+                </select>
+                <select class="inp" id="ev-sort" aria-label="Sắp xếp">
+                  <option value="year">Sắp xếp: năm</option>
+                  <option value="name">Sắp xếp: tên A–Z</option>
+                  <option value="status">Sắp xếp: trạng thái</option>
+                </select>
+                <div class="tc-bulk-bar">
+                  <label class="tc-check-row" style="align-items:center">
+                    <input type="checkbox" id="ev-select-all" class="tc-check">
+                    <span>Chọn tất cả</span>
+                  </label>
+                  <button type="button" class="bt bt-o bt-xs" id="ev-bulk-archive" disabled>Lưu trữ mục chọn</button>
+                </div>
+              </div>
+
+              <div class="table-wrap" id="ev-table-wrap">
+                <table class="mt mt-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col" style="width:30px"><span class="sr-only">Chọn</span></th>
+                      <th scope="col">#</th>
+                      <th scope="col">Sự kiện</th>
+                      <th scope="col">Thời kỳ</th>
+                      <th scope="col">Năm</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ev-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="tc-gallery-grid" id="ev-gallery" hidden aria-label="Gallery ảnh minh họa sự kiện"></div>
+            </section>
+
+            <section class="mc tc-form-sticky" aria-labelledby="ev-form-title">
+              <div class="mc-h">
+                <span id="ev-form-title">Tạo sự kiện mới</span>
+                <span class="bd b-info" id="ev-mode-badge">Tạo mới</span>
+              </div>
+
+              <form id="ev-form" novalidate style="display:flex;flex-direction:column;gap:11px">
+                <input type="hidden" id="ev-id">
+                <div class="fld" id="ev-f-name">
+                  <label for="ev-name">Tên sự kiện <em>*</em></label>
+                  <input class="inp" id="ev-name" type="text" placeholder="VD: Chiến thắng Bạch Đằng" required>
+                  <span class="err">Tên sự kiện phải từ 4 ký tự trở lên.</span>
+                </div>
+
+                <div class="fld" id="ev-f-period">
+                  <label for="ev-period">Thời kỳ <em>*</em></label>
+                  <select class="inp" id="ev-period" required></select>
+                  <span class="err">Vui lòng chọn thời kỳ lịch sử.</span>
+                </div>
+
+                <div class="tc-form-grid">
+                  <div class="fld" id="ev-f-start">
+                    <label for="ev-start">Năm bắt đầu <em>*</em></label>
+                    <input class="inp mono" id="ev-start" type="number" placeholder="938" required>
+                    <span class="err">Nhập năm hợp lệ (âm cho TCN).</span>
+                  </div>
+                  <div class="fld" id="ev-f-end">
+                    <label for="ev-end">Năm kết thúc <em>*</em></label>
+                    <input class="inp mono" id="ev-end" type="number" placeholder="938" required>
+                    <span class="err">Năm kết thúc phải ≥ năm bắt đầu.</span>
+                  </div>
+                </div>
+
+                <div class="fld" id="ev-f-image">
+                  <label for="ev-image">Hình minh họa (URL ảnh, tùy chọn)</label>
+                  <input class="inp" id="ev-image" type="url" placeholder="https://… (để trống sẽ tự sinh thẻ tư liệu)">
+                  <span class="err">Đường dẫn ảnh phải bắt đầu bằng http:// hoặc https://</span>
+                  <div class="tc-img-preview" id="ev-img-preview"></div>
+                </div>
+
+                <div class="fld" id="ev-f-desc">
+                  <label for="ev-desc">Mô tả ngắn</label>
+                  <textarea class="inp" id="ev-desc" rows="3" placeholder="Tóm tắt bối cảnh – diễn biến – ý nghĩa…"></textarea>
+                </div>
+
+                <div class="m-row">
+                  <button type="submit" class="bt bt-p" id="ev-save-btn">Lưu sự kiện</button>
+                  <button type="button" class="bt bt-o" id="ev-cancel-btn">Hủy</button>
+                </div>
+
+                <p class="hintline">Bản mới lưu ở trạng thái nháp → gửi duyệt công khai.</p>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có sự kiện nào</div>
+        <div class="d">Kho sự kiện đang trống. Nhấn thử lại để nạp dữ liệu mẫu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>ERR_EVENT_504 — không tải được kho sự kiện</b>
+        <div data-state-detail>Không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-events.js" defer></script>
+  <script src="../js/modules/teacher-multitask.js" defer></script>
+</body>
+</html>

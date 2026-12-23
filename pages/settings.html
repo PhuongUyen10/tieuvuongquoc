@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cài đặt trải nghiệm học SỬ VIỆT TimeLine: chủ đề sáng/tối, cỡ chữ, mật độ thẻ và thông báo.">
+  <title>Cài đặt trải nghiệm học · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="settings">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="visitor-stem-overview.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng tài khoản">
+          <a href="visitor-stem-overview.html">← Tổng quan</a>
+          <a href="profile.html">Hồ sơ</a>
+          <a href="settings.html" class="on" aria-current="page">Cài đặt</a>
+        </nav>
+        <div class="m-ava" style="margin-left:auto" title="Học sinh" aria-label="Học sinh">MA</div>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <h1 class="m-h1">Cài đặt trải nghiệm học</h1>
+        <div class="m-sub">Mọi thay đổi áp dụng ngay vào khung xem trước và được lưu trong trình duyệt (LocalStorage) · tự khôi phục khi tải lại trang.</div>
+
+        <div class="grid g2">
+          <section class="mc vs-settings-card" aria-labelledby="set-form-title">
+            <div class="mc-h">
+              <span id="set-form-title">Giao diện &amp; thông báo</span>
+              <button type="button" class="bt bt-o bt-xs" id="set-reset">↺ Mặc định</button>
+            </div>
+            <div class="grid" style="gap:14px">
+              <div class="fld">
+                <label id="set-themes-label">Chủ đề</label>
+                <div class="chips" id="set-themes" role="group" aria-labelledby="set-themes-label">
+                  <button type="button" class="era-chip on" data-theme="paper" aria-pressed="true">Giấy sử liệu</button>
+                  <button type="button" class="era-chip" data-theme="light" aria-pressed="false">Sáng</button>
+                  <button type="button" class="era-chip" data-theme="dark" aria-pressed="false">Tối</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label for="set-fs">Cỡ chữ nội dung: <b id="set-fs-val">14px</b></label>
+                <input class="range" id="set-fs" type="range" min="12" max="20" step="1" value="14">
+              </div>
+              <div class="fld">
+                <label id="set-density-label">Mật độ thẻ</label>
+                <div class="chips" id="set-density" role="group" aria-labelledby="set-density-label">
+                  <button type="button" class="era-chip on" data-den="cozy" aria-pressed="true">Thoáng</button>
+                  <button type="button" class="era-chip" data-den="compact" aria-pressed="false">Gọn</button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Thông báo điểm mới</span>
+                  <button type="button" class="toggle on" data-set="grade" aria-pressed="true" aria-label="Thông báo điểm mới"></button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Nhắc hạn nộp bài</span>
+                  <button type="button" class="toggle on" data-set="due" aria-pressed="true" aria-label="Nhắc hạn nộp bài"></button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Thông báo hệ thống</span>
+                  <button type="button" class="toggle" data-set="system" aria-pressed="false" aria-label="Thông báo hệ thống"></button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Hiệu ứng chuyển động</span>
+                  <button type="button" class="toggle on" data-set="motion" aria-pressed="true" aria-label="Hiệu ứng chuyển động"></button>
+                </div>
+              </div>
+              <div class="box-info" id="set-sys-note" style="font-size:11.5px">Cấu hình toàn hệ hiện tại: đang tải…</div>
+            </div>
+          </section>
+
+          <section class="mc vs-settings-card" id="set-preview" aria-labelledby="set-preview-title">
+            <div class="mc-h">
+              <span id="set-preview-title">Xem trước trực tiếp</span>
+              <span class="bd b-mut">Chủ đề: <span id="set-preview-theme">Giấy sử liệu</span></span>
+            </div>
+            <div class="mc vs-preview-card" id="set-card" style="background:var(--paper)">
+              <div class="mc-h">
+                <span>Mốc 06 · Bạch Đằng 938</span>
+                <span class="bd b-ok">Đã học</span>
+              </div>
+              <p class="vs-preview-text" id="set-text">Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng, chấm dứt hơn 1000 năm Bắc thuộc, mở kỷ nguyên độc lập.</p>
+              <div class="m-row" id="set-notifs" style="margin-top:10px"></div>
+            </div>
+            <div class="box-info" style="margin-top:12px;font-size:11.5px">Khung này đổi nền, cỡ chữ, mật độ và huy hiệu thông báo theo điều khiển bên trái — không cần bấm Lưu. Tắt “Hiệu ứng chuyển động” để giảm animation toàn trang.</div>
+            <p class="hintline" style="margin-top:10px">Mẹo demo trạng thái: thêm <code>?state=empty</code> hoặc <code>?state=error</code> vào URL của bất kỳ trang SV3 nào.</p>
+          </section>
+        </div>
+
+        <section class="mc vs-settings-card" id="pw-card" style="margin-top:14px" aria-labelledby="pw-title">
+          <div class="mc-h">
+            <span id="pw-title">Đổi mật khẩu</span>
+            <span class="hint" id="pw-account">Đang tải tài khoản…</span>
+          </div>
+          <form id="pw-form" novalidate>
+            <div class="grid g3" style="gap:12px">
+              <div class="fld" id="pw-current-f">
+                <label for="pw-current">Mật khẩu hiện tại <em>*</em></label>
+                <input class="inp" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-err">
+                <span class="err" id="pw-current-err">Mật khẩu hiện tại không đúng.</span>
+              </div>
+              <div class="fld" id="pw-new-f">
+                <label for="pw-new">Mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-err">
+                <span class="err" id="pw-new-err">Mật khẩu mới từ 8–64 ký tự, gồm chữ và số.</span>
+              </div>
+              <div class="fld" id="pw-confirm-f">
+                <label for="pw-confirm">Xác nhận mật khẩu mới <em>*</em></label>
+                <input class="inp" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-err">
+                <span class="err" id="pw-confirm-err">Xác nhận mật khẩu chưa khớp.</span>
+              </div>
+            </div>
+
+            <div class="box-success" id="pw-success" role="status" hidden style="margin-top:12px"></div>
+            <div class="box-error" id="pw-error" role="alert" hidden style="margin-top:12px"></div>
+
+            <div class="m-row between" style="margin-top:12px">
+              <div class="m-row">
+                <button type="submit" class="bt bt-p" id="pw-submit">Đổi mật khẩu</button>
+                <button type="button" class="bt bt-o" id="pw-reset">Nhập lại</button>
+              </div>
+              <span class="hintline">Mật khẩu mẫu ban đầu: <code>Sviet@123</code> · lưu vào bảng <code>users</code> (mock API).</span>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
+      </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_SET_500 — không đồng bộ được cài đặt.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Cài đặt đã áp dụng ngay.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Một số tùy chọn khóa theo vai trò (HS không đổi cấu hình hệ).</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/profile-settings.js" defer></script>
+</body>
+</html>

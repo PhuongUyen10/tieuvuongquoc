@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dựng sơ đồ nhân – quả tương tác bằng SVG: nối các sự kiện lịch sử, giải thích cơ chế và lưu trữ liên kết.">
+  <title>Dựng sơ đồ nhân – quả · SỬ VIỆT · GV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv2/multitask.css">
+  <link rel="stylesheet" href="../css/sv2/teacher-causality-build.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="teacher-causality-build">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="teacher-dashboard.html"><i></i>SỬ VIỆT · GV</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng giáo viên">
+          <a href="teacher-dashboard.html">Tổng quan</a>
+          <a href="admin-program-config.html">Giai đoạn</a>
+          <a href="teacher-event-manage.html">Sự kiện</a>
+          <a href="teacher-timeline-build.html">Dựng trục</a>
+          <a href="teacher-causality-build.html" class="on" aria-current="page">Nhân quả</a>
+          <a href="teacher-assignment.html">Giao &amp; chấm</a>
+        </nav>
+        <a class="m-bell" href="notifications.html" aria-label="Thông báo" style="margin-left:auto">🔔<i></i></a>
+        <a class="m-ava jade" href="profile.html" title="GV Hoàng Thị Hoa">HT</a>
+      </header>
+
+      <div class="m-body">
+        <aside class="m-side" aria-label="Menu giảng dạy">
+          <div class="cap">GIẢNG DẠY</div>
+          <a class="m-menu" href="teacher-dashboard.html">🏠 Tổng quan lớp</a>
+          <a class="m-menu" href="admin-program-config.html">🗂 Giai đoạn</a>
+          <a class="m-menu" href="teacher-event-manage.html">📜 Sự kiện</a>
+          <a class="m-menu" href="teacher-timeline-build.html">🕰 Dựng trục</a>
+          <a class="m-menu on" href="teacher-causality-build.html" aria-current="page">🔗 Dựng nhân quả</a>
+          <a class="m-menu" href="teacher-assignment.html">📤 Giao &amp; chấm</a>
+          <div class="side-card">
+            <b style="color:var(--text)">Chế độ nối quan hệ</b><br>
+            Bấm lần lượt 2 nút trên sơ đồ để chọn nhanh Nguyên nhân → Kết quả.
+          </div>
+        </aside>
+
+        <main class="m-main" id="main" tabindex="-1">
+          <div class="tc-head-row">
+            <div>
+              <h1 class="m-h1">Nối các sự kiện theo quan hệ nhân – quả</h1>
+              <p class="m-sub">Chọn Nguyên nhân và Kết quả khác nhau · giải thích cơ chế ≥ 20 ký tự</p>
+            </div>
+            <div class="tc-actions">
+              <span class="bd b-info" id="cs-mode-badge">Chế độ: nối quan hệ</span>
+              <label class="tc-check-row" style="align-items:center">
+                <input type="checkbox" id="cs-show-arch" class="tc-check">
+                <span>Hiện liên kết đã lưu trữ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="tc-causality-grid">
+            <!-- SVG Graph Canvas -->
+            <section class="mc" aria-labelledby="cs-graph-title">
+              <div class="mc-h">
+                <span id="cs-graph-title">Sơ đồ quan hệ nhân – quả</span>
+                <span class="hint" id="cs-pick-hint">Bấm 1 nút sự kiện để chọn Nguyên nhân</span>
+              </div>
+              <div class="tc-graph-box" id="cs-graph-box"></div>
+              <div id="cs-edge-detail" class="box-info" hidden style="margin-top:10px;font-size:12px"></div>
+              <div class="tc-graph-legend">
+                <span><i class="tc-era-dot" style="background:var(--gold)"></i>Nguyên nhân đang chọn</span>
+                <span><i class="tc-era-dot" style="background:var(--jade)"></i>Kết quả đang chọn</span>
+                <span><i class="tc-era-dot" style="background:var(--primary)"></i>Mũi tên tác động trực tiếp</span>
+                <span><i class="tc-era-dot" style="background:var(--hue)"></i>Điều kiện tiền đề / gián tiếp</span>
+              </div>
+            </section>
+
+            <!-- Create link form + Existing links -->
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <section class="mc" aria-labelledby="cs-form-title">
+                <div class="mc-h">
+                  <span id="cs-form-title">Tạo liên kết</span>
+                  <span class="hint">Kiểm tra trùng &amp; ≥ 20 ký tự</span>
+                </div>
+                <form id="cs-form" novalidate style="display:flex;flex-direction:column;gap:10px">
+                  <div class="fld" id="cs-f-from">
+                    <label for="cs-from">Sự kiện Nguyên nhân <em>*</em></label>
+                    <select class="inp" id="cs-from" required></select>
+                    <span class="err">Vui lòng chọn sự kiện Nguyên nhân.</span>
+                  </div>
+                  <div class="fld" id="cs-f-to">
+                    <label for="cs-to">Sự kiện Kết quả <em>*</em></label>
+                    <select class="inp" id="cs-to" required></select>
+                    <span class="err">Sự kiện Kết quả phải khác Nguyên nhân và chưa trùng liên kết.</span>
+                  </div>
+                  <div class="fld">
+                    <label for="cs-type">Loại quan hệ</label>
+                    <select class="inp" id="cs-type">
+                      <option value="Tác động trực tiếp">Tác động trực tiếp</option>
+                      <option value="Điều kiện tiền đề">Điều kiện tiền đề</option>
+                      <option value="Hệ quả gián tiếp">Hệ quả gián tiếp</option>
+                    </select>
+                  </div>
+                  <div class="fld" id="cs-f-reason">
+                    <label for="cs-reason">Giải thích cơ chế <em>*</em></label>
+                    <textarea class="inp" id="cs-reason" rows="3" placeholder="Vì sao nguyên nhân dẫn đến kết quả? (tối thiểu 20 ký tự)"></textarea>
+                    <div class="m-row between">
+                      <span class="err">Giải thích cơ chế cần ít nhất 20 ký tự.</span>
+                      <span class="vs-char-count" id="cs-char-count">0 / 20 ký tự</span>
+                    </div>
+                  </div>
+                  <button type="submit" class="bt bt-p" id="cs-submit-btn">Tạo liên kết</button>
+                </form>
+              </section>
+
+              <section class="mc" aria-labelledby="cs-list-title">
+                <div class="mc-h">
+                  <span id="cs-list-title">Liên kết hiện có</span>
+                  <span class="bd b-ok" id="cs-count-badge">0 liên kết</span>
+                </div>
+                <div class="tc-link-list" id="cs-list"></div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang đồng bộ dữ liệu từ mock API…</b>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có liên kết nhân – quả nào</div>
+        <div class="d">Bấm thử lại để nạp dữ liệu sơ đồ mẫu.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi tải dữ liệu</span>
+        <b>ERR_LINK_500 — không tải được danh sách liên kết</b>
+        <div data-state-detail>Không kết nối được mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/teacher-store.js" defer></script>
+  <script src="../js/modules/teacher-causality.js" defer></script>
+  <script src="../js/modules/teacher-multitask.js" defer></script>
+</body>
+</html>

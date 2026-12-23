@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý giai đoạn lịch sử, màu thời kỳ, chủ đề hiển thị và ngưỡng huy hiệu — SỬ VIỆT TimeLine.">
+  <title>Cấu hình hệ thống · Quản trị SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="admin-config">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top">
+        <a class="m-brand" href="admin-dashboard.html"><i></i>SỬ VIỆT · ADMIN</a>
+        <button type="button" class="m-burger" data-shell-toggle aria-label="Mở menu điều hướng">☰ Menu</button>
+        <nav class="m-nav" aria-label="Điều hướng quản trị">
+          <a href="admin-dashboard.html">Tổng quan</a>
+          <a href="admin-user-management.html">Tài khoản</a>
+          <a href="admin-dashboard.html#feedbacks">Kiểm duyệt</a>
+          <a href="admin-program-config.html" class="on" aria-current="page">Cấu hình</a>
+        </nav>
+        <div class="m-search" aria-hidden="true">🔎 Tìm nhanh…</div>
+        <a class="m-bell" href="admin-dashboard.html#feedbacks" aria-label="Thông báo và kiểm duyệt phản hồi">🔔<i></i></a>
+        <div class="m-ava hue" title="Quản trị viên" aria-label="Quản trị viên">QT</div>
+      </header>
+
+      <main class="m-main" id="main" tabindex="-1">
+        <h1 class="m-h1">Quản lý giai đoạn lịch sử &amp; chủ đề hiển thị</h1>
+        <div class="m-sub">Cấu hình dùng chung toàn hệ · thay đổi áp dụng ngay cho trục thời gian và sơ đồ · lịch sử thao tác được ghi vào nhật ký kiểm toán.</div>
+
+        <div class="grid g21">
+          <section class="mc" aria-labelledby="cf-list-title">
+            <div class="mc-h">
+              <span id="cf-list-title">Giai đoạn hệ thống <span class="hint" id="cf-count" style="font-weight:500"></span></span>
+              <button type="button" class="bt bt-h bt-xs" id="cf-add">+ Thêm giai đoạn</button>
+            </div>
+            <div class="table-wrap ad-cfg-table">
+              <table class="mt mt-cards">
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="sr-only">Màu</span>Màu</th>
+                    <th scope="col">Giai đoạn</th>
+                    <th scope="col">Khoảng năm</th>
+                    <th scope="col">Mã màu</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="cf-list" aria-live="polite"></tbody>
+              </table>
+            </div>
+            <p class="hintline" style="margin-top:10px">Tạm ẩn = ẩn khỏi công khai nhưng giữ trong cấu hình · Lưu trữ = ẩn mềm có thể khôi phục · Hệ thống chặn khoảng năm chồng lấn giữa các giai đoạn đang hoạt động.</p>
+          </section>
+
+          <section class="mc" aria-labelledby="cf-title">
+            <div class="mc-h"><span id="cf-title">Sửa giai đoạn</span></div>
+            <div id="cf-meta" style="margin-bottom:10px"></div>
+
+            <div class="ad-cfg-form">
+              <div class="fld" id="cf-name-f">
+                <label for="cf-name">Tên giai đoạn <em>*</em></label>
+                <input class="inp" id="cf-name" type="text" maxlength="90" autocomplete="off" aria-describedby="cf-name-err">
+                <span class="err" id="cf-name-err">Tên từ 3–80 ký tự.</span>
+              </div>
+              <div class="grid g2" style="gap:8px">
+                <div class="fld" id="cf-from-f">
+                  <label for="cf-from">Năm bắt đầu <em>*</em></label>
+                  <input class="inp" id="cf-from" type="number" step="1" inputmode="numeric" aria-describedby="cf-from-err">
+                  <span class="err" id="cf-from-err">Khoảng năm chồng lấn giai đoạn khác.</span>
+                </div>
+                <div class="fld" id="cf-to-f">
+                  <label for="cf-to">Năm kết thúc <em>*</em></label>
+                  <input class="inp" id="cf-to" type="number" step="1" inputmode="numeric" aria-describedby="cf-to-err">
+                  <span class="err" id="cf-to-err">Năm kết thúc phải lớn hơn năm bắt đầu.</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label id="cf-colors-label">Màu thời kỳ</label>
+                <div class="chips ad-color-row" id="cf-colors" role="group" aria-labelledby="cf-colors-label"></div>
+              </div>
+
+              <div class="box-error" id="cf-error" role="alert" hidden></div>
+
+              <div class="m-row">
+                <button type="button" class="bt bt-h bt-sm" id="cf-save">Lưu cấu hình</button>
+                <button type="button" class="bt bt-o bt-sm" id="cf-reset">Hoàn tác</button>
+              </div>
+
+              <div class="vs-divider" style="margin:4px 0"></div>
+              <div class="mc-h" style="margin:0"><span>Chủ đề hiển thị</span><span class="hint">Lưu ngay vào config.toggles</span></div>
+
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Hiện chú thích nhân quả trên trục</span>
+                  <button type="button" class="toggle on" id="cf-t1" aria-pressed="true" aria-label="Hiện chú thích nhân quả trên trục"></button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Cho phép Khách xem sơ đồ nhân quả</span>
+                  <button type="button" class="toggle" id="cf-t2" aria-pressed="false" aria-label="Cho phép Khách xem sơ đồ nhân quả"></button>
+                </div>
+              </div>
+              <div class="fld">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <span style="font:700 11.5px var(--font-sans)">Tự ẩn học liệu lưu trữ khỏi công khai</span>
+                  <button type="button" class="toggle on" id="cf-t3" aria-pressed="true" aria-label="Tự ẩn học liệu lưu trữ khỏi công khai"></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="mc" style="margin-top:14px" aria-labelledby="cf-th-title">
+          <div class="mc-h"><span id="cf-th-title">Ngưỡng huy hiệu học tập</span><span class="hint">Lưu vào config.badgeThresholds · dùng để xếp hạng Đồng / Bạc / Vàng</span></div>
+          <div class="ad-thresholds">
+            <div class="fld" id="cf-bronze-f">
+              <label for="cf-bronze">🥉 Huy hiệu Đồng (điểm)</label>
+              <input class="inp" id="cf-bronze" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              <span class="err">Ngưỡng phải là số nguyên từ 1 đến 1000.</span>
+            </div>
+            <div class="fld" id="cf-silver-f">
+              <label for="cf-silver">🥈 Huy hiệu Bạc (điểm)</label>
+              <input class="inp" id="cf-silver" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              <span class="err">Cần Đồng &lt; Bạc &lt; Vàng.</span>
+            </div>
+            <div class="fld" id="cf-gold-f">
+              <label for="cf-gold">🥇 Huy hiệu Vàng (điểm)</label>
+              <input class="inp" id="cf-gold" type="number" min="1" max="1000" step="1" inputmode="numeric">
+              <span class="err">Ngưỡng phải là số nguyên từ 1 đến 1000.</span>
+            </div>
+          </div>
+          <div class="ad-badge-preview" id="cf-th-preview" aria-live="polite"></div>
+          <div class="m-row" style="margin-top:12px">
+            <button type="button" class="bt bt-h bt-sm" id="cf-th-save">Lưu ngưỡng</button>
+            <span class="hintline">Điều kiện hợp lệ: Đồng &lt; Bạc &lt; Vàng, mỗi ngưỡng trong khoảng 1–1000.</span>
+          </div>
+        </section>
+
+        <p class="hintline" style="text-align:center;margin-top:16px">Mọi thay đổi lưu vào <code>db.json</code> ↔ LocalStorage và được ghi vào nhật ký kiểm toán · Demo trạng thái: <code>?state=error</code> / <code>?state=empty</code>.</p>
+      </main>
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã hủy / Lưu trữ:</b> Thời kỳ / chủ đề đã lưu trữ bị ẩn khỏi bộ lọc và trục thời gian; có thể khôi phục bất cứ lúc nào.</div>
+        <div class="mc">
+          <div class="mc-h">Phiên bản cấu hình giai đoạn đã lưu trữ<span class="bd b-arch">Đã hủy / Lưu trữ</span></div>
+          <div class="table-wrap">
+            <table class="mt"><tbody>
+              <tr><td style="width:230px;font-weight:700">Phiên bản</td><td>Cấu hình v2.3 — 15/12/2026</td></tr>
+              <tr><td style="width:230px;font-weight:700">Thay đổi chính</td><td>Ẩn giai đoạn “Pháp thuộc”, đổi màu chủ đề Trung đại</td></tr>
+              <tr><td style="width:230px;font-weight:700">Người lưu trữ</td><td>Quản trị viên · QT</td></tr>
+              <tr><td style="width:230px;font-weight:700">Hiển thị</td><td>Không áp dụng cho trục thời gian công khai</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="m-row">
+          <button type="button" class="bt bt-p bt-sm" data-toast="Đã khôi phục cấu hình v2.3 (mock).">Khôi phục phiên bản này</button>
+          <button type="button" class="bt bt-o bt-sm" data-toast="v2.3 khác v2.4 ở 2 mục giai đoạn (mock).">So sánh với hiện tại</button>
+        </div>
+      </section>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:32%;height:20px"></div>
+        <div class="skel" style="width:70%;height:26px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;margin-top:12px"></div>
+        <div class="skel" style="width:86%;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:64px;margin-top:14px"></div>
+      </div>
+      <div class="hintline">Đang đồng bộ dữ liệu từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bản ghi nào trên màn hình này.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_CFG_500 — không tải được cấu hình hệ thống.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Cấu hình đã lưu và áp dụng ngay toàn hệ.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Nút Lưu mờ khi khoảng năm chồng lấn.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/modules/admin-config.js" defer></script>
+</body>
+</html>

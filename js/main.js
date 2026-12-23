@@ -106,6 +106,10 @@
       });
     }
     if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+    var sideCloses = document.querySelectorAll('[data-st-side-close]');
+    Array.prototype.forEach.call(sideCloses, function (btn) {
+      btn.addEventListener('click', function () { setDrawer(false); });
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && body.classList.contains('st-nav-open')) setDrawer(false);
     });

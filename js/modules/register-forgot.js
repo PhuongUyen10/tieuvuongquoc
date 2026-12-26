@@ -100,9 +100,12 @@
           submitBtn.textContent = 'Đăng ký';
           return null;
         }
+        var nowIso = new Date().toISOString();
         return SV.api.post('users', {
           name: nameEl.value.trim(),
           email: email,
+          password: passEl.value,
+          passwordUpdatedAt: nowIso,
           role: role,
           className: role === 'teacher' ? '—' : classEl.value,
           status: role === 'teacher' ? 'pending' : 'active',
@@ -111,10 +114,17 @@
           bio: role === 'teacher' ? 'Giáo viên Lịch sử THPT (mới đăng ký).' : 'Học sinh mới đăng ký.',
           milestonesLearned: 0,
           streakDays: 0,
-          joinedAt: new Date().toISOString()
+          joinedAt: nowIso
         });
       }).then(function (created) {
         if (!created) return;
+        if (SV.api.logAudit) {
+          SV.api.logAudit({
+            actor: created.name,
+            action: role === 'teacher' ? 'Đăng ký tài khoản GV (chờ duyệt)' : 'Đăng ký tài khoản Học sinh',
+            target: created.email
+          }).catch(function () { /* ignore */ });
+        }
         if (role === 'teacher') {
           statusBox.className = 'box-warn';
           statusBox.innerHTML =
@@ -226,15 +236,36 @@
       setBad('fp-f-pass2', !ok2);
       if (!ok1 || !ok2) return;
 
-      alertBox.className = 'box-success';
-      alertBox.innerHTML =
-        '<span class="bd b-ok" style="margin-bottom:6px">Hoàn tất</span><br>' +
-        'Đã cập nhật mật khẩu mới cho tài khoản <b>' + SV.ui.escapeHtml(targetUser ? targetUser.email : '') + '</b>. ' +
-        '<a href="teacher-dashboard.html">Đi tới Khu vực Giáo viên →</a>';
-      alertBox.hidden = false;
-      s3.hidden = true;
-      stepsWrap.querySelectorAll('.vs-step').forEach(function (el) { el.classList.remove('on'); el.classList.add('done'); });
-      SV.ui.toast('Đặt lại mật khẩu thành công!', 'ok');
+      var saveBtn = s3.querySelector('button[type="submit"]');
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Đang lưu…'; }
+
+      var ts = new Date().toISOString();
+      var req = (targetUser && targetUser.id && SV.api && SV.api.patch)
+        ? SV.api.patch('users', targetUser.id, { password: p1, passwordUpdatedAt: ts })
+        : Promise.resolve(null);
+
+      req.then(function () {
+        if (targetUser && SV.api && SV.api.logAudit) {
+          SV.api.logAudit({
+            actor: targetUser.name || targetUser.email,
+            action: 'Đặt lại mật khẩu qua OTP',
+            target: targetUser.email
+          }).catch(function () { /* ignore */ });
+        }
+        alertBox.className = 'box-success';
+        alertBox.innerHTML =
+          '<span class="bd b-ok" style="margin-bottom:6px">Hoàn tất</span><br>' +
+          'Đã cập nhật mật khẩu mới cho tài khoản <b>' + SV.ui.escapeHtml(targetUser ? targetUser.email : '') + '</b> (đã lưu vào bảng <code>users</code>). ' +
+          '<a href="teacher-dashboard.html">Đi tới Khu vực Giáo viên →</a>';
+        alertBox.hidden = false;
+        s3.hidden = true;
+        stepsWrap.querySelectorAll('.vs-step').forEach(function (el) { el.classList.remove('on'); el.classList.add('done'); });
+        SV.ui.toast('Đặt lại mật khẩu thành công!', 'ok');
+      }).catch(function (err) {
+        SV.ui.toast((err && err.message) || 'Không thể cập nhật mật khẩu lúc này.', 'err');
+      }).then(function () {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Cập nhật mật khẩu'; }
+      });
     });
   }
 

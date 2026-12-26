@@ -283,11 +283,17 @@
       } else if (act === 'archive') {
         item.status = 'archived';
         SV2.save(store);
+        if (SV.api.logAudit) {
+          SV.api.logAudit({ actor: 'GV Hoàng Thị Hoa', action: 'Lưu trữ sự kiện', target: item.name }).catch(function () { /* ignore */ });
+        }
         render();
         SV.ui.toast('Đã lưu trữ sự kiện “' + item.name + '”.', 'warn');
       } else if (act === 'restore') {
         item.status = 'active';
         SV2.save(store);
+        if (SV.api.logAudit) {
+          SV.api.logAudit({ actor: 'GV Hoàng Thị Hoa', action: 'Khôi phục sự kiện', target: item.name }).catch(function () { /* ignore */ });
+        }
         render();
         SV.ui.toast('Đã khôi phục sự kiện “' + item.name + '”.', 'ok');
       } else if (act === 'delete') {
@@ -299,6 +305,9 @@
           if (!ok) return;
           store.events = store.events.filter(function (e) { return e.id !== id; });
           SV2.save(store);
+          if (SV.api.logAudit) {
+            SV.api.logAudit({ actor: 'GV Hoàng Thị Hoa', action: 'Xóa sự kiện', target: item.name }).catch(function () { /* ignore */ });
+          }
           render();
           SV.ui.toast('Đã xóa sự kiện.', 'warn');
         });
@@ -325,6 +334,9 @@
         var existing = store.events.find(function (e) { return e.id === id; });
         if (existing) Object.assign(existing, payload);
         SV2.save(store);
+        if (SV.api.logAudit) {
+          SV.api.logAudit({ actor: 'GV Hoàng Thị Hoa', action: 'Cập nhật sự kiện', target: payload.name }).catch(function () { /* ignore */ });
+        }
         render();
         resetForm();
         SV.ui.toast('Đã cập nhật sự kiện.', 'ok');
@@ -336,6 +348,9 @@
           status: 'pending'
         }, payload));
         SV2.save(store);
+        if (SV.api.logAudit) {
+          SV.api.logAudit({ actor: 'GV Hoàng Thị Hoa', action: 'Thêm sự kiện mới (chờ duyệt)', target: payload.name }).catch(function () { /* ignore */ });
+        }
         render();
         resetForm();
         SV.ui.toast('Thành công: Sự kiện đã lưu vào kho ở trạng thái Đang chờ duyệt.', 'ok');

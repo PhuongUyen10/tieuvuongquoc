@@ -236,7 +236,13 @@
       }
       store.timeline.status = 'published';
       SV2.save(store);
-      SV.api.logAudit('GV Hoàng Thị Hoa', 'Công khai trục thời gian', store.timeline.title + ' (' + store.timeline.milestones.length + ' mốc)');
+      if (SV.api.logAudit) {
+        SV.api.logAudit({
+          actor: 'GV Hoàng Thị Hoa',
+          action: 'Công khai trục thời gian',
+          target: store.timeline.title + ' (' + store.timeline.milestones.length + ' mốc)'
+        }).catch(function () { /* ignore */ });
+      }
       render();
       SV.ui.toast('Thành công: Trục thời gian đã công khai cho Học sinh!', 'ok');
     });

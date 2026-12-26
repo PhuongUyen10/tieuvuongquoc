@@ -137,6 +137,37 @@
         <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Trục thời gian “Học kỳ I · Lớp 10A1” đã được lưu thứ tự niên đại và công khai cho Học sinh.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Nút Công khai bị khóa khi trục chưa có mốc nào hoặc thứ tự các mốc đang sai niên đại.</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Công khai trục (đã khóa)</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ duyệt:</b> Trục thời gian đang chờ tổ bộ môn / Admin kiểm duyệt nội dung mốc trước khi bật công khai.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> Trục thời gian bị trả về do thứ tự mốc chưa đúng niên đại hoặc thiếu ghi chú giảng dạy cho mốc trọng tâm.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành (Đã công khai):</b> Trục gồm 4 mốc chuẩn niên đại (905 → 968 → 1009 → 1225) đang hiển thị cho lớp 10A1.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Bản trục thời gian học kỳ trước đã được lưu trữ để đối chiếu giáo án, không hiển thị trên lớp hiện tại.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trình dựng trục</button></div>
+      </section>
+    </div>
   </div>
 
   <!-- Modal xem thử phía HS -->

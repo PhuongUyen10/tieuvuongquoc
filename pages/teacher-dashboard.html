@@ -147,6 +147,41 @@
         </div>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Đã đồng bộ dữ liệu tổng quan 3 lớp (10A1, 10A2, 11A1), phổ điểm quiz tuần và hoạt động học sinh từ mock API.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa (chỉ xem):</b> Hệ thống đang tạm khóa thao tác cập nhật để bảo trì đồng bộ số liệu lớp học.</div>
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Nút đặt lại dữ liệu và thao tác ghi tạm thời bị vô hiệu hóa.</p>
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Thao tác bị khóa</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ:</b> 3 bài tự luận của học sinh lớp 10A1 &amp; 10A2 đang chờ Giáo viên chấm điểm — quá hạn 2 ngày sẽ tự nhắc.</div>
+        <div class="m-row">
+          <a class="bt bt-j bt-sm" href="teacher-assignment.html">Đi tới hàng đợi chấm →</a>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button>
+        </div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> 1 bài nộp bị trả lại yêu cầu học sinh bổ sung mốc thời gian &amp; dẫn chứng trước khi chấm điểm cuối.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> Toàn bộ bài tự luận tuần đã được chấm xong và đồng bộ điểm trung bình sang bảng thống kê khối.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Báo cáo tổng kết học kỳ trước đã chuyển kho lưu trữ (chỉ xem lại số liệu, không chỉnh sửa).</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao diện chính</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

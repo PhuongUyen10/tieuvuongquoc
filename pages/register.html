@@ -114,6 +114,60 @@
         </section>
       </main>
     </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc" style="text-align:center;padding:26px">
+        <div class="spinner" style="margin-bottom:12px"></div>
+        <b style="font-size:14px">Đang tải biểu mẫu đăng ký tài khoản…</b>
+      </div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <span class="bd b-empty">Rỗng</span>
+        <div class="t">Chưa có danh sách lớp học để đăng ký</div>
+        <div class="d">Bấm thử lại để đồng bộ cấu hình lớp từ mock API.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <span class="bd b-err">Lỗi kết nối</span>
+        <b>ERR_REG_503 — không thể gửi yêu cầu đăng ký</b>
+        <div data-state-detail>Không kết nối được mock API tài khoản.</div>
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Tài khoản Học sinh đã được tạo, lưu mật khẩu vào bảng <code>users</code> và sẵn sàng vào học ngay.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Nút Đăng ký tạm khóa khi người dùng chưa tích đồng ý điều khoản hoặc đang chờ hệ thống xử lý.</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Đăng ký (đã khóa)</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ duyệt:</b> Tài khoản Giáo viên vừa đăng ký đã chuyển sang hàng đợi Quản trị viên xét duyệt trước khi cấp quyền giảng dạy.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> Hồ sơ đăng ký Giáo viên bị từ chối do thiếu minh chứng công tác hoặc email đã tồn tại trong hệ thống.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> Tài khoản đã được kích hoạt hoàn chỉnh (Active) và ghi vết vào nhật ký kiểm toán.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Tài khoản cũ đã đóng và chuyển kho lưu trữ; không thể đăng ký trùng email đã lưu trữ.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại biểu mẫu đăng ký</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

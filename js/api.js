@@ -316,7 +316,7 @@
   function forcedState() {
     var fromUrl = null;
     try { fromUrl = new URLSearchParams(location.search).get('state'); } catch (e) { /* ignore */ }
-    if (fromUrl) return fromUrl;
+    if (fromUrl) return String(fromUrl).trim().toLowerCase();
     try { return localStorage.getItem('sviet_force_state') || null; } catch (e) { return null; }
   }
 
@@ -430,6 +430,7 @@
   function setViewState(root, state, detail) {
     if (!root) return;
     root.dataset.state = state;
+    if (state !== 'biz') root.removeAttribute('data-biz');
     root.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
     if (detail) {
       var el = root.querySelector('[data-state-detail]');
@@ -437,12 +438,21 @@
     }
   }
 
+  var BIZ_STATES = ['pending', 'rejected', 'completed', 'archived'];
+
   function runView(root, loader, opts) {
     opts = opts || {};
     if (!root) return Promise.resolve();
     setViewState(root, 'loading');
     root.querySelectorAll('[data-retry]').forEach(function (btn) {
       btn.onclick = function (ev) { ev.preventDefault(); retry(); };
+    });
+    root.querySelectorAll('[data-local-backup]').forEach(function (btn) {
+      btn.onclick = function (ev) {
+        ev.preventDefault();
+        toast('Đã mở bản lưu cục bộ (mock).', '', 2200);
+        retry();
+      };
     });
     function retry() {
       try { localStorage.removeItem('sviet_force_state'); } catch (e) { /* ignore */ }
@@ -455,13 +465,24 @@
       } catch (e) { /* ignore */ }
       runView(root, loader, opts);
     }
+    if (forcedState() === 'loading') return Promise.resolve();
     return new Promise(function (resolve) { requestAnimationFrame(function () { setTimeout(resolve, 30); }); })
       .then(function () {
         var forced = forcedState();
+        if (forced === 'loading') return null;
         if (forced === 'error') {
           throw new ApiError(opts.errorDetail || 'Không thể tải dữ liệu. Vui lòng kiểm tra kết nối và thử lại.');
         }
         return loader().then(function (data) {
+          if (forced === 'success' || forced === 'disabled') {
+            setViewState(root, forced);
+            return data;
+          }
+          if (BIZ_STATES.indexOf(forced) !== -1 && root.querySelector('.layer-biz [data-biz="' + forced + '"]')) {
+            root.dataset.biz = forced;
+            setViewState(root, 'biz');
+            return data;
+          }
           if (forced === 'empty' || (typeof opts.isEmpty === 'function' && opts.isEmpty(data))) {
             setViewState(root, 'empty');
             if (typeof opts.onEmpty === 'function') opts.onEmpty(data);
@@ -523,6 +544,12 @@
       });
     });
     document.addEventListener('click', function (ev) {
+      var toastEl = ev.target.closest('[data-toast]');
+      if (toastEl) {
+        ev.preventDefault();
+        toast(toastEl.getAttribute('data-toast'), '', 2200);
+        return;
+      }
       if (!nav || !nav.classList.contains('open')) return;
       if (nav.contains(ev.target) || ev.target.closest('[data-shell-toggle]')) return;
       closeNav();
@@ -563,6 +590,54 @@
     });
   }
 
+  function collapseRows(table, opts) {
+    if (!table) return;
+    opts = opts || {};
+    var limit = Math.max(1, Number(opts.limit) || 4);
+    var body = table.tBodies && table.tBodies[0];
+    if (!body) return;
+    var wrap = table.closest('.table-wrap') || table.parentElement;
+    if (!wrap) return;
+
+    var old = wrap.querySelector('.table-more');
+    if (old) old.remove();
+    table.classList.remove('mt-collapsible', 'is-collapsed');
+
+    var rows = Array.prototype.slice.call(body.rows).filter(function (row) {
+      return !row.classList.contains('ad-empty-row');
+    });
+    rows.forEach(function (row) { row.classList.remove('mt-row-hidden'); });
+    if (rows.length <= limit) return;
+
+    table.classList.add('mt-collapsible', 'is-collapsed');
+    rows.slice(limit).forEach(function (row) { row.classList.add('mt-row-hidden'); });
+
+    if (!table.id) table.id = 'mt-table-' + Math.random().toString(36).slice(2, 7);
+    var more = document.createElement('div');
+    more.className = 'table-more';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bt bt-o bt-sm table-more-btn';
+    btn.setAttribute('aria-controls', table.id);
+    more.appendChild(btn);
+    wrap.appendChild(more);
+
+    function sync() {
+      var expanded = !table.classList.contains('is-collapsed');
+      btn.textContent = expanded ? 'Thu gọn' : ('Xem thêm ' + (rows.length - limit) + ' mục');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var collapsed = table.classList.toggle('is-collapsed');
+      sync();
+      if (collapsed) {
+        var top = table.getBoundingClientRect().top + window.pageYOffset - 12;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+    sync();
+  }
+
   var ui = {
     toast: toast,
     escapeHtml: escapeHtml,
@@ -575,6 +650,7 @@
     debounce: debounce,
     setViewState: setViewState,
     runView: runView,
+    collapseRows: collapseRows,
     getPrefs: getPrefs,
     savePrefs: savePrefs,
     applyPrefs: applyPrefs,

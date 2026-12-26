@@ -155,6 +155,37 @@
         <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Liên kết nhân – quả mới đã được vẽ mũi tên lên sơ đồ SVG, ghi nhật ký kiểm toán và đẩy thông báo tới lớp.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Nút Thêm liên kết tạm khóa khi chưa chọn đủ Nguyên nhân → Kết quả hoặc giải thích ngắn hơn 20 ký tự.</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Thêm liên kết (đã khóa)</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ duyệt:</b> Liên kết nhân – quả mới đề xuất đang chờ kiểm duyệt nội dung trước khi hiển thị công khai.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> Không thể lưu liên kết vì Nguyên nhân trùng Kết quả hoặc cặp liên kết đã tồn tại trên sơ đồ.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> Sơ đồ nhân – quả đã hoàn thiện 9 liên kết hoạt động xuyên suốt các thời kỳ lịch sử Việt Nam.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Liên kết cũ (Dời đô về Thăng Long → Thành nhà Hồ) đã lưu trữ mềm để đối chiếu, ẩn khỏi sơ đồ Học sinh.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại sơ đồ nhân – quả</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

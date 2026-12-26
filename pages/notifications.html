@@ -85,6 +85,37 @@
         <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Đã đánh dấu toàn bộ thông báo là đã đọc và đồng bộ trạng thái xuống bộ nhớ cục bộ.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trung tâm thông báo</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Nút “Đánh dấu tất cả đã đọc” đang bị khóa vì tất cả thông báo hiện đã được đọc hết.</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Đánh dấu tất cả đã đọc</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trung tâm thông báo</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ xem:</b> Bạn có 3 thông báo mới chưa đọc (điểm chấm tự luận, hạn nộp bài, liên kết nhân – quả mới).</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Xem danh sách thông báo</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối (Thông báo trả bài):</b> Giáo viên yêu cầu chỉnh sửa và nộp lại bài tự luận trước hạn chót 23:59.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trung tâm thông báo</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> Toàn bộ thông báo điểm chấm và nhắc hạn trong tuần đã được đọc và xử lý xong.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trung tâm thông báo</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Các thông báo học kỳ trước (VD: bài Khởi nghĩa Lam Sơn hết hạn) đã chuyển lưu trữ lịch sử.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại trung tâm thông báo</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

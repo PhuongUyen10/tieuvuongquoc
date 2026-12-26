@@ -44,8 +44,35 @@
         : 'Học sinh: đăng ký xong vào học ngay.';
       classField.style.opacity = isTeacher ? '.6' : '1';
       classEl.disabled = isTeacher;
+      document.querySelectorAll('[data-role-pick]').forEach(function (card) {
+        var on = card.dataset.rolePick === roleEl.value;
+        card.classList.toggle('on', on);
+        card.setAttribute('aria-checked', String(on));
+      });
     }
     roleEl.addEventListener('change', updateRoleUI);
+    document.querySelectorAll('[data-role-pick]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        roleEl.value = card.dataset.rolePick;
+        updateRoleUI();
+      });
+    });
+    document.querySelectorAll('[data-reg-fill]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isTeacher = btn.dataset.regFill === 'teacher';
+        var tag = String(Date.now()).slice(-4);
+        roleEl.value = isTeacher ? 'teacher' : 'student';
+        nameEl.value = isTeacher ? 'Trần Minh Khôi (GV)' : 'Phạm Bảo Ngọc';
+        emailEl.value = (isTeacher ? 'gv.khoi.' : 'baongoc.') + tag + '@sviet.vn';
+        passEl.value = 'Sviet2026';
+        pass2El.value = 'Sviet2026';
+        if (!isTeacher) classEl.value = '10A1';
+        agreeEl.checked = true;
+        updateRoleUI();
+        validateAll();
+        SV.ui.toast('Đã điền nhanh dữ liệu mẫu ' + (isTeacher ? 'Giáo viên (chờ duyệt)' : 'Học sinh') + '.', 'ok');
+      });
+    });
     updateRoleUI();
 
     function validateAll() {
@@ -178,6 +205,17 @@
         el.classList.toggle('done', n < step);
       });
     }
+
+    document.querySelectorAll('[data-fp-fill]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var inp = document.getElementById('fp-email');
+        if (!inp) return;
+        inp.value = btn.dataset.fpFill || '';
+        setBad('fp-f-email', false);
+        inp.focus();
+        SV.ui.toast('Đã điền nhanh email mẫu ' + inp.value + '.', 'ok');
+      });
+    });
 
     s1.addEventListener('submit', function (ev) {
       ev.preventDefault();

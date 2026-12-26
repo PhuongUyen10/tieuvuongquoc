@@ -88,9 +88,13 @@
     } else {
       listEl.innerHTML = list.map(function (m, idx) {
         var sel = idx === selectedIdx ? ' selected' : '';
+        var evObj = store.events.find(function (e) { return e.id === m.eventId; }) || { id: m.eventId, code: String(idx + 1), startYear: m.year, endYear: m.year };
+        var thumb = SV2.eventThumb(evObj);
+        var fb = SV2.eventFallbackSvg ? SV2.eventFallbackSvg(evObj) : thumb;
         return (
           '<div class="tc-tl-item' + sel + '" draggable="true" data-idx="' + idx + '">' +
             '<span class="tc-drag-handle" aria-hidden="true" title="Kéo để sắp xếp">≡</span>' +
+            '<img class="tc-tl-thumb" src="' + SV.ui.escapeHtml(thumb) + '" data-fb="' + SV.ui.escapeHtml(fb) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy">' +
             '<span class="tc-year-pill">' + SV.ui.escapeHtml(SV2.formatYear(m.year)) + '</span>' +
             '<div class="tc-tl-title">' +
               SV.ui.escapeHtml(m.label) +
@@ -218,8 +222,16 @@
       var track = document.getElementById('tl-preview-track');
       var list = store.timeline.milestones;
       track.innerHTML = list.length
-        ? list.map(function (m) {
-            return '<div class="tc-preview-node"><div class="yr">' + SV.ui.escapeHtml(SV2.formatYear(m.year)) + '</div><div class="nm">' + SV.ui.escapeHtml(m.label) + '</div><div class="nt">' + SV.ui.escapeHtml(m.note || 'Chưa có ghi chú giảng dạy.') + '</div></div>';
+        ? list.map(function (m, idx) {
+            var evObj = store.events.find(function (e) { return e.id === m.eventId; }) || { id: m.eventId, code: String(idx + 1), startYear: m.year, endYear: m.year };
+            var thumb = SV2.eventThumb(evObj);
+            var fb = SV2.eventFallbackSvg ? SV2.eventFallbackSvg(evObj) : thumb;
+            return '<div class="tc-preview-node">' +
+              '<img class="tc-preview-img" src="' + SV.ui.escapeHtml(thumb) + '" data-fb="' + SV.ui.escapeHtml(fb) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="' + SV.ui.escapeHtml(m.label) + '">' +
+              '<div class="yr">' + SV.ui.escapeHtml(SV2.formatYear(m.year)) + '</div>' +
+              '<div class="nm">' + SV.ui.escapeHtml(m.label) + '</div>' +
+              '<div class="nt">' + SV.ui.escapeHtml(m.note || 'Chưa có ghi chú giảng dạy.') + '</div>' +
+            '</div>';
           }).join('')
         : '<div class="box-empty" style="width:100%"><div class="t">Trục chưa có mốc nào để xem trước.</div></div>';
       try { dlg.showModal(); } catch (e) { /* fallback */ }

@@ -106,11 +106,18 @@
 
     PAGES.forEach(function (p) { push(p.group, p); });
 
-    // Demo state shortcuts for current page
+    // Demo state shortcuts for current page (all 9 states)
     var base = location.pathname.split('/').pop() || 'teacher-dashboard.html';
-    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '✅', title: 'Màn chính (Ready)', url: base, sub: 'Tắt chế độ demo lỗi/rỗng' });
-    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '📭', title: 'Xem trạng thái Rỗng (?state=empty)', url: base + '?state=empty', sub: 'Demo màn Rỗng' });
-    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '⚠️', title: 'Xem trạng thái Lỗi (?state=error)', url: base + '?state=error', sub: 'Demo màn Lỗi API' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '✅', title: 'Màn chính (Ready)', url: base, sub: 'Tắt chế độ demo' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '⏳', title: 'Đang tải (?state=loading)', url: base + '?state=loading', sub: 'Demo màn Đang tải' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '📭', title: 'Rỗng (?state=empty)', url: base + '?state=empty', sub: 'Demo màn Rỗng' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '⚠️', title: 'Lỗi API (?state=error)', url: base + '?state=error', sub: 'Demo màn Lỗi API' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '🎉', title: 'Thành công (?state=success)', url: base + '?state=success', sub: 'Demo màn Thành công' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '🔒', title: 'Vô hiệu hóa (?state=disabled)', url: base + '?state=disabled', sub: 'Demo màn Vô hiệu hóa' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '🟡', title: 'Đang chờ (?state=pending)', url: base + '?state=pending', sub: 'Demo màn Đang chờ' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '❌', title: 'Bị từ chối (?state=rejected)', url: base + '?state=rejected', sub: 'Demo màn Bị từ chối' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '✔', title: 'Hoàn thành (?state=completed)', url: base + '?state=completed', sub: 'Demo màn Hoàn thành' });
+    push('Chuyển trạng thái demo (trang hiện tại)', { icon: '📦', title: 'Đã lưu trữ (?state=archived)', url: base + '?state=archived', sub: 'Demo màn Đã lưu trữ' });
 
     // Quick jump to events (into timeline or causality)
     (store.events || []).filter(function (e) { return e.status === 'active'; }).slice(0, 12).forEach(function (e) {
@@ -286,7 +293,265 @@
     backdropEl.classList.toggle('open', next);
   }
 
-  /* ---------- 5. Mount floating dock & keyboard shortcut ---------- */
+  /* ---------- 5. Topbar Theme Toggle & Session Sync ---------- */
+  var THEMES = [
+    { id: 'paper', icon: '📜', label: 'Giấy sử' },
+    { id: 'light', icon: '☀️', label: 'Sáng' },
+    { id: 'dark', icon: '🌙', label: 'Tối' }
+  ];
+
+  function mountTopbarExtras() {
+    var topbar = document.querySelector('.m-top');
+    if (!topbar || topbar.querySelector('.tc-top-tools')) return;
+
+    var tools = document.createElement('div');
+    tools.className = 'tc-top-tools';
+
+    var themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'tc-theme-btn';
+    themeBtn.id = 'tc-theme-toggle';
+
+    function renderThemeBtn() {
+      var cur = document.documentElement.dataset.theme || 'paper';
+      var item = THEMES.find(function (t) { return t.id === cur; }) || THEMES[0];
+      themeBtn.innerHTML = '<span aria-hidden="true">' + item.icon + '</span><span class="tc-theme-label">' + item.label + '</span>';
+      themeBtn.title = 'Đổi giao diện (Giấy sử liệu / Sáng / Tối)';
+      themeBtn.setAttribute('aria-label', 'Đổi giao diện, hiện tại: ' + item.label);
+    }
+    themeBtn.addEventListener('click', function () {
+      var cur = document.documentElement.dataset.theme || 'paper';
+      var idx = THEMES.findIndex(function (t) { return t.id === cur; });
+      var next = THEMES[(idx + 1) % THEMES.length].id;
+      if (window.SV && SV.ui && SV.ui.savePrefs) {
+        SV.ui.savePrefs({ theme: next });
+      } else {
+        document.documentElement.dataset.theme = next;
+      }
+      renderThemeBtn();
+      if (window.SV && SV.ui) {
+        var lbl = THEMES.find(function (t) { return t.id === next; }).label;
+        SV.ui.toast('Đã chuyển sang giao diện ' + lbl + '.', 'ok');
+      }
+    });
+    renderThemeBtn();
+    tools.appendChild(themeBtn);
+
+    // Sync session from SV1 login.html (sviet_session_v1) if logged in
+    try {
+      var sess = JSON.parse(localStorage.getItem('sviet_session_v1') || 'null');
+      if (sess && sess.name) {
+        var ava = topbar.querySelector('.m-ava');
+        if (ava) {
+          ava.textContent = (window.SV && SV.ui && SV.ui.initials) ? SV.ui.initials(sess.name) : sess.name.slice(0, 2).toUpperCase();
+          ava.title = sess.name + ' (' + (sess.role || 'teacher') + ')';
+        }
+        var outBtn = document.createElement('button');
+        outBtn.type = 'button';
+        outBtn.className = 'tc-logout-btn';
+        outBtn.textContent = 'Đăng xuất';
+        outBtn.title = 'Đăng xuất phiên ' + sess.name;
+        outBtn.addEventListener('click', function () {
+          try { localStorage.removeItem('sviet_session_v1'); } catch (e) { /* ignore */ }
+          if (window.SV && SV.ui) SV.ui.toast('Đã đăng xuất phiên hiện tại.', 'warn');
+          setTimeout(function () { location.href = 'login.html'; }, 350);
+        });
+        tools.appendChild(outBtn);
+      }
+    } catch (e) { /* ignore */ }
+
+    var avaEl = topbar.querySelector('.m-ava');
+    if (avaEl) topbar.insertBefore(tools, avaEl);
+    else topbar.appendChild(tools);
+  }
+
+  /* ---------- 6. Floating ● DEMO 9-State & Latency Panel ---------- */
+  var DEMO_STATES = [
+    { id: 'ready', label: '✅ Bình thường' },
+    { id: 'loading', label: '⏳ Đang tải' },
+    { id: 'empty', label: '📭 Rỗng' },
+    { id: 'error', label: '⚠️ Lỗi API' },
+    { id: 'success', label: '🎉 Thành công' },
+    { id: 'disabled', label: '🔒 Vô hiệu hóa' },
+    { id: 'pending', label: '🟡 Đang chờ' },
+    { id: 'rejected', label: '❌ Bị từ chối' },
+    { id: 'completed', label: '✔ Hoàn thành' },
+    { id: 'archived', label: '📦 Đã lưu trữ' }
+  ];
+  var BIZ_SET = { pending: 1, rejected: 1, completed: 1, archived: 1 };
+
+  function applyDemoState(stateId) {
+    var app = document.getElementById('app');
+    if (!app) return;
+    if (stateId === 'ready') {
+      app.removeAttribute('data-biz');
+      app.dataset.state = 'ready';
+      app.setAttribute('aria-busy', 'false');
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('state')) {
+          u.searchParams.delete('state');
+          history.replaceState(null, '', u.toString());
+        }
+      } catch (e) { /* ignore */ }
+      return;
+    }
+    if (BIZ_SET[stateId]) {
+      app.dataset.biz = stateId;
+      app.dataset.state = 'biz';
+      app.setAttribute('aria-busy', 'false');
+    } else {
+      app.removeAttribute('data-biz');
+      app.dataset.state = stateId;
+      app.setAttribute('aria-busy', stateId === 'loading' ? 'true' : 'false');
+    }
+    app.querySelectorAll('[data-retry]').forEach(function (btn) {
+      btn.onclick = function (ev) {
+        ev.preventDefault();
+        applyDemoState('ready');
+        syncDemoChips('ready');
+      };
+    });
+  }
+
+  var demoPopEl = null;
+  function syncDemoChips(activeId) {
+    if (!demoPopEl) return;
+    demoPopEl.querySelectorAll('[data-demo-state]').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.demoState === activeId);
+    });
+  }
+
+  function mountDemoWidget() {
+    var savedLatency = '';
+    try {
+      savedLatency = localStorage.getItem('sviet_sv2_demo_latency') || '';
+      if (savedLatency !== '' && window.SV && SV.config) {
+        SV.config.latency = Math.max(0, Number(savedLatency));
+      }
+    } catch (e) { /* ignore */ }
+
+    var wrap = document.createElement('div');
+    wrap.className = 'tc-demo-wrap';
+    wrap.innerHTML =
+      '<div class="tc-demo-pop" id="tc-demo-pop" hidden role="region" aria-label="Bảng điều khiển Demo SV2">' +
+        '<div class="tc-demo-head"><b>Bảng điều khiển DEMO (SV2)</b><button type="button" class="ad-modal-close" id="tc-demo-close" aria-label="Đóng">✕</button></div>' +
+        '<div>' +
+          '<div class="tc-demo-sec-t">Mô phỏng 9 trạng thái (1 click)</div>' +
+          '<div class="tc-demo-states">' +
+            DEMO_STATES.map(function (st) {
+              return '<button type="button" class="tc-demo-chip" data-demo-state="' + st.id + '">' + st.label + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="tc-demo-sec-t">Độ trễ Loading &amp; Dữ liệu</div>' +
+          '<div class="tc-demo-row">' +
+            '<label for="tc-demo-lat" style="font-size:12px;color:var(--muted)">Độ trễ API</label>' +
+            '<select class="inp" id="tc-demo-lat">' +
+              '<option value="">Mặc định (180 ms)</option>' +
+              '<option value="0">0 ms (tức thì)</option>' +
+              '<option value="800">800 ms</option>' +
+              '<option value="1500">1500 ms</option>' +
+              '<option value="3000">3000 ms (quay OBS)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="m-row" style="margin-top:8px">' +
+            '<button type="button" class="bt bt-o bt-xs" id="tc-demo-reset" style="width:100%;justify-content:center">↺ Nạp lại dữ liệu mẫu LocalStorage</button>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="tc-demo-sec-t">Chuyển nhanh khu vực</div>' +
+          '<div class="tc-demo-roles">' +
+            '<a href="index.html">🏛 Khách</a>' +
+            '<a href="student-dashboard.html">🎓 Học sinh</a>' +
+            '<a href="teacher-dashboard.html">👩‍🏫 Giáo viên</a>' +
+            '<a href="admin-dashboard.html">🛡 Quản trị</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="tc-demo-pill" id="tc-demo-toggle" aria-expanded="false" aria-controls="tc-demo-pop" title="Mở bảng điều khiển Demo 9 trạng thái & độ trễ"><i aria-hidden="true"></i>DEMO</button>';
+
+    document.body.appendChild(wrap);
+    demoPopEl = wrap.querySelector('#tc-demo-pop');
+    var toggleBtn = wrap.querySelector('#tc-demo-toggle');
+    var latSel = wrap.querySelector('#tc-demo-lat');
+    latSel.value = savedLatency;
+
+    function currentActiveState() {
+      var app = document.getElementById('app');
+      if (!app) return 'ready';
+      if (app.dataset.state === 'biz') return app.dataset.biz || 'pending';
+      return app.dataset.state || 'ready';
+    }
+
+    function setOpen(open) {
+      demoPopEl.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (open) syncDemoChips(currentActiveState());
+    }
+
+    toggleBtn.addEventListener('click', function () { setOpen(demoPopEl.hidden); });
+    wrap.querySelector('#tc-demo-close').addEventListener('click', function () { setOpen(false); });
+
+    demoPopEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-demo-state]');
+      if (!btn) return;
+      var st = btn.dataset.demoState;
+      applyDemoState(st);
+      syncDemoChips(st);
+      if (window.SV && SV.ui) {
+        SV.ui.toast('Đang xem trạng thái: ' + btn.textContent.trim(), 'ok');
+      }
+    });
+
+    latSel.addEventListener('change', function () {
+      var val = latSel.value;
+      try {
+        if (val === '') localStorage.removeItem('sviet_sv2_demo_latency');
+        else localStorage.setItem('sviet_sv2_demo_latency', val);
+      } catch (e) { /* ignore */ }
+      if (window.SV && SV.config) {
+        SV.config.latency = val === '' ? 240 : Number(val);
+      }
+      if (window.SV && SV.ui) {
+        SV.ui.toast('Đã đặt độ trễ mô phỏng: ' + (val === '' ? 'mặc định' : val + ' ms') + '.', 'ok');
+      }
+    });
+
+    wrap.querySelector('#tc-demo-reset').addEventListener('click', function () {
+      if (window.SV2 && SV2.reset) SV2.reset();
+      var p = (window.SV && SV.api && SV.api.reset) ? SV.api.reset() : Promise.resolve();
+      p.catch(function () {}).then(function () {
+        if (window.SV && SV.ui) SV.ui.toast('Đã khôi phục dữ liệu mẫu — đang tải lại…', 'ok');
+        setTimeout(function () { location.reload(); }, 400);
+      });
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && demoPopEl && !demoPopEl.hidden) setOpen(false);
+    });
+  }
+
+  /* ---------- 7. Shared SV2 Footer ---------- */
+  function mountFooter() {
+    var live = document.querySelector('#app > .live');
+    if (!live || live.querySelector('.tc-footer')) return;
+    var ft = document.createElement('footer');
+    ft.className = 'tc-footer';
+    ft.innerHTML =
+      '<span>© 2026 <b>SỬ VIỆT · TimeLine</b> · CSE122 · BTL-09 · Dữ liệu mô phỏng qua Mock API / LocalStorage.</span>' +
+      '<nav class="tc-footer-links" aria-label="Liên kết chân trang">' +
+        '<a href="teacher-dashboard.html">Tổng quan GV</a>' +
+        '<a href="teacher-event-manage.html">Sự kiện</a>' +
+        '<a href="teacher-assignment.html">Giao &amp; chấm</a>' +
+        '<a href="notifications.html">Thông báo</a>' +
+        '<a href="register.html">Đăng ký</a>' +
+      '</nav>';
+    live.appendChild(ft);
+  }
+
+  /* ---------- 8. Mount floating dock & keyboard shortcut ---------- */
   function mountDock() {
     var dock = document.createElement('div');
     dock.className = 'tc-mt-dock';
@@ -311,6 +576,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     initDraftAutoSave();
     initMultiTabSync();
+    mountTopbarExtras();
+    mountDemoWidget();
+    mountFooter();
     mountDock();
   });
 })();

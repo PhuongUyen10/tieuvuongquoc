@@ -139,8 +139,17 @@
     }
 
     SV.ui.runView(app, function () {
-      return SV2.wait(200).then(function () {
+      var apiLoad = (SV.api && SV.api.get)
+        ? Promise.all([
+            SV.api.get('submissions').catch(function () { return null; }),
+            SV.api.get('users').catch(function () { return []; })
+          ])
+        : Promise.resolve([null, []]);
+      return Promise.all([apiLoad, SV2.wait(200)]).then(function (res) {
         store = SV2.load();
+        if (SV2.syncApiSubmissions && Array.isArray(res[0][0])) {
+          SV2.syncApiSubmissions(store, res[0][0], res[0][1]);
+        }
         return store;
       });
     }, {

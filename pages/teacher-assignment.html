@@ -167,6 +167,37 @@
         <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Đã lưu điểm chấm và đồng bộ phản hồi tới Học sinh (bảng <code>submissions</code>, <code>scores</code> và <code>auditLog</code>).</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao &amp; chấm bài</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Nút Chấm Đạt và Yêu cầu làm lại tạm khóa khi chưa chọn bài nộp hoặc chưa nhập điểm (0–10) &amp; phản hồi (≥ 10 ký tự).</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Chấm Đạt (đã khóa)</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao &amp; chấm bài</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ chấm:</b> Bài tự luận “Ý nghĩa Bạch Đằng 938” (Nguyễn Minh Anh · 10A1) đang chờ Giáo viên chấm điểm và nhận xét.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Mở hàng đợi chấm</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối (Yêu cầu làm lại):</b> Đã trả bài kèm lý do yêu cầu Học sinh bổ sung dẫn chứng sử liệu và nộp lại trước hạn.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao &amp; chấm bài</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> Bài “Tự luận: Chiếu dời đô” (Nguyễn Minh Anh) đã chấm Đạt 8.5/10 và gửi thông báo về tài khoản Học sinh.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao &amp; chấm bài</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Bài tập “Tự luận: Khởi nghĩa Lam Sơn” (lớp 11A1) đã đóng nhận bài và chuyển kho lưu trữ (có thể Mở lại khi cần).</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại giao &amp; chấm bài</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

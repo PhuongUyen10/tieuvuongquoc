@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập SỬ VIỆT · TimeLine — tiếp tục hành trình khám phá lịch sử Việt Nam bằng trục thời gian tương tác, sơ đồ nhân quả và quiz ôn tập.">
+  <title>Đăng nhập · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv1/shell.css">
+  <link rel="stylesheet" href="../css/sv1/auth.css">
+  <link rel="stylesheet" href="../css/sv1/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <main class="auth-wrap" id="main" tabindex="-1">
+    <aside class="auth-aside" aria-label="Giới thiệu SỬ VIỆT TimeLine">
+      <a class="m-brand" href="index.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+      <div class="auth-aside-body">
+        <span class="eyebrow">Khám phá lịch sử Việt Nam</span>
+        <h1>Khơi nguồn cảm hứng học Sử từ những mốc son dân tộc</h1>
+        <p>Đăng nhập để tiếp tục hành trình từ Hùng Vương đến kỷ nguyên vươn mình: 23 mốc sự kiện, 12 thời kỳ, 9 quan hệ nhân – quả và bộ quiz ôn tập theo từng thời kỳ.</p>
+        <ul class="auth-points">
+          <li><i>🕰</i><span><b>Trục thời gian tương tác</b> — khám phá từng mốc lịch sử kèm tư liệu minh họa.</span></li>
+          <li><i>🔗</i><span><b>Sơ đồ nhân – quả</b> — hiểu vì sao sự kiện này dẫn đến sự kiện kia.</span></li>
+          <li><i>📝</i><span><b>Quiz &amp; nộp bài tự luận</b> — luyện tập, nhận phản hồi và theo dõi tiến độ học tập.</span></li>
+        </ul>
+      </div>
+      <div class="auth-aside-foot">
+        <span>BTL-09 · CSE122</span>
+        <a href="index.html">← Về trang chủ Khách</a>
+        <a href="visitor-challenge-preview.html">Xem thử trục thời gian</a>
+      </div>
+    </aside>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <div class="auth-top-mobile">
+          <a href="index.html">← Trang chủ</a>
+          <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+        </div>
+        <h2 id="login-title">Đăng nhập</h2>
+        <p class="auth-lead">Chào mừng trở lại! Nhập email và mật khẩu để vào khu vực học tập của bạn.</p>
+
+        <div class="auth-alert" id="login-alert" role="alert" aria-live="assertive"></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="fld" id="fld-email">
+            <label for="login-email">Email <em>*</em></label>
+            <input class="inp" type="email" id="login-email" name="email" placeholder="vd: minhanh@sviet.vn" autocomplete="email" required aria-describedby="err-email">
+            <span class="err" id="err-email">Vui lòng nhập email hợp lệ (vd: ten@sviet.vn).</span>
+          </div>
+
+          <div class="fld" id="fld-password">
+            <label for="login-password">Mật khẩu <em>*</em></label>
+            <div class="auth-pwd">
+              <input class="inp" type="password" id="login-password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required aria-describedby="err-password">
+              <button type="button" class="auth-pwd-toggle" id="login-pwd-toggle" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+            </div>
+            <span class="err" id="err-password">Vui lòng nhập mật khẩu.</span>
+          </div>
+
+          <div class="auth-row">
+            <label class="auth-check"><input type="checkbox" id="login-remember"> Ghi nhớ đăng nhập</label>
+            <a class="auth-link" href="forgot-password.html">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="bt bt-p auth-submit" id="login-submit">Đăng nhập</button>
+        </form>
+
+        <div class="auth-divider">hoặc</div>
+        <div class="auth-alt">
+          <span>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></span>
+          <span><a href="index.html">Tiếp tục với vai trò Khách →</a></span>
+        </div>
+
+        <div class="auth-demo">
+          <b>Tài khoản demo</b> (mật khẩu chung <code>Sviet@123</code>):<br>
+          Học sinh: <code>minhanh@sviet.vn</code> · Giáo viên: <code>gv.hoa@sviet.vn</code> · Quản trị: <code>admin@sviet.vn</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/modules/auth.js" defer></script>
+</body>
+</html>

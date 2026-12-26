@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz ôn tập sự kiện — Đề “Mốc son độc lập & thống nhất”: trả lời 6 câu, kiểm tra đáp án, nộp bài để nhận điểm và lời giải.">
+  <title>Quiz ôn tập · Học sinh · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv1/shell.css">
+  <link rel="stylesheet" href="../css/sv1/footer.css">
+  <link rel="stylesheet" href="../css/sv1/quiz.css">
+  <link rel="stylesheet" href="../css/sv1/command.css">
+  <link rel="stylesheet" href="../css/sv1/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="student-quiz" class="st-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top st-top">
+        <a class="m-brand" href="student-dashboard.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="st-burger" data-shell-toggle aria-label="Mở menu học tập" aria-expanded="false">☰</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="student-dashboard.html">Tổng quan</a>
+          <a href="student-timeline.html">Trục thời gian</a>
+          <a href="student-causality.html">Nhân quả</a>
+          <a href="student-quiz.html" class="on" aria-current="page">Quiz</a>
+          <a href="student-submission.html">Nộp bài</a>
+        </nav>
+        <div class="st-top-actions">
+          <form class="m-search" role="search" data-st-search>
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="st-top-search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện trên trục thời gian" autocomplete="off">
+          </form>
+          <a class="m-bell" href="notifications.html" aria-label="Thông báo" title="Thông báo">🔔<i></i></a>
+          <a class="m-ava" data-st-ava href="profile.html" aria-label="Hồ sơ cá nhân" title="Hồ sơ cá nhân">MA</a>
+        </div>
+      </header>
+
+      <main class="m-main st-quiz-main" id="main" tabindex="-1">
+        <div class="st-quiz-layout">
+          <section class="mc st-quiz-card" aria-labelledby="st-quiz-prompt">
+            <div class="box-success st-quiz-result" id="st-quiz-result" role="status" hidden></div>
+            <div class="st-quiz-top">
+              <span class="st-quiz-count" id="st-quiz-count">Câu 1/6</span>
+              <span class="st-quiz-deck" id="st-quiz-deck">Đề: Mốc son độc lập &amp; thống nhất</span>
+            </div>
+            <div class="st-quiz-prog" id="st-quiz-prog" role="progressbar" aria-label="Số câu đã trả lời" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="st-quiz-prog-fill"></i></div>
+            <h1 class="st-quiz-prompt" id="st-quiz-prompt">Đang tải câu hỏi…</h1>
+            <div class="st-qopts" id="st-qopts" role="group" aria-labelledby="st-quiz-prompt"></div>
+            <div id="st-quiz-exp" aria-live="polite"></div>
+            <div class="st-quiz-foot">
+              <button type="button" class="bt bt-sm st-quiz-check" id="st-quiz-check" disabled>Kiểm tra đáp án</button>
+              <span class="st-quiz-answered" id="st-quiz-answered">Đã trả lời 0/6 câu</span>
+            </div>
+          </section>
+
+          <aside class="mc st-quiz-side" aria-labelledby="st-quiz-side-title">
+            <h2 id="st-quiz-side-title">Tiến độ đề</h2>
+            <div class="st-qnav" id="st-qnav" role="group" aria-label="Chọn câu"></div>
+            <button type="button" class="bt bt-p st-quiz-submit" id="st-quiz-submit" disabled>Nộp bài</button>
+            <p class="st-quiz-note">Nút Nộp bài chỉ mở khi chọn đủ đáp án cho cả 6 câu. Nộp xong chuyển Hoàn thành và hiện điểm + đáp án đúng.</p>
+            <div class="st-quiz-hint">Đề quá hạn sẽ chuyển Đã lưu trữ (chỉ xem lại) — dùng thanh trạng thái để xem.</div>
+          </aside>
+        </div>
+      </main>
+      <footer class="st-footer" role="contentinfo">
+        <div class="st-footer-inner">
+          <div class="st-footer-brand">
+            <a class="m-brand" href="index.html"><i></i>SỬ VIỆT</a>
+            <p>Học Lịch sử Việt Nam bằng trục thời gian tương tác, sơ đồ nhân quả và quiz ôn tập — bài tập lớn BTL-09 · CSE122.</p>
+          </div>
+          <nav class="st-footer-col" aria-label="Khám phá">
+            <b>Khám phá</b>
+            <a href="index.html">Trang chủ Khách</a>
+            <a href="visitor-challenge-preview.html">Xem thử trục thời gian</a>
+            <a href="student-timeline.html">Trục thời gian</a>
+            <a href="student-causality.html">Sơ đồ nhân quả</a>
+            <a href="student-quiz.html">Quiz ôn tập</a>
+          </nav>
+          <nav class="st-footer-col" aria-label="Học tập">
+            <b>Học tập</b>
+            <a href="student-dashboard.html">Tổng quan Học sinh</a>
+            <a href="student-submission.html">Nộp bài &amp; phản hồi</a>
+            <a href="login.html">Đăng nhập</a>
+            <a href="register.html">Đăng ký</a>
+          </nav>
+          <div class="st-footer-col">
+            <b>Nhóm thực hiện</b>
+            <span>SV1 — Thảo · SV2 — Phương Uyên · SV3 — Quyên</span>
+            <span>Học phần CSE122 · Bài tập lớn BTL-09</span>
+            <span>Dữ liệu lịch sử: 23 mốc · 12 thời kỳ · 9 quan hệ nhân quả</span>
+          </div>
+        </div>
+        <div class="st-footer-base">
+          <span>© 2026 SỬ VIỆT · TimeLine — Sản phẩm bài tập lớn, dữ liệu minh họa.</span>
+          <span>Lịch sử Việt Nam · từ Hùng Vương đến kỷ nguyên vươn mình</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> bài quiz đã nộp — hiện điểm tổng và đáp án đúng từng câu; kết quả ghi vào dashboard.</div>
+        <div class="mc">
+          <div class="mc-h">Đề: Mốc son độc lập &amp; thống nhất <span class="bd b-ok">Hoàn thành</span></div>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Điểm tổng: <b>8.5/10</b> · 5/6 câu đúng · Đáp án đúng từng câu đã được ghi nhận vào dashboard.</p>
+        </div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-info"><b>Đã lưu trữ:</b> đề quiz quá hạn nộp chuyển sang chế độ chỉ xem lại — không thể làm lại hay nộp mới.</div>
+        <div class="mc st-arch-card">
+          <div class="mc-h">
+            <span>Đề: Nhà Lý – Thăng Long (hạn 10/12)</span>
+            <span class="bd b-arch">Đã lưu trữ · chỉ xem</span>
+          </div>
+          <p>Câu 1: Chiếu dời đô ban hành năm nào? · Đáp án đúng: 1010. Điểm lần làm cuối: 8.0. Nút làm lại bị ẩn.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Nộp bài quiz thành công — điểm và đáp án đúng đã ghi nhận.</div>
+    </div>
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:18%;height:16px"></div>
+        <div class="skel" style="width:100%;height:6px;margin-top:12px"></div>
+        <div class="skel" style="width:72%;height:22px;margin-top:18px"></div>
+        <div class="skel" style="width:100%;height:44px;margin-top:14px"></div>
+        <div class="skel" style="width:100%;height:44px;margin-top:8px"></div>
+        <div class="skel" style="width:100%;height:44px;margin-top:8px"></div>
+      </div>
+      <div class="hintline">Đang tải đề quiz từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có đề quiz nào được công khai — giáo viên đang soạn hoặc gửi duyệt nội dung.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_QUIZ_502 — không tải được đề quiz và tiến độ làm bài.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.6">Nút Nộp bài mở khi chưa chọn đủ đáp án cho tất cả câu.</p>
+        <button type="button" class="bt bt-d" disabled>Thao tác bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/sv1-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/modules/student-quiz.js" defer></script>
+  <script src="../js/modules/sv1-command.js" defer></script>
+</body>
+</html>

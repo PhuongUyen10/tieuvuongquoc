@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nộp bài & xem phản hồi — Gửi bài tự luận, đính kèm tệp và theo dõi trạng thái bài nộp: Đang chờ, Bị từ chối, Hoàn thành, Đã lưu trữ.">
+  <title>Nộp bài &amp; xem phản hồi · Học sinh · SỬ VIỆT TimeLine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sv1/shell.css">
+  <link rel="stylesheet" href="../css/sv1/footer.css">
+  <link rel="stylesheet" href="../css/sv1/submission.css">
+  <link rel="stylesheet" href="../css/sv1/command.css">
+  <link rel="stylesheet" href="../css/sv1/responsive.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('sviet_prefs_v1')||'{}');if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.density)document.documentElement.dataset.density=p.density;if(p.motion===false)document.documentElement.dataset.motion='off';if(p.fontSize)document.documentElement.style.setProperty('--content-fs',p.fontSize+'px');}catch(e){}</script>
+</head>
+<body data-page="student-submission" class="st-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <div class="app-view" id="app" data-state="loading" aria-busy="true">
+    <div class="live">
+      <header class="m-top st-top">
+        <a class="m-brand" href="student-dashboard.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
+        <button type="button" class="st-burger" data-shell-toggle aria-label="Mở menu học tập" aria-expanded="false">☰</button>
+        <nav class="m-nav" aria-label="Điều hướng chính">
+          <a href="student-dashboard.html">Tổng quan</a>
+          <a href="student-timeline.html">Trục thời gian</a>
+          <a href="student-causality.html">Nhân quả</a>
+          <a href="student-quiz.html">Quiz</a>
+          <a href="student-submission.html" class="on" aria-current="page">Nộp bài</a>
+        </nav>
+        <div class="st-top-actions">
+          <form class="m-search" role="search" data-st-search>
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="st-top-search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện trên trục thời gian" autocomplete="off">
+          </form>
+          <a class="m-bell" href="notifications.html" aria-label="Thông báo" title="Thông báo">🔔<i></i></a>
+          <a class="m-ava" data-st-ava href="profile.html" aria-label="Hồ sơ cá nhân" title="Hồ sơ cá nhân">MA</a>
+        </div>
+      </header>
+
+      <main class="m-main st-sub-main" id="main" tabindex="-1">
+        <div class="st-sub-head">
+          <h1 class="st-sub-title">Nộp bài &amp; xem phản hồi</h1>
+          <p class="m-sub">Vòng đời: nộp → Đang chờ (được hủy) → GV trả lại = Bị từ chối (làm lại) / GV chấm đạt = Hoàn thành (khóa sửa) · hết hạn = Đã lưu trữ</p>
+        </div>
+
+        <div class="st-sub-layout">
+          <section class="mc st-sub-card" aria-labelledby="st-sub-form-title">
+            <div id="st-sub-done" hidden>
+              <div class="box-warn"><b>Đang chờ:</b> bài vừa nộp nằm trong hàng đợi chấm của GV. Bạn vẫn có thể <b>Hủy bài nộp</b> để rút lại trước khi chấm.</div>
+              <div class="st-done-card">
+                <div class="st-done-head">
+                  <b id="st-done-title">Tự luận</b>
+                  <span class="bd b-warn">Đang chờ</span>
+                </div>
+                <p class="st-done-meta" id="st-done-meta">Gửi —</p>
+                <div class="st-done-actions">
+                  <button type="button" class="bt bt-o bt-sm" id="st-cancel-sub">Hủy bài nộp</button>
+                  <span class="st-sub-note">Hủy → bài trở về nháp, mở lại form.</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="st-sub-form" novalidate>
+              <h2 class="st-sub-h" id="st-sub-form-title">Làm bài tự luận</h2>
+
+              <div class="fld" id="fld-assign">
+                <label for="st-sub-assign">Bài tập <em>*</em></label>
+                <select class="inp" id="st-sub-assign" aria-describedby="err-assign">
+                  <option value="">-- Chọn bài tập --</option>
+                </select>
+                <span class="err" id="err-assign" role="alert">Bạn cần chọn bài tập tương ứng trước khi nộp.</span>
+              </div>
+
+              <div class="fld" id="fld-body">
+                <label for="st-sub-body">Bài làm tự luận <em>*</em></label>
+                <textarea class="inp" id="st-sub-body" rows="4" placeholder="Trình bày lập luận của bạn (tối thiểu 40 ký tự)..." aria-describedby="err-body"></textarea>
+                <span class="err" id="err-body" role="alert">Bài làm cần tối thiểu 40 ký tự để nêu rõ lập luận.</span>
+              </div>
+
+              <div class="fld" id="fld-file">
+                <label for="st-sub-file">Tệp đính kèm / liên kết</label>
+                <input type="file" id="st-sub-file" accept=".pdf,.zip,.html" hidden>
+                <button type="button" class="st-drop" id="st-drop">📎 Kéo thả hoặc bấm để chọn .pdf / .zip / .html</button>
+                <span class="hint" id="st-sub-file-hint">Chưa có tệp nào (không bắt buộc nếu đã viết tự luận).</span>
+              </div>
+
+              <div class="fld" id="fld-consent">
+                <label class="st-check">
+                  <input type="checkbox" id="st-sub-consent">
+                  <span>Tôi xác nhận đã kiểm tra bài làm trước khi gửi.</span>
+                </label>
+                <span class="err" id="err-consent" role="alert">Vui lòng xác nhận kiểm tra bài làm trước khi gửi nộp.</span>
+              </div>
+
+              <div class="st-sub-actions">
+                <button type="submit" class="bt bt-p" id="st-sub-submit">Nộp bài</button>
+                <span class="st-sub-note">Nộp xong chuyển <b>Đang chờ</b> và có thể hủy.</span>
+              </div>
+            </form>
+          </section>
+
+          <aside class="mc st-sub-side" aria-labelledby="st-sub-list-title">
+            <h2 class="st-sub-h" id="st-sub-list-title">Bài nộp của tôi</h2>
+            <div class="st-subs">
+              <div class="st-subs-head"><span>Bài</span><span>Trạng thái</span><span>Điểm</span></div>
+              <div id="st-subs-list"></div>
+            </div>
+            <div class="st-sub-info">Dùng thanh trạng thái phía trên để duyệt đủ 9 biểu hiện: Đang chờ · Bị từ chối · Hoàn thành · Đã lưu trữ · Rỗng · Lỗi...</div>
+          </aside>
+        </div>
+      </main>
+      <footer class="st-footer" role="contentinfo">
+        <div class="st-footer-inner">
+          <div class="st-footer-brand">
+            <a class="m-brand" href="index.html"><i></i>SỬ VIỆT</a>
+            <p>Học Lịch sử Việt Nam bằng trục thời gian tương tác, sơ đồ nhân quả và quiz ôn tập — bài tập lớn BTL-09 · CSE122.</p>
+          </div>
+          <nav class="st-footer-col" aria-label="Khám phá">
+            <b>Khám phá</b>
+            <a href="index.html">Trang chủ Khách</a>
+            <a href="visitor-challenge-preview.html">Xem thử trục thời gian</a>
+            <a href="student-timeline.html">Trục thời gian</a>
+            <a href="student-causality.html">Sơ đồ nhân quả</a>
+            <a href="student-quiz.html">Quiz ôn tập</a>
+          </nav>
+          <nav class="st-footer-col" aria-label="Học tập">
+            <b>Học tập</b>
+            <a href="student-dashboard.html">Tổng quan Học sinh</a>
+            <a href="student-submission.html">Nộp bài &amp; phản hồi</a>
+            <a href="login.html">Đăng nhập</a>
+            <a href="register.html">Đăng ký</a>
+          </nav>
+          <div class="st-footer-col">
+            <b>Nhóm thực hiện</b>
+            <span>SV1 — Thảo · SV2 — Phương Uyên · SV3 — Quyên</span>
+            <span>Học phần CSE122 · Bài tập lớn BTL-09</span>
+            <span>Dữ liệu lịch sử: 23 mốc · 12 thời kỳ · 9 quan hệ nhân quả</span>
+          </div>
+        </div>
+        <div class="st-footer-base">
+          <span>© 2026 SỬ VIỆT · TimeLine — Sản phẩm bài tập lớn, dữ liệu minh họa.</span>
+          <span>Lịch sử Việt Nam · từ Hùng Vương đến kỷ nguyên vươn mình</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ:</b> bài vừa nộp nằm trong hàng đợi chấm của GV. Bạn vẫn có thể <b>Hủy bài nộp</b> để rút lại trước khi chấm.</div>
+        <div class="st-state-pending">
+          <div class="st-done-head">
+            <b>Tự luận: Nhân quả Điện Biên Phủ</b>
+            <span class="bd b-warn">Đang chờ</span>
+          </div>
+          <p class="st-done-meta">Gửi 21:58 · 14/12/2026 · tệp dinhbienphu.pdf (1.2 MB)</p>
+          <div class="st-done-actions">
+            <button type="button" class="bt bt-o bt-sm" data-toast="Đã hủy bài nộp — bài trở về nháp, mở lại form (demo).">Hủy bài nộp</button>
+            <span class="st-sub-note">Hủy → bài trở về nháp, mở lại form.</span>
+          </div>
+        </div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> GV trả bài — “Chưa làm rõ yếu tố trực tiếp dẫn đến kết quả và thiếu mốc thời gian đối chiếu.” Form làm lại được mở khóa.</div>
+        <div class="st-state-rejected">
+          <div class="st-done-head">
+            <b>Làm lại bài</b>
+            <span class="bd b-err">Bị từ chối</span>
+          </div>
+          <textarea class="inp" rows="3" aria-label="Nội dung bài làm lại">Chiến thắng Điện Biên Phủ (07/05/1954) buộc Pháp ký Hiệp định Giơ-ne-vơ...</textarea>
+          <button type="button" class="bt bt-p bt-sm" data-toast="Đã gửi lại bài — trạng thái chuyển về Đang chờ (demo).">Gửi lại bài</button>
+        </div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành:</b> GV chấm đạt 8.5 — bài khóa sửa, điểm và phản hồi hiển thị cố định.</div>
+        <div class="st-state-completed">
+          <div class="st-done-head">
+            <b>Tự luận: Chiếu dời đô</b>
+            <span class="bd b-ok">Hoàn thành · 8.5</span>
+          </div>
+          <p>Phản hồi GV: “Lập luận mạch lạc, dẫn chứng 1010 → 1054 tốt. Bổ sung thêm vai trò Quốc Tử Giám để trọn vẹn hơn.”</p>
+          <button type="button" class="bt bt-d bt-sm" disabled>Đã khóa sửa</button>
+        </div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-info"><b>Đã lưu trữ:</b> bài nộp quá hạn chấm được chuyển sang lưu trữ — chỉ xem lại, không thể sửa hay nộp lại.</div>
+        <div class="st-state-completed">
+          <div class="st-done-head">
+            <b>Tự luận: Khởi nghĩa Lam Sơn</b>
+            <span class="bd b-arch">Đã lưu trữ · chỉ xem</span>
+          </div>
+          <p>Điểm: 7.5 · Bài làm đã quá hạn chấm nên được lưu trữ. Nút làm lại và nộp mới bị ẩn.</p>
+          <button type="button" class="bt bt-d bt-sm" disabled>Đã khóa sửa</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="layer layer-loading" role="status" aria-live="polite">
+      <div class="mc">
+        <div class="skel" style="width:38%;height:24px"></div>
+        <div class="skel" style="width:70%;height:14px;margin-top:10px"></div>
+        <div class="skel" style="width:100%;height:42px;margin-top:18px"></div>
+        <div class="skel" style="width:100%;height:96px;margin-top:12px"></div>
+        <div class="skel" style="width:100%;height:44px;margin-top:12px"></div>
+      </div>
+      <div class="hintline">Đang tải biểu mẫu nộp bài từ mock API…</div>
+    </div>
+    <div class="layer layer-empty" role="status">
+      <div class="box-empty">
+        <div class="t">Chưa có dữ liệu</div>
+        <div class="d">Chưa có bài tập tự luận nào được giao — giáo viên chưa công bố đề cho lớp.</div>
+      </div>
+    </div>
+    <div class="layer layer-error" role="alert">
+      <div class="box-error"><b>Không thể tải dữ liệu:</b> <span data-state-detail>ERR_SUBMIT_502 — không tải được biểu mẫu nộp bài và danh sách bài nộp.</span></div>
+      <div class="m-row">
+        <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
+        <button type="button" class="bt bt-o bt-sm" data-local-backup>Xem bản lưu cục bộ</button>
+      </div>
+    </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Bài tự luận đã được gửi vào hàng đợi chấm của giáo viên.</div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Tạm khóa:</b> Chức năng nộp bài tạm thời bị khóa để bảo trì — bạn vẫn xem được danh sách bài đã nộp nhưng chưa thể gửi bài mới.</div>
+      <div class="mc">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Biểu mẫu nộp bài sẽ mở lại khi hệ thống hoàn tất bảo trì.</p>
+        <button type="button" class="bt bt-d" disabled>Nộp bài bị khóa (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/sv1-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/modules/student-submission.js" defer></script>
+  <script src="../js/modules/sv1-command.js" defer></script>
+</body>
+</html>

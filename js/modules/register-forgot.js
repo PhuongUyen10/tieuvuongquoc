@@ -273,5 +273,14 @@
     SV.ui.initShell();
     initRegister();
     initForgot();
+    var app = document.getElementById('app');
+    if (app && SV.ui && SV.ui.runView && SV.api && SV.api.forcedState && SV.api.forcedState()) {
+      SV.ui.runView(app, function () { return Promise.resolve(true); }, {
+        render: function () {},
+        errorDetail: document.getElementById('reg-form')
+          ? 'ERR_REG_503 — không thể kết nối mock API đăng ký.'
+          : 'ERR_OTP_502 — không thể gửi mã OTP xác thực.'
+      });
+    }
   });
 })();

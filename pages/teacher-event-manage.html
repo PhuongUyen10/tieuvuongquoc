@@ -186,6 +186,37 @@
         <button type="button" class="bt bt-p bt-sm" data-retry>Thử tải lại</button>
       </div>
     </div>
+    <div class="layer layer-success" role="status">
+      <div class="box-success"><b>Thành công:</b> Sự kiện lịch sử và hình minh họa đã được lưu vào kho học liệu và đồng bộ nhật ký kiểm toán.</div>
+      <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button></div>
+    </div>
+    <div class="layer layer-disabled" role="status">
+      <div class="box-warn"><b>Vô hiệu hóa:</b> Chức năng thêm/sửa sự kiện đang tạm khóa do biểu mẫu chưa hợp lệ hoặc phiên biên tập ở chế độ chỉ xem.</div>
+      <div class="mc">
+        <div class="m-row">
+          <button type="button" class="bt bt-d bt-sm" disabled>Lưu sự kiện (đã khóa)</button>
+          <button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button>
+        </div>
+      </div>
+    </div>
+    <div class="layer-biz" role="status">
+      <section data-biz="pending">
+        <div class="box-warn"><b>Đang chờ duyệt:</b> Sự kiện “Hội nghị Diên Hồng (nháp AI · 1285)” đã lưu vào kho ở trạng thái Đang chờ Quản trị viên kiểm duyệt.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button></div>
+      </section>
+      <section data-biz="rejected">
+        <div class="box-error"><b>Bị từ chối:</b> Sự kiện bị trả về do mốc năm kết thúc nhỏ hơn năm bắt đầu hoặc thiếu nguồn sử liệu đối chiếu.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button></div>
+      </section>
+      <section data-biz="completed">
+        <div class="box-success"><b>Hoàn thành (Công khai):</b> 23 sự kiện lịch sử đã được kiểm duyệt và hiển thị công khai trên trục thời gian Học sinh.</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button></div>
+      </section>
+      <section data-biz="archived">
+        <div class="box-arch"><b>Đã lưu trữ:</b> Sự kiện “Thành nhà Hồ (bản nháp 2025)” đã chuyển lưu trữ mềm (ẩn khỏi HS, vẫn có thể khôi phục).</div>
+        <div class="m-row"><button type="button" class="bt bt-o bt-sm" data-retry>← Quay lại kho sự kiện</button></div>
+      </section>
+    </div>
   </div>
 
   <div class="toast" id="sv-toast" role="status" aria-live="polite"></div>

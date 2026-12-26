@@ -212,6 +212,9 @@
         return;
       }
 
+      var fromEv = store.events.find(function (e) { return e.id === fromId; });
+      var toEv = store.events.find(function (e) { return e.id === toId; });
+      var linkDesc = (fromEv ? fromEv.name : fromId) + ' → ' + (toEv ? toEv.name : toId);
       store.causalityLinks.push({
         id: 'cl' + Date.now(),
         fromId: fromId,
@@ -220,7 +223,25 @@
         reason: reason,
         status: 'active'
       });
+      if (Array.isArray(store.notifications)) {
+        store.notifications.unshift({
+          id: 'n' + Date.now(),
+          cat: 'causality',
+          icon: '🔗',
+          title: 'GV thêm liên kết nhân quả mới',
+          desc: linkDesc + ' (' + type + ').',
+          time: 'vừa xong',
+          read: false
+        });
+      }
       SV2.save(store);
+      if (SV.api.logAudit) {
+        SV.api.logAudit({
+          actor: 'GV Hoàng Thị Hoa',
+          action: 'Thêm liên kết nhân quả',
+          target: linkDesc
+        }).catch(function () { /* ignore */ });
+      }
       document.getElementById('cs-form').reset();
       pickStep = 'from';
       updateValidationUI();

@@ -122,25 +122,95 @@
     sub.status = targetStatus;
     sub.score = scoreRaw !== '' ? score : null;
     sub.feedback = fb;
+    var assignObj = store.assignments.find(function (a) { return a.id === sub.assignmentId; });
+    var assignTitle = assignObj ? assignObj.title : document.getElementById('as-active-title').textContent;
+    var gradedAt = new Date().toISOString();
+
+    // Push live notification + recent activity
+    if (Array.isArray(store.notifications)) {
+      store.notifications.unshift({
+        id: 'n' + Date.now(),
+        cat: 'grade',
+        icon: targetStatus === 'completed' ? '🎓' : '↩',
+        title: targetStatus === 'completed'
+          ? ('Bài “' + assignTitle + '” đã chấm ' + sub.score + ' điểm')
+          : ('Yêu cầu sửa lại bài “' + assignTitle + '”'),
+        desc: sub.studentName + ' · ' + fb,
+        time: 'vừa xong',
+        read: false
+      });
+    }
+    if (Array.isArray(store.recentActivities)) {
+      var now = new Date();
+      var hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      store.recentActivities.unshift({
+        student: sub.studentName,
+        className: sub.className || '10A1',
+        action: targetStatus === 'completed' ? ('Được chấm Đạt ' + sub.score + ' · ' + assignTitle) : ('Trả bài sửa lại · ' + assignTitle),
+        time: hhmm
+      });
+    }
     SV2.save(store);
 
-    // Sync to shared SV.api scores & audit log
-    if (targetStatus === 'completed' && sub.score !== null) {
-      var badge = sub.score >= 9 ? 'gold' : (sub.score >= 7.5 ? 'silver' : 'bronze');
-      SV.api.post('scores', {
-        studentId: sub.studentId || 'u01',
-        submissionId: sub.id,
-        challengeId: 'c01',
-        score: sub.score,
-        maxScore: 10,
-        badge: badge,
-        gradedAt: new Date().toISOString()
-      }).catch(function () { /* ignore */ });
-      SV.api.logAudit('GV Hoàng Thị Hoa', 'Chấm bài Đạt ' + sub.score, sub.studentName + ' · ' + document.getElementById('as-active-title').textContent);
-      SV.ui.toast('Hoàn thành: Đã chấm ' + sub.score + ' điểm và gửi phản hồi tới ' + sub.studentName + '.', 'ok');
-    } else {
-      SV.api.logAudit('GV Hoàng Thị Hoa', 'Yêu cầu làm lại', sub.studentName + ' · ' + fb.slice(0, 40));
-      SV.ui.toast('Đã trả bài (Bị từ chối) kèm lý do để ' + sub.studentName + ' sửa lại.', 'warn');
+    // Sync to shared SV.api submissions, scores & auditLog
+    if (SV.api) {
+      if (sub.apiSubId && SV.api.patch) {
+        SV.api.patch('submissions', sub.apiSubId, {
+          status: targetStatus,
+          score: sub.score,
+          feedback: fb,
+          gradedAt: gradedAt
+        }).catch(function () { /* ignore */ });
+      } else if (SV.api.post) {
+        SV.api.post('submissions', {
+          projectId: 'p01',
+          challengeId: 'c01',
+          studentId: sub.studentId || 'u01',
+          title: assignTitle,
+          content: sub.content,
+          status: targetStatus,
+          score: sub.score,
+          feedback: fb,
+          submittedAt: gradedAt,
+          gradedAt: gradedAt,
+          source: 'sv2-grading'
+        }).then(function (createdSub) {
+          if (createdSub && createdSub.id) {
+            sub.apiSubId = createdSub.id;
+            SV2.save(store);
+          }
+        }).catch(function () { /* ignore */ });
+      }
+
+      if (targetStatus === 'completed' && sub.score !== null) {
+        var badge = sub.score >= 9 ? 'gold' : (sub.score >= 7.5 ? 'silver' : 'bronze');
+        SV.api.post('scores', {
+          studentId: sub.studentId || 'u01',
+          submissionId: sub.apiSubId || sub.id,
+          challengeId: 'c01',
+          score: sub.score,
+          maxScore: 10,
+          badge: badge,
+          gradedAt: gradedAt
+        }).catch(function () { /* ignore */ });
+        if (SV.api.logAudit) {
+          SV.api.logAudit({
+            actor: 'GV Hoàng Thị Hoa',
+            action: 'Chấm bài Đạt ' + sub.score,
+            target: sub.studentName + ' · ' + assignTitle
+          }).catch(function () { /* ignore */ });
+        }
+        SV.ui.toast('Hoàn thành: Đã chấm ' + sub.score + ' điểm và đồng bộ mock API tới ' + sub.studentName + '.', 'ok');
+      } else {
+        if (SV.api.logAudit) {
+          SV.api.logAudit({
+            actor: 'GV Hoàng Thị Hoa',
+            action: 'Yêu cầu làm lại',
+            target: sub.studentName + ' · ' + fb.slice(0, 48)
+          }).catch(function () { /* ignore */ });
+        }
+        SV.ui.toast('Đã trả bài (Bị từ chối) kèm lý do để ' + sub.studentName + ' sửa lại.', 'warn');
+      }
     }
 
     renderAssignments();
@@ -209,6 +279,13 @@
       store.assignments.unshift(created);
       activeAssignId = created.id;
       SV2.save(store);
+      if (SV.api && SV.api.logAudit) {
+        SV.api.logAudit({
+          actor: 'GV Hoàng Thị Hoa',
+          action: 'Giao bài tập mới',
+          target: title + ' · Lớp ' + cls
+        }).catch(function () { /* ignore */ });
+      }
       document.getElementById('as-new-form').reset();
       document.getElementById('as-due').value = '2026-12-20T23:59';
       renderAssignments();
@@ -217,8 +294,17 @@
     });
 
     SV.ui.runView(app, function () {
-      return SV2.wait(180).then(function () {
+      var apiLoad = (SV.api && SV.api.get)
+        ? Promise.all([
+            SV.api.get('submissions').catch(function () { return null; }),
+            SV.api.get('users').catch(function () { return []; })
+          ])
+        : Promise.resolve([null, []]);
+      return Promise.all([apiLoad, SV2.wait(180)]).then(function (res) {
         store = SV2.load();
+        if (SV2.syncApiSubmissions && Array.isArray(res[0][0])) {
+          SV2.syncApiSubmissions(store, res[0][0], res[0][1]);
+        }
         var params = new URLSearchParams(location.search);
         var qAssign = params.get('assign');
         var qSub = params.get('sub');

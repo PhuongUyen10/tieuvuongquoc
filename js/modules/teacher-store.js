@@ -175,6 +175,84 @@
       "%3Ctext x='18' y='118' font-family='sans-serif' font-size='11' fill='%23FFF6E8' opacity='.85'%3ET%C6%B0%20li%E1%BB%87u%20minh%20h%E1%BB%8Da%20S%E1%BB%AC%20VI%E1%BB%86T%3C/text%3E%3C/svg%3E";
   }
 
+  function syncApiSubmissions(store, apiSubs, apiUsers) {
+    if (!store || !Array.isArray(apiSubs)) return false;
+    var userMap = {};
+    (apiUsers || []).forEach(function (u) { userMap[u.id] = u; });
+    var apiIdSet = {};
+    var changed = false;
+
+    apiSubs.forEach(function (s) {
+      if (!s || s.source !== 'sv1-submission') return;
+      apiIdSet[s.id] = true;
+      var existing = store.teacherSubmissions.find(function (t) { return t.apiSubId === s.id; });
+      if (existing) {
+        if (existing.status !== s.status || existing.score !== s.score || existing.content !== (s.content || existing.content)) {
+          existing.status = s.status;
+          existing.score = s.score;
+          if (s.content) existing.content = s.content;
+          if (s.feedback) existing.feedback = s.feedback;
+          changed = true;
+        }
+        return;
+      }
+
+      var normTitle = String(s.title || '').trim().toLowerCase();
+      var assign = store.assignments.find(function (a) {
+        return String(a.title || '').trim().toLowerCase() === normTitle;
+      });
+      var stu = userMap[s.studentId] || null;
+      var stuClass = (stu && stu.className && stu.className !== '—') ? stu.className : '10A1';
+      if (!assign) {
+        assign = {
+          id: 'as-sync-' + s.id,
+          title: s.title || 'Bài tự luận học sinh nộp',
+          className: stuClass,
+          dueDate: '2026-12-30T23:59',
+          status: 'open',
+          prompt: s.title || ''
+        };
+        store.assignments.unshift(assign);
+      }
+
+      store.teacherSubmissions.unshift({
+        id: 'ts-api-' + s.id,
+        apiSubId: s.id,
+        assignmentId: assign.id,
+        studentId: s.studentId || 'u01',
+        studentName: stu ? stu.name : 'Học sinh SV1',
+        className: stuClass,
+        content: s.content || '(Học sinh đính kèm tệp ' + (s.fileName || '') + ')',
+        status: s.status || 'pending',
+        score: s.score !== undefined ? s.score : null,
+        feedback: s.feedback || ''
+      });
+      if (Array.isArray(store.recentActivities)) {
+        var hhmm = (window.SV && SV.ui && SV.ui.timeOnly && s.submittedAt) ? SV.ui.timeOnly(s.submittedAt) : 'vừa xong';
+        store.recentActivities.unshift({
+          student: stu ? stu.name : 'Học sinh',
+          className: stuClass,
+          action: 'Nộp ' + (s.title || 'bài tự luận'),
+          time: hhmm
+        });
+      }
+      changed = true;
+    });
+
+    // Prune SV1-synced submissions if student canceled them via api.remove
+    var beforeLen = store.teacherSubmissions.length;
+    store.teacherSubmissions = store.teacherSubmissions.filter(function (t) {
+      if (String(t.id || '').indexOf('ts-api-') === 0 && t.apiSubId && !apiIdSet[t.apiSubId]) {
+        return false;
+      }
+      return true;
+    });
+    if (store.teacherSubmissions.length !== beforeLen) changed = true;
+
+    if (changed) save(store);
+    return changed;
+  }
+
   window.SV2 = {
     load: load,
     save: save,
@@ -183,6 +261,7 @@
     formatYearRange: formatYearRange,
     formatDue: formatDue,
     wait: wait,
-    eventThumb: eventThumb
+    eventThumb: eventThumb,
+    syncApiSubmissions: syncApiSubmissions
   };
 })();

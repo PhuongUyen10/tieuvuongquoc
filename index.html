@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SỬ VIỆT · TimeLine (BTL-09) — Nhánh độc lập SV2 (Đỗ Phạm Phương Uyên): 5 trang Giáo viên và 3 trang Dùng chung.">
+  <title>SỬ VIỆT · TimeLine — Phần SV2 (8 màn hình)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237E1B2C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23C8963E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .hub-wrap{max-width:960px;margin:0 auto;padding:28px 20px 44px}
+    .hub-hero{background:linear-gradient(135deg,#7E1B2C 0%,#5A1120 68%,#3E0B16 100%);color:#FFFDF8;border-radius:var(--r-xl,16px);padding:28px;box-shadow:0 12px 30px rgba(90,17,32,.18)}
+    .hub-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,253,248,.14);color:#FDE68A;font-size:12px;font-weight:700;margin-bottom:10px}
+    .hub-hero h1{font-family:var(--font-serif,'Playfair Display',serif);font-size:clamp(22px,3.4vw,32px);line-height:1.2;margin:0 0 10px;color:#FFFDF8}
+    .hub-hero p{max-width:640px;font-size:14px;line-height:1.65;color:rgba(255,253,248,.9);margin:0 0 18px}
+    .hub-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .hub-cta-main{background:#C8963E;color:#23180A;border:1px solid #C8963E;font-weight:700}
+    .hub-cta-ghost{background:rgba(255,253,248,.12);color:#FFFDF8;border:1px solid rgba(255,253,248,.34)}
+    .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+    .hub-card{display:flex;flex-direction:column;gap:10px}
+    .hub-card h2{font-size:16px;font-weight:800;margin:0;color:var(--text)}
+    .hub-links{display:flex;flex-direction:column;gap:6px}
+    .hub-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--paper);color:var(--text);font-size:13px;font-weight:600;text-decoration:none}
+    .hub-links a:hover{border-color:var(--primary);background:var(--card);color:var(--primary-d)}
+    .hub-links a small{color:var(--muted);font-size:11.5px}
+    @media (max-width:680px){.hub-wrap{padding:16px 14px 32px}.hub-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <header class="m-top">
+    <a class="m-brand" href="index.html"><i></i>SỬ VIỆT <small>· SV2 (Đỗ Phạm Phương Uyên)</small></a>
+    <nav class="m-nav" aria-label="Điều hướng SV2">
+      <a href="pages/teacher-dashboard.html">Tổng quan GV</a>
+      <a href="pages/teacher-event-manage.html">Sự kiện</a>
+      <a href="pages/register.html">Đăng ký</a>
+      <a href="pages/notifications.html">Thông báo</a>
+    </nav>
+  </header>
+  <main class="hub-wrap" id="main" tabindex="-1">
+    <section class="hub-hero">
+      <div class="hub-badge">📜 BTL-09 · Nhánh sv2-only · 8 màn hình SV2</div>
+      <h1>SỬ VIỆT · TimeLine — Khu vực Giáo viên &amp; Dùng chung (SV2)</h1>
+      <p>Đầy đủ 5 màn hình Giáo viên và 3 màn hình Dùng chung kèm CSS tách riêng (<code>css/sv2/</code>), Mock API LocalStorage, đa nhiệm <code>Ctrl+K</code> và 9 trạng thái dữ liệu.</p>
+      <div class="hub-actions">
+        <a class="bt hub-cta-main" href="pages/teacher-dashboard.html">Mở Dashboard Giáo viên →</a>
+        <a class="bt hub-cta-ghost" href="pages/register.html">Đăng ký tài khoản</a>
+      </div>
+    </section>
+    <section class="hub-grid" aria-label="8 màn hình SV2">
+      <article class="mc hub-card">
+        <h2>👩‍🏫 Khu vực Giáo viên (5 màn hình)</h2>
+        <div class="hub-links">
+          <a href="pages/teacher-dashboard.html"><span>🏠 Tổng quan lớp</span><small>SV2-01</small></a>
+          <a href="pages/teacher-event-manage.html"><span>📜 Quản lý sự kiện &amp; Gallery</span><small>SV2-03</small></a>
+          <a href="pages/teacher-timeline-build.html"><span>🕰 Dựng trục thời gian</span><small>SV2-04</small></a>
+          <a href="pages/teacher-causality-build.html"><span>🔗 Dựng sơ đồ nhân – quả</span><small>SV2-05</small></a>
+          <a href="pages/teacher-assignment.html"><span>📤 Giao &amp; chấm bài</span><small>SV2-06</small></a>
+        </div>
+      </article>
+      <article class="mc hub-card">
+        <h2>🔑 Trang Dùng chung (3 màn hình)</h2>
+        <div class="hub-links">
+          <a href="pages/register.html"><span>📝 Đăng ký tài khoản</span><small>SV1-03</small></a>
+          <a href="pages/forgot-password.html"><span>🔑 Quên mật khẩu (OTP 3 bước)</span><small>CH-02</small></a>
+          <a href="pages/notifications.html"><span>🔔 Trung tâm thông báo</span><small>CH-05</small></a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

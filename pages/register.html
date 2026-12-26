@@ -45,19 +45,56 @@
             <h1 class="m-h1" id="reg-heading">Tạo tài khoản</h1>
             <p class="m-sub">Nhập đầy đủ thông tin để bắt đầu hành trình học Lịch sử trực quan.</p>
 
+            <div class="tc-quick-bar" aria-label="Điền mẫu nhanh để kiểm thử">
+              <span>⚡ Điền nhanh (Demo):</span>
+              <button type="button" class="tc-quick-chip" data-reg-fill="student">🎓 Mẫu Học sinh</button>
+              <button type="button" class="tc-quick-chip" data-reg-fill="teacher">👩‍🏫 Mẫu Giáo viên (chờ duyệt)</button>
+            </div>
+
             <div id="reg-status" hidden style="margin-bottom:12px"></div>
 
             <form id="reg-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+              <div class="fld" id="f-role">
+                <label for="reg-role">Chọn vai trò <em>*</em></label>
+                <div class="tc-role-cards" id="reg-role-cards" role="radiogroup" aria-label="Chọn vai trò tài khoản">
+                  <button type="button" class="tc-role-card on" data-role-pick="student" role="radio" aria-checked="true">
+                    <b>🎓 Học sinh</b>
+                    <span>Học trục thời gian, làm quiz &amp; nộp bài ngay</span>
+                  </button>
+                  <button type="button" class="tc-role-card" data-role-pick="teacher" role="radio" aria-checked="false">
+                    <b>👩‍🏫 Giáo viên</b>
+                    <span>Dựng sự kiện, trục, nhân quả &amp; chấm bài (chờ duyệt)</span>
+                  </button>
+                </div>
+                <select class="inp tc-sr-select" id="reg-role" name="role" tabindex="-1" aria-hidden="true">
+                  <option value="student">Học sinh</option>
+                  <option value="teacher">Giáo viên</option>
+                </select>
+                <span class="hint" id="reg-role-hint">Học sinh: đăng ký xong vào học ngay.</span>
+              </div>
+
               <div class="fld" id="f-name">
                 <label for="reg-name">Họ và tên <em>*</em></label>
                 <input class="inp" id="reg-name" name="name" type="text" placeholder="Nguyễn Minh Anh" autocomplete="name" required>
                 <span class="err">Vui lòng nhập họ và tên (tối thiểu 2 ký tự).</span>
               </div>
 
-              <div class="fld" id="f-email">
-                <label for="reg-email">Email <em>*</em></label>
-                <input class="inp" id="reg-email" name="email" type="email" placeholder="ten@domain.com" autocomplete="email" required>
-                <span class="err">Email không đúng định dạng hoặc đã tồn tại trong hệ thống.</span>
+              <div class="tc-form-grid">
+                <div class="fld" id="f-email">
+                  <label for="reg-email">Email <em>*</em></label>
+                  <input class="inp" id="reg-email" name="email" type="email" placeholder="ten@domain.com" autocomplete="email" required>
+                  <span class="err">Email không đúng định dạng hoặc đã tồn tại trong hệ thống.</span>
+                </div>
+                <div class="fld" id="f-class">
+                  <label for="reg-class">Lớp</label>
+                  <select class="inp" id="reg-class" name="className">
+                    <option value="10A1">10A1</option>
+                    <option value="10A2">10A2</option>
+                    <option value="11A1">11A1</option>
+                    <option value="11B2">11B2</option>
+                    <option value="12A1">12A1</option>
+                  </select>
+                </div>
               </div>
 
               <div class="tc-form-grid">
@@ -70,26 +107,6 @@
                   <label for="reg-pass2">Nhập lại mật khẩu <em>*</em></label>
                   <input class="inp" id="reg-pass2" name="password2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
                   <span class="err">Mật khẩu nhập lại chưa khớp.</span>
-                </div>
-              </div>
-
-              <div class="tc-form-grid">
-                <div class="fld" id="f-role">
-                  <label for="reg-role">Vai trò <em>*</em></label>
-                  <select class="inp" id="reg-role" name="role">
-                    <option value="student">Học sinh</option>
-                    <option value="teacher">Giáo viên</option>
-                  </select>
-                  <span class="hint" id="reg-role-hint">Học sinh: đăng ký xong vào học ngay.</span>
-                </div>
-                <div class="fld" id="f-class">
-                  <label for="reg-class">Lớp</label>
-                  <select class="inp" id="reg-class" name="className">
-                    <option value="10A1">10A1</option>
-                    <option value="10A2">10A2</option>
-                    <option value="11A1">11A1</option>
-                    <option value="11B2">11B2</option>
-                  </select>
                 </div>
               </div>
 

@@ -156,13 +156,43 @@
   }
 
   function wait(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms || 180); });
+    var d = ms || 180;
+    try {
+      var ov = localStorage.getItem('sviet_sv2_demo_latency');
+      if (ov !== null && ov !== '' && !isNaN(Number(ov))) d = Math.max(0, Number(ov));
+    } catch (e) { /* ignore */ }
+    return new Promise(function (resolve) { setTimeout(resolve, d); });
   }
 
-  function eventThumb(ev, color) {
-    if (ev && ev.imageUrl && /^https?:\/\//i.test(ev.imageUrl.trim())) {
-      return ev.imageUrl.trim();
-    }
+  var EVENT_IMAGES = {
+    '1': '../assets/images/lich-su/01-hong-bang-van-lang.jpg',
+    '2': '../assets/images/lich-su/02-au-lac.jpg',
+    '3': '../assets/images/lich-su/03-khoi-nghia-hai-ba-trung.jpg',
+    '4': '../assets/images/lich-su/04-khoi-nghia-ba-trieu.jpg',
+    '5': '../assets/images/lich-su/05-ly-bi-nuoc-van-xuan.jpg',
+    '6': '../assets/images/lich-su/06-tu-chu-ngo-bach-dang.jpg',
+    '7': '../assets/images/lich-su/07-dinh-tien-le-co-do-hoa-lu.jpg',
+    '8': '../assets/images/lich-su/08-nha-ly-chieu-doi-do.jpg',
+    '9': '../assets/images/lich-su/09-nha-tran-khang-chien-nguyen-mong.jpg',
+    'ai1': '../assets/images/lich-su/09-nha-tran-khang-chien-nguyen-mong.jpg',
+    '10': '../assets/images/lich-su/10-thanh-nha-ho.jpg',
+    '10b': '../assets/images/lich-su/10-thanh-nha-ho.jpg',
+    '11': '../assets/images/lich-su/11-khoi-nghia-lam-son.jpg',
+    '12': '../assets/images/lich-su/12-le-loi-binh-ngo-dai-cao.jpg',
+    '13': '../assets/images/lich-su/13-nha-mac-nam-bac-trieu.jpg',
+    '14': '../assets/images/lich-su/14-khoi-nghia-tay-son.jpg',
+    '15': '../assets/images/lich-su/15-nha-nguyen-kinh-thanh-hue.jpg',
+    '16': '../assets/images/lich-su/16-phap-xam-luoc-da-nang.jpg',
+    '17': '../assets/images/lich-su/17-phong-trao-yeu-nuoc-dau-the-ky-xx.jpg',
+    '18': '../assets/images/lich-su/18-tuyen-ngon-doc-lap-1945.jpg',
+    '19': '../assets/images/lich-su/20-dien-bien-phu-1954.jpg',
+    '20': '../assets/images/lich-su/21-dai-thang-mua-xuan-1975.jpg',
+    '21': '../assets/images/lich-su/19-toan-quoc-khang-chien-1946.jpg',
+    '22': '../assets/images/lich-su/22-cong-cuoc-doi-moi.jpg',
+    '23': '../assets/images/lich-su/23-viet-nam-gia-nhap-wto.jpg'
+  };
+
+  function eventFallbackSvg(ev, color) {
     var bg = (color || '#7E1B2C').replace('#', '%23');
     var yr = encodeURIComponent(formatYearRange(ev && ev.startYear, ev && ev.endYear));
     var code = encodeURIComponent('#' + (ev && ev.code ? ev.code : '01'));
@@ -173,6 +203,18 @@
       "%3Ctext x='18' y='34' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FDE68A'%3E" + code + "%3C/text%3E" +
       "%3Ctext x='18' y='92' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFFDF8'%3E" + yr + "%3C/text%3E" +
       "%3Ctext x='18' y='118' font-family='sans-serif' font-size='11' fill='%23FFF6E8' opacity='.85'%3ET%C6%B0%20li%E1%BB%87u%20minh%20h%E1%BB%8Da%20S%E1%BB%AC%20VI%E1%BB%86T%3C/text%3E%3C/svg%3E";
+  }
+
+  function eventThumb(ev, color) {
+    var raw = ev && ev.imageUrl ? String(ev.imageUrl).trim() : '';
+    if (raw && (/^https?:\/\//i.test(raw) || /^\.\.\/assets\//.test(raw))) {
+      return raw;
+    }
+    var idKey = ev && (ev.id || ev.eventId) ? String(ev.id || ev.eventId) : '';
+    if (idKey && EVENT_IMAGES[idKey]) {
+      return EVENT_IMAGES[idKey];
+    }
+    return eventFallbackSvg(ev, color);
   }
 
   function syncApiSubmissions(store, apiSubs, apiUsers) {
@@ -262,6 +304,7 @@
     formatDue: formatDue,
     wait: wait,
     eventThumb: eventThumb,
+    eventFallbackSvg: eventFallbackSvg,
     syncApiSubmissions: syncApiSubmissions
   };
 })();

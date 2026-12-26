@@ -35,14 +35,17 @@
     if (!box) return;
     var url = document.getElementById('ev-image').value.trim();
     var p = periodById(document.getElementById('ev-period').value);
+    var evId = document.getElementById('ev-id').value;
     var fakeEv = {
-      code: document.getElementById('ev-id').value ? '#' : 'Mới',
+      id: evId,
+      code: evId ? '#' + evId : 'Mới',
       startYear: document.getElementById('ev-start').value || 938,
       endYear: document.getElementById('ev-end').value || 938,
       imageUrl: url
     };
     var src = SV2.eventThumb(fakeEv, p.color);
-    box.innerHTML = '<img src="' + SV.ui.escapeHtml(src) + '" alt="Xem trước hình minh họa sự kiện">';
+    var fb = SV2.eventFallbackSvg ? SV2.eventFallbackSvg(fakeEv, p.color) : src;
+    box.innerHTML = '<img src="' + SV.ui.escapeHtml(src) + '" data-fb="' + SV.ui.escapeHtml(fb) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="Xem trước hình minh họa sự kiện">';
   }
 
   function validateForm() {
@@ -58,7 +61,7 @@
     var okPeriod = !!period;
     var okStart = startRaw !== '' && !isNaN(start);
     var okEnd = endRaw !== '' && !isNaN(end) && (!okStart || end >= start);
-    var okImg = imgRaw === '' || /^https?:\/\/.+/i.test(imgRaw);
+    var okImg = imgRaw === '' || /^https?:\/\/.+/i.test(imgRaw) || /^\.\.\/assets\/.+/.test(imgRaw);
 
     setBad('ev-f-name', !okName);
     setBad('ev-f-period', !okPeriod);
@@ -136,6 +139,8 @@
       var p = periodById(e.periodId);
       var checked = selectedIds[e.id] ? ' checked' : '';
       var isArch = e.status === 'archived';
+      var thumb = SV2.eventThumb(e, p.color);
+      var fb = SV2.eventFallbackSvg ? SV2.eventFallbackSvg(e, p.color) : thumb;
       var archBtn = isArch
         ? '<button type="button" class="bt bt-j bt-xs" data-act="restore" data-id="' + e.id + '">Khôi phục</button>'
         : '<button type="button" class="bt bt-o bt-xs" data-act="archive" data-id="' + e.id + '">Lưu trữ</button>';
@@ -143,7 +148,7 @@
         '<tr class="' + (isArch ? 'arch' : '') + '">' +
           '<td data-label=""><input type="checkbox" class="tc-check" data-pick="' + e.id + '"' + checked + ' aria-label="Chọn ' + SV.ui.escapeHtml(e.name) + '"></td>' +
           '<td data-label="#" class="mono"><b>' + SV.ui.escapeHtml(e.code) + '</b></td>' +
-          '<td data-label="Sự kiện"><b>' + SV.ui.escapeHtml(e.name) + '</b></td>' +
+          '<td data-label="Sự kiện"><div class="tc-ev-cell"><img class="tc-ev-thumb" src="' + SV.ui.escapeHtml(thumb) + '" data-fb="' + SV.ui.escapeHtml(fb) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"><b>' + SV.ui.escapeHtml(e.name) + '</b></div></td>' +
           '<td data-label="Thời kỳ"><span class="tc-era-tag"><i class="tc-era-dot" style="background:' + SV.ui.escapeHtml(p.color) + '"></i>' + SV.ui.escapeHtml(p.name) + '</span></td>' +
           '<td data-label="Năm" class="mono">' + SV.ui.escapeHtml(SV2.formatYearRange(e.startYear, e.endYear)) + '</td>' +
           '<td data-label="Trạng thái">' + statusBadge(e.status) + '</td>' +
@@ -168,9 +173,10 @@
           var p = periodById(e.periodId);
           var isArch = e.status === 'archived';
           var thumb = SV2.eventThumb(e, p.color);
+          var fb = SV2.eventFallbackSvg ? SV2.eventFallbackSvg(e, p.color) : thumb;
           return (
             '<article class="tc-gal-card' + (isArch ? ' arch' : '') + '">' +
-              '<img src="' + SV.ui.escapeHtml(thumb) + '" alt="' + SV.ui.escapeHtml(e.name) + '" loading="lazy">' +
+              '<img src="' + SV.ui.escapeHtml(thumb) + '" data-fb="' + SV.ui.escapeHtml(fb) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="' + SV.ui.escapeHtml(e.name) + '" loading="lazy">' +
               '<div class="tc-gal-body">' +
                 '<div class="m-row between"><span class="tc-era-tag"><i class="tc-era-dot" style="background:' + SV.ui.escapeHtml(p.color) + '"></i>' + SV.ui.escapeHtml(p.name) + '</span>' + statusBadge(e.status) + '</div>' +
                 '<h3>' + SV.ui.escapeHtml(e.code + ' · ' + e.name) + '</h3>' +

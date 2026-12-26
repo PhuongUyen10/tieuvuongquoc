@@ -33,8 +33,8 @@
     .hub-links a:hover{border-color:var(--primary);background:var(--card);color:var(--primary-d)}
     .hub-links a small{color:var(--muted);font-weight:500;font-size:11.5px}
     .hub-foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
-    @media (max-width:920px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (max-width:640px){.hub-wrap{padding:16px 14px 32px}.hub-hero{padding:22px 18px}.hub-grid{grid-template-columns:1fr}}
+    @media (max-width:980px){.hub-grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.hub-wrap{padding:16px 14px 32px}.hub-hero{padding:22px 18px}}
   </style>
 </head>
 <body>
@@ -43,32 +43,53 @@
   <header class="m-top">
     <a class="m-brand" href="index.html"><i></i>SỬ VIỆT <small>· TimeLine</small></a>
     <nav class="m-nav" aria-label="Điều hướng nhanh">
-      <a href="pages/visitor-stem-overview.html">Khách</a>
+      <a href="pages/index.html">Trang chủ</a>
+      <a href="pages/student-dashboard.html">Học sinh</a>
       <a href="pages/teacher-dashboard.html">Giáo viên</a>
       <a href="pages/admin-dashboard.html">Quản trị</a>
-      <a href="pages/register.html">Đăng ký</a>
+      <a href="pages/login.html">Đăng nhập</a>
     </nav>
   </header>
 
   <main class="hub-wrap" id="main" tabindex="-1">
     <section class="hub-hero" aria-labelledby="hub-title">
-      <div class="hub-badge">📜 BTL-09 · CSE122 · Nhóm Tiểu Vương Quốc</div>
+      <div class="hub-badge">📜 BTL-09 · CSE122 · Đủ 25 màn hình (SV1 · SV2 · SV3)</div>
       <h1 id="hub-title">SỬ VIỆT · TimeLine — Học Lịch sử bằng Trục thời gian &amp; Sơ đồ nhân – quả</h1>
-      <p>Hệ thống học Lịch sử Việt Nam trực quan (HTML5/CSS3/JS thuần + Mock API <code>db.json</code> ↔ <code>LocalStorage</code>). Chọn khu vực bên dưới để mở trực tiếp các màn hình.</p>
+      <p>Hệ thống học Lịch sử Việt Nam trực quan (HTML5/CSS3/JS thuần + Mock API <code>db.json</code> ↔ <code>LocalStorage</code>). Chọn khu vực bên dưới để mở trực tiếp 25 màn hình của cả 3 thành viên.</p>
       <div class="hub-actions">
-        <a class="bt hub-cta-main" href="pages/visitor-stem-overview.html">Mở trang Khách (Tổng quan) →</a>
-        <a class="bt hub-cta-ghost" href="pages/teacher-dashboard.html">Khu vực Giáo viên (SV2)</a>
-        <a class="bt hub-cta-ghost" href="pages/admin-dashboard.html">Khu vực Quản trị (SV3)</a>
+        <a class="bt hub-cta-main" href="pages/index.html">Mở Trang chủ Khách (SV1) →</a>
+        <a class="bt hub-cta-ghost" href="pages/student-dashboard.html">Học sinh (SV1)</a>
+        <a class="bt hub-cta-ghost" href="pages/teacher-dashboard.html">Giáo viên (SV2)</a>
+        <a class="bt hub-cta-ghost" href="pages/admin-dashboard.html">Quản trị (SV3)</a>
       </div>
     </section>
 
-    <section class="hub-grid" aria-label="Danh mục các khu vực màn hình">
+    <section class="hub-grid" aria-label="Danh mục 25 màn hình theo 3 thành viên">
+      <article class="mc hub-card">
+        <div class="m-row between">
+          <h2>🎓 Khách &amp; Học sinh (SV1)</h2>
+          <span class="bd b-gold">9 trang</span>
+        </div>
+        <p>Trang chủ Khách, Đăng nhập, 403/404 và 5 trang Học sinh với 23 ảnh lịch sử thật, trục thời gian, sơ đồ nhân quả, quiz &amp; nộp bài.</p>
+        <div class="hub-links">
+          <a href="pages/index.html"><span>🏛 Trang chủ Khách</span><small>SV1-01</small></a>
+          <a href="pages/login.html"><span>🔐 Đăng nhập</span><small>CH-01</small></a>
+          <a href="pages/student-dashboard.html"><span>📊 Tổng quan Học sinh</span><small>SV1-04</small></a>
+          <a href="pages/student-timeline.html"><span>🕰 Trục thời gian 23 mốc</span><small>SV1-05</small></a>
+          <a href="pages/student-causality.html"><span>🔗 Sơ đồ nhân quả SVG</span><small>SV1-06</small></a>
+          <a href="pages/student-quiz.html"><span>❓ Quiz ôn tập 6 câu</span><small>SV1-07</small></a>
+          <a href="pages/student-submission.html"><span>📤 Nộp bài &amp; phản hồi</span><small>SV1-08</small></a>
+          <a href="pages/403.html"><span>⛔ Trang lỗi 403 / 404</span><small>403</small></a>
+          <a href="pages/404.html"><span>🔍 Không tìm thấy trang</span><small>404</small></a>
+        </div>
+      </article>
+
       <article class="mc hub-card">
         <div class="m-row between">
           <h2>👩‍🏫 Giáo viên &amp; Dùng chung (SV2)</h2>
           <span class="bd b-ok">8 trang</span>
         </div>
-        <p>Quản lý kho 23+ sự kiện &amp; Gallery minh họa, dựng trục thời gian kéo thả, sơ đồ nhân – quả SVG, giao &amp; chấm bài đồng bộ Mock API.</p>
+        <p>Quản lý kho 25 sự kiện &amp; Gallery 23 ảnh lịch sử thật, dựng trục kéo thả, sơ đồ nhân quả SVG, giao &amp; chấm bài đồng bộ SV1↔SV2.</p>
         <div class="hub-links">
           <a href="pages/teacher-dashboard.html"><span>🏠 Tổng quan lớp</span><small>SV2-01</small></a>
           <a href="pages/teacher-event-manage.html"><span>📜 Quản lý sự kiện &amp; Gallery</span><small>SV2-03</small></a>
@@ -83,39 +104,26 @@
 
       <article class="mc hub-card">
         <div class="m-row between">
-          <h2>🛡 Quản trị &amp; Tài khoản (SV3)</h2>
-          <span class="bd b-info">5 trang</span>
+          <h2>🛡 Quản trị, Khách &amp; Hồ sơ (SV3)</h2>
+          <span class="bd b-info">8 trang</span>
         </div>
-        <p>Thống kê toàn hệ thống, duyệt/khóa tài khoản, cấu hình 12 thời kỳ &amp; mốc huy hiệu, hồ sơ cá nhân và cài đặt giao diện.</p>
+        <p>Dashboard quản trị, duyệt/khóa tài khoản, cấu hình 14 thời kỳ &amp; huy hiệu, hồ sơ, cài đặt chủ đề/mật khẩu và 3 trang Khách.</p>
         <div class="hub-links">
           <a href="pages/admin-dashboard.html"><span>📊 Dashboard Quản trị</span><small>SV3-01</small></a>
           <a href="pages/admin-user-management.html"><span>👥 Quản lý tài khoản</span><small>SV3-02</small></a>
           <a href="pages/admin-program-config.html"><span>🗂 Cấu hình thời kỳ &amp; huy hiệu</span><small>SV3-04</small></a>
           <a href="pages/profile.html"><span>👤 Hồ sơ cá nhân</span><small>CH-03</small></a>
           <a href="pages/settings.html"><span>⚙️ Cài đặt giao diện &amp; mật khẩu</span><small>CH-04</small></a>
-        </div>
-      </article>
-
-      <article class="mc hub-card">
-        <div class="m-row between">
-          <h2>🧭 Khách trải nghiệm (SV3)</h2>
-          <span class="bd b-gold">3 trang</span>
-        </div>
-        <p>Khám phá tổng quan Lịch sử Việt Nam, chơi thử thử thách mẫu không cần đăng nhập và gửi góp ý chủ đề mới.</p>
-        <div class="hub-links">
-          <a href="pages/visitor-stem-overview.html"><span>🏛 Tổng quan Lịch sử</span><small>VS-01</small></a>
-          <a href="pages/visitor-challenge-preview.html"><span>🎯 Xem thử thử thách &amp; trục</span><small>VS-02</small></a>
+          <a href="pages/visitor-stem-overview.html"><span>🏛 Tổng quan Khách</span><small>VS-01</small></a>
+          <a href="pages/visitor-challenge-preview.html"><span>🎯 Xem thử thử thách</span><small>VS-02</small></a>
           <a href="pages/visitor-topic-feedback.html"><span>💬 Gửi góp ý chủ đề</span><small>VS-03</small></a>
-        </div>
-        <div class="box-info" style="margin-top:auto;font-size:12px">
-          <b>Khu vực Học sinh (SV1):</b> đang chờ merge PR #18 + #19 vào <code>dev</code> để bổ sung thêm <code>pages/index.html</code>, <code>login.html</code> và 5 trang Học sinh.
         </div>
       </article>
     </section>
 
     <footer class="hub-foot">
       <span>SỬ VIỆT · TimeLine (BTL-09) · Không dùng Bootstrap / framework ngoài</span>
-      <span>Mẹo kiểm thử trạng thái: thêm <code>?state=empty</code> hoặc <code>?state=error</code> vào URL các trang</span>
+      <span>Mẹo kiểm thử trạng thái: thêm <code>?state=loading|empty|error|success|disabled|pending|rejected|completed|archived</code> vào URL</span>
     </footer>
   </main>
 </body>
